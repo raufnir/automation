@@ -17,7 +17,7 @@ index.html                      the whole page
 assets/css/style.css            single stylesheet, includes the print rules
 assets/js/main.js               progressive enhancement only
 assets/img/*.jpg                9 screenshots from the live n8n instance
-Rauf-Automation-Engineering.pdf print version, A4, 47pp, selectable text
+Rauf-Automation-Engineering.pdf print version, A4, 46pp, selectable text
 ```
 
 ### The conversion layer
@@ -33,7 +33,7 @@ without scrolling back to the top:
 | Closing call | `#next` | Three next steps and the contact block. Sits between section 13 and the footer. |
 
 The PDF size label appears in **three** places — hero, `#next`, footer. Search
-for `47 pp` after any regeneration and update all three, or the page will
+for `46 pp` after any regeneration and update all three, or the page will
 advertise a file size it no longer has.
 
 ## Scope
@@ -57,9 +57,41 @@ Screenshots are used only where a real n8n canvas is legible at page width, as
 evidence that the instance exists. Everything from n8n's own UI chrome — sidebar,
 header, toolbars, the "Setup evaluations" promo — is cropped out.
 
-If you re-capture any screenshot, crop n8n's chrome first and check the node
-labels are readable at roughly 1100px wide. A zoom-to-fit shot of a 49-node
-workflow is never legible; that is what the diagrams are for.
+### Screenshot rules — read before adding one
+
+**1. The declared size must be the real size.** `.shot img` sets `width:100%` and
+`height:auto`, so the browser derives the height from the file. If you also put
+`width`/`height` attributes on the tag they must match the file exactly. Every
+image on this page once declared `1600x757` regardless of what it actually was,
+and `wf-grocery-whatsapp.jpg` was rendering squeezed 34% horizontally as a
+result — the CSS was missing `height:auto`, so the fake ratio won.
+
+**2. Crop n8n's chrome and the dead margin.** Sidebar, header, the zoom toolbar,
+the orange *Execute workflow* button, and any flat black letterbox. Trimming the
+dead border off the four instance shots took them from 1699px to ~1133px wide —
+identical content, and now they land near 1:1 in the column instead of at 60%.
+
+**3. Then decide whether it is legible, and be honest about it.** A screenshot
+paints at most **1004px** wide at section level, or **952px** inside a project
+card. Divide that by the file's pixel width:
+
+| Ratio | Verdict |
+|---|---|
+| ≥ 0.80 | legible in place. `data-hint="Expand"` and nothing else. |
+| < 0.80 | too small. Add `data-zoom`, **and** open its `<figcaption>` with `<b class="zoomnote">Click for a better view of the workflow.</b>` |
+
+Five of the nine are in the second row. They are genuinely wider than the column
+they sit in, and shrinking an n8n node label to eight pixels does not make it
+evidence — so they say so, and send the reader to the lightbox where they render
+1:1.
+
+The sentence lives in the caption rather than on the image because a badge big
+enough to read is a badge big enough to cover a node label. The small `EXPAND`
+chip stays on the image and is always visible, not hover-only: it is the only
+affordance a touch device ever gets.
+
+A zoom-to-fit shot of a 49-node workflow is not legible at any of these sizes.
+That is what the seven inline diagrams are for.
 
 ## Quality gate
 
@@ -95,12 +127,12 @@ npm i playwright        # once
 node tools/render-pdf.mjs
 ```
 
-47 A4 pages, ~1.7 MB, selectable text, diagrams still vector. The script forces
+46 A4 pages, ~1.9 MB, selectable text, diagrams still vector. The script forces
 every `.rv` reveal open and every lazy image loaded before printing — skip that
 and whole sections come out blank, because `.rv` starts at `opacity:0`.
 
 The page count and size appear as a label in **three** places. Search for
-`47 pp` and update all three whenever the output changes.
+`46 pp` and update all three whenever the output changes.
 
 Do **not** use a browser "save page as PDF" extension. Those rasterise the whole
 page through jsPDF into a handful of 14400pt sheets — the earlier export came out

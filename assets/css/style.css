@@ -299,17 +299,32 @@ figure{ margin:0; display:flex; flex-direction:column; gap:10px }
   position:relative; border:1px solid var(--rule); background:var(--ground-deep);
   overflow:hidden; cursor:zoom-in; border-radius:2px;
 }
-.shot img{ width:100%; transition:transform .7s var(--ease-out), opacity .5s var(--ease) }
+.shot img{ width:100%; height:auto; transition:transform .7s var(--ease-out), opacity .5s var(--ease) }
 .shot:hover img{ transform:scale(1.012) }
 .shot::after{
-  content:"Expand"; position:absolute; right:10px; bottom:10px;
+  content:attr(data-hint); position:absolute; right:10px; bottom:10px;
   font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase;
-  color:var(--ink); background:rgba(12,10,9,.82); border:1px solid var(--rule-2);
-  padding:5px 9px; border-radius:2px; opacity:0; transform:translateY(4px);
-  transition:opacity .3s var(--ease), transform .3s var(--ease); pointer-events:none;
+  color:var(--ink-2); background:rgba(12,10,9,.88); border:1px solid var(--rule-2);
+  padding:5px 9px; border-radius:2px; opacity:.9; pointer-events:none;
+  transition:opacity .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
 }
-.shot:hover::after{ opacity:1; transform:none }
+.shot:hover::after,
+.shot:focus-visible::after{ opacity:1; color:var(--ink); border-color:var(--ink-3) }
+
+/* Some canvases are simply wider than the column. Rather than shrink an n8n node
+   label to eight pixels and call it evidence, those say so and send you to the
+   lightbox, where they render 1:1. */
+.shot[data-zoom]::after{
+  color:var(--amber-2); border-color:rgba(217,142,50,.5); background:rgba(12,10,9,.92);
+}
+.shot[data-zoom]:hover::after,
+.shot[data-zoom]:focus-visible::after{ color:var(--amber-2); border-color:var(--amber) }
 figcaption{ font-family:var(--mono); font-size:11.5px; color:var(--ink-3); line-height:1.7 }
+/* Five of the nine canvases are wider than the column they sit in. Shrinking an
+   n8n node label to eight pixels and calling it evidence helps nobody, so those
+   say so plainly and send you to the lightbox, where they render 1:1. */
+.zoomnote{ color:var(--amber-2); font-weight:500 }
+.zoomnote::before{ content:"↗ " }
 .shots2{ display:grid; grid-template-columns:minmax(0,1fr); gap:26px }
 
 /* ---------- practices ---------- */

@@ -95,7 +95,7 @@
       <div class="actions hero-actions">
         <a class="btn primary" href="Rauf-Automation-Engineering.pdf" download>
           <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
-          Download the dossier <span class="sub">47 pp &middot; 1.7 MB</span>
+          Download the dossier <span class="sub">46 pp &middot; 1.9 MB</span>
         </a>
         <a class="btn ghost" href="mailto:raufnir.in@gmail.com?subject=Automation%20engineering%20role">
           <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1"/><path d="m2.2 4.4 5.8 4 5.8-4"/></svg>
@@ -234,11 +234,11 @@
 
   <div class="shots2 rv" style="margin-top:40px">
     <figure>
-      <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/instance-workflows.jpg" alt="n8n instance overview listing 21 workflows organised into folders, with production execution statistics above." loading="lazy" width="1600" height="757"></button>
+      <button class="shot" type="button" aria-haspopup="dialog" data-hint="Expand"><img src="assets/img/instance-workflows.jpg" alt="n8n instance overview listing 21 workflows organised into folders, with production execution statistics above." loading="lazy" width="1134" height="826"></button>
       <figcaption>Twenty-one workflows organised into six project folders. Published systems carry a live badge.</figcaption>
     </figure>
     <figure>
-      <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/instance-credentials.jpg" alt="The n8n credentials list showing Gmail, Google Sheets, header auth secrets, Meta CAPI, TikTok and Telegram credentials with usage counts." loading="lazy" width="1600" height="757"></button>
+      <button class="shot" type="button" aria-haspopup="dialog" data-hint="Expand"><img src="assets/img/instance-credentials.jpg" alt="The n8n credentials list showing Gmail, Google Sheets, header auth secrets, Meta CAPI, TikTok and Telegram credentials with usage counts." loading="lazy" width="1133" height="889"></button>
       <figcaption>Eighteen live credentials across twelve services. Note the separate production and test inbound secrets.</figcaption>
     </figure>
   </div>
@@ -621,8 +621,8 @@
       </figure>
 
         <figure>
-          <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/wf-focs-2-detail.jpg" alt="A closer view of the FOCS WF-2 canvas showing the on-canvas documentation note describing the ten layers." loading="lazy" width="1600" height="802"></button>
-          <figcaption>The dark panel is on-canvas documentation: which of the ten layers this workflow implements, what routes where, and which thresholds to tune once real order volume exists.</figcaption>
+          <button class="shot" type="button" aria-haspopup="dialog" data-zoom data-hint="Expand"><img src="assets/img/wf-focs-2-detail.jpg" alt="A closer view of the FOCS WF-2 canvas showing the on-canvas documentation note describing the ten layers." loading="lazy" width="1913" height="535"></button>
+          <figcaption><b class="zoomnote">Click for a better view of the workflow.</b> The dark panel is on-canvas documentation: which of the ten layers this workflow implements, what routes where, and which thresholds to tune once real order volume exists.</figcaption>
         </figure>
       </div>
     </article>
@@ -642,8 +642,8 @@
           <li><b>Provider abstraction, documented.</b> The canvas note reads: swap the HTTP node and credential to change gateways. The SMS vendor is one node, not a dependency threaded through the system.</li>
         </ul>
         <figure>
-          <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/wf-focs-1.jpg" alt="The FOCS WF-1 OTP Gateway canvas showing two separate webhook flows for sending and verifying one-time passcodes." loading="lazy" width="1600" height="802"></button>
-          <figcaption>Two independent endpoints sharing one phone normaliser. Upper path issues, lower path verifies and mints the order token.</figcaption>
+          <button class="shot" type="button" aria-haspopup="dialog" data-zoom data-hint="Expand"><img src="assets/img/wf-focs-1.jpg" alt="The FOCS WF-1 OTP Gateway canvas showing two separate webhook flows for sending and verifying one-time passcodes." loading="lazy" width="1659" height="756"></button>
+          <figcaption><b class="zoomnote">Click for a better view of the workflow.</b> Two independent endpoints sharing one phone normaliser. Upper path issues, lower path verifies and mints the order token.</figcaption>
         </figure>
       </div>
     </article>
@@ -986,7 +986,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
     </article>
 
     <figure class="rv">
-      <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/instance-datatables.jpg" alt="The n8n data tables list showing DH Meta, DH Ledger Html, DH Payment Log, DH Suppliers and DH Action Items with column counts." loading="lazy" width="1600" height="757"></button>
+      <button class="shot" type="button" aria-haspopup="dialog" data-hint="Expand"><img src="assets/img/instance-datatables.jpg" alt="The n8n data tables list showing DH Meta, DH Ledger Html, DH Payment Log, DH Suppliers and DH Action Items with column counts." loading="lazy" width="1133" height="731"></button>
       <figcaption>The five data tables behind the creditors system. DH Suppliers carries fourteen typed columns including the full aging buckets; DH Meta holds the watermark and last-run KPIs; DH Ledger Html is a pure render cache. This is a designed data model, not a pile of columns.</figcaption>
     </figure>
 
@@ -1203,8 +1203,8 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
         <figcaption>Four independent conditions gate the ledger. A row that fails any one of them gets a single bounded retry and is then written flagged rather than dropped, so the pipeline is always honest about what it could not read.</figcaption>
       </figure>
           <figure>
-            <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/wf-statements-ingest-detail.jpg" alt="A closer view of the statement classifier with its five labelled outputs and the archive decompression branch." loading="lazy" width="1600" height="802"></button>
-            <figcaption>Closer on the classifier outputs and the ZIP decompression branch feeding back into extraction.</figcaption>
+            <button class="shot" type="button" aria-haspopup="dialog" data-zoom data-hint="Expand"><img src="assets/img/wf-statements-ingest-detail.jpg" alt="A closer view of the statement classifier with its five labelled outputs and the archive decompression branch." loading="lazy" width="1918" height="764"></button>
+            <figcaption><b class="zoomnote">Click for a better view of the workflow.</b> Closer on the classifier outputs and the ZIP decompression branch feeding back into extraction.</figcaption>
           </figure>
 
 
@@ -1375,8 +1375,8 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
           <li><b>The customer always gets a reply.</b> The agent node has its error output wired to a fallback WhatsApp message, so an LLM provider outage produces an apology, not a dead conversation.</li>
         </ul>
         <figure>
-          <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/wf-grocery-whatsapp.jpg" alt="The Grocery Customer WhatsApp Agent canvas: WhatsApp trigger, text check, catalogue read, agent with model and memory attached, and success and fallback reply nodes." loading="lazy" width="1600" height="802"></button>
-          <figcaption>Note the two reply paths out of the agent. Success and error are both handled, which is why this workflow has run in production without a customer ever seeing silence.</figcaption>
+          <button class="shot" type="button" aria-haspopup="dialog" data-zoom data-hint="Expand"><img src="assets/img/wf-grocery-whatsapp.jpg" alt="The Grocery Customer WhatsApp Agent canvas: WhatsApp trigger, text check, catalogue read, agent with model and memory attached, and success and fallback reply nodes." loading="lazy" width="1548" height="506"></button>
+          <figcaption><b class="zoomnote">Click for a better view of the workflow.</b> Note the two reply paths out of the agent. Success and error are both handled, which is why this workflow has run in production without a customer ever seeing silence.</figcaption>
         </figure>
       </div>
     </article>
@@ -1531,8 +1531,8 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
           <li><b>Forced classification.</b> Every draft is tagged Inquiry, Order, Support or Other, and the reply subject is a deterministic "Re: " plus the original.</li>
         </ul>
         <figure>
-          <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/wf-smart-email.jpg" alt="The Smart Email Response canvas with a large green documentation note explaining that nothing is sent automatically, above a Gmail trigger, agent, and draft creation node." loading="lazy" width="1600" height="802"></button>
-          <figcaption>The note is the point: nothing is sent automatically, review and hit send manually. Human approval enforced by architecture rather than by policy.</figcaption>
+          <button class="shot" type="button" aria-haspopup="dialog" data-zoom data-hint="Expand"><img src="assets/img/wf-smart-email.jpg" alt="The Smart Email Response canvas with a large green documentation note explaining that nothing is sent automatically, above a Gmail trigger, agent, and draft creation node." loading="lazy" width="1453" height="723"></button>
+          <figcaption><b class="zoomnote">Click for a better view of the workflow.</b> The note is the point: nothing is sent automatically, review and hit send manually. Human approval enforced by architecture rather than by policy.</figcaption>
         </figure>
       </div>
     </article>
@@ -1653,7 +1653,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
 
   <div class="stack-m">
     <figure class="rv">
-      <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/overview-stats.jpg" alt="The n8n executions log showing consecutive successful runs of the Ehumu Signal Hub with timestamps and sub-two-second run times, above headline statistics reading 565 production executions and a 0% failure rate." loading="lazy" width="1600" height="757"></button>
+      <button class="shot" type="button" aria-haspopup="dialog" data-hint="Expand"><img src="assets/img/overview-stats.jpg" alt="The n8n executions log showing consecutive successful runs of the Ehumu Signal Hub with timestamps and sub-two-second run times, above headline statistics reading 565 production executions and a 0% failure rate." loading="lazy" width="1133" height="785"></button>
       <figcaption>The live execution log, captured 22 August 2026. Consecutive successes with real timestamps, sub-two-second run times, and a headline failure rate of 0% across 565 production executions.</figcaption>
     </figure>
 
@@ -1696,7 +1696,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
         <div class="actions">
           <a class="btn primary" href="Rauf-Automation-Engineering.pdf" download>
             <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
-            Download the dossier <span class="sub">47 pp &middot; 1.7 MB</span>
+            Download the dossier <span class="sub">46 pp &middot; 1.9 MB</span>
           </a>
           <a class="btn ghost" href="mailto:raufnir.in@gmail.com?subject=Automation%20engineering%20role&amp;body=Hello%20Rauf%2C%0A%0AI%20read%20the%20automation%20engineering%20page.%20I%27d%20like%20to%20talk%20about%3A%0A%0A">
             <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1"/><path d="m2.2 4.4 5.8 4 5.8-4"/></svg>
@@ -1731,7 +1731,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
     <div class="sig">
       <span class="nm">Rauf</span>
       <a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a>
-      <a href="Rauf-Automation-Engineering.pdf" download>Download the dossier &middot; 47 pp &middot; 1.7 MB</a>
+      <a href="Rauf-Automation-Engineering.pdf" download>Download the dossier &middot; 46 pp &middot; 1.9 MB</a>
       <span class="muted">Dhaka, Bangladesh &middot; UTC+6</span>
     </div>
     <p>Compiled 22 August 2026 directly from the live n8n instance. Node counts, integration names, execution figures, prompt text and quoted code comments were read from workflow definitions and the execution log rather than reconstructed from memory. Where something could not be verified, it is marked as such rather than estimated. Client names and business details appear with permission.</p>

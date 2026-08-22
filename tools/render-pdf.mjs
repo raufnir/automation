@@ -15,8 +15,8 @@
  *      printing. .rv elements start at opacity 0; print them un-revealed and
  *      whole sections come out blank.
  *
- * Output is 47 A4 pages at ~1.7 MB with selectable text. If the page count
- * changes, update the three "47 pp · 1.7 MB" labels in index.html — hero,
+ * Output is 46 A4 pages at ~1.9 MB with selectable text. If the page count
+ * changes, update the three "46 pp · 1.9 MB" labels in index.html — hero,
  * #next and the footer — or the page advertises a file that no longer exists.
  */
 import { chromium } from "playwright";
