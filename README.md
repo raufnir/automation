@@ -17,8 +17,24 @@ index.html                      the whole page
 assets/css/style.css            single stylesheet, includes the print rules
 assets/js/main.js               progressive enhancement only
 assets/img/*.jpg                9 screenshots from the live n8n instance
-Rauf-Automation-Engineering.pdf print version, A4, selectable text
+Rauf-Automation-Engineering.pdf print version, A4, 47pp, selectable text
 ```
+
+### The conversion layer
+
+The page is long. Four things exist so a reader convinced anywhere in it can act
+without scrolling back to the top:
+
+| Piece | Where | Note |
+|---|---|---|
+| Sticky bar | `.topbar` | Slides in once the hero is past. Four jump links, Email, Dossier. |
+| Hero actions | `.hero-actions` | Primary is the PDF. The page never linked to it before. |
+| Skim panel | `.skim` | Three sections for a ninety-second read. Doubles as the hero right column. |
+| Closing call | `#next` | Three next steps and the contact block. Sits between section 13 and the footer. |
+
+The PDF size label appears in **three** places — hero, `#next`, footer. Search
+for `47 pp` after any regeneration and update all three, or the page will
+advertise a file size it no longer has.
 
 ## Scope
 
@@ -45,39 +61,61 @@ If you re-capture any screenshot, crop n8n's chrome first and check the node
 labels are readable at roughly 1100px wide. A zoom-to-fit shot of a 49-node
 workflow is never legible; that is what the diagrams are for.
 
-## PDF
+## Quality gate
 
-Regenerate after editing:
+This site has no build step, so `pnpm check` does not apply. The studio's static
+gate is what "done" means here — a real browser, console errors, axe WCAG 2.2 AA
+in both themes, horizontal overflow at 375/768/1440, alt text, dead anchors and
+404s:
 
 ```bash
-npm i playwright
-node - <<'JS'
-const { chromium } = require('playwright');
-(async () => {
-  const b = await chromium.launch();
-  const p = await b.newPage();
-  await p.goto('file://' + process.cwd() + '/index.html', { waitUntil: 'domcontentloaded' });
-  await p.evaluate(async () => {
-    document.querySelectorAll('img[loading]').forEach(i => i.loading = 'eager');
-    document.querySelectorAll('.rv').forEach(e => e.classList.add('rv-in'));
-    await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
-  });
-  await p.emulateMedia({ media: 'print' });
-  await p.pdf({ path: 'Rauf-Automation-Engineering.pdf', format: 'A4', printBackground: true,
-    margin: { top: '14mm', bottom: '14mm', left: '12mm', right: '12mm' } });
-  await b.close();
-})();
-JS
+node "C:/Claude Projects/web-studio/static-gate/gate.mjs" "C:/Claude Projects/n8n Arsenal"
 ```
+
+It must exit 0 before anything ships. Never weaken it to get green.
+
+Two things it will not catch, both of which have already been wrong here:
+
+- **Contrast on text you did not think of as text.** Stat labels, captions,
+  workflow refs and the footer all ran on `--ink-3`. It was `#6F665A`, 3.5:1,
+  and failed. It is now `#8E8477` at 5.1:1. `--ink-4` keeps the old value for
+  rules and dots — decoration only, never type.
+- **Keyboard reach into scrolling boxes.** Every wide `<pre>`, table and diagram
+  carries `data-scroll tabindex="0" role="region"` with a label. Add the same to
+  any new one, or it becomes unreachable without a mouse.
+
+## PDF
+
+The dossier is the primary call to action on the page — hero, `#next` and the
+footer all link to it. Regenerate it after any edit, or the page ships a file
+that contradicts it:
+
+```bash
+npm i playwright        # once
+node tools/render-pdf.mjs
+```
+
+47 A4 pages, ~1.7 MB, selectable text, diagrams still vector. The script forces
+every `.rv` reveal open and every lazy image loaded before printing — skip that
+and whole sections come out blank, because `.rv` starts at `opacity:0`.
+
+The page count and size appear as a label in **three** places. Search for
+`47 pp` and update all three whenever the output changes.
 
 Do **not** use a browser "save page as PDF" extension. Those rasterise the whole
 page through jsPDF into a handful of 14400pt sheets — the earlier export came out
-at 22 MB with no selectable text. The script above produces 47 A4 pages at ~1.4 MB.
+at 22 MB with no selectable text.
 
 ## Before sending
 
-- [ ] Contact block: phone, LinkedIn, GitHub. Search `raufnir.in@gmail.com` — three places.
-- [ ] `og:url` and a canonical link, once the Pages URL exists.
+- [ ] **LinkedIn, GitHub, phone.** Deliberately absent rather than guessed at —
+      no placeholder link ships from this page. Add each as a `<dt>`/`<dd>` pair
+      in the `.cta-side` list and mirror it in the footer `.sig`. Search for
+      `LinkedIn, GitHub and a phone number belong here`.
+- [ ] `og:url` and a canonical link, once the Pages URL exists. Both are written
+      and commented out at the top of `<head>` — replace `PAGES-URL` and uncomment.
+      `og:image` has to become absolute at the same time; relative OG images are
+      ignored by every scraper.
 - [ ] Section 04 states plainly that the DH ledger webhook currently 404s. Re-add the
       live URL once the workflow's production webhook is registered again.
 - [ ] Stats are hardcoded as of 22 Aug 2026. They live in the `data-count` attributes

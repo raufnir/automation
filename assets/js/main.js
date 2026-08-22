@@ -161,7 +161,12 @@
       if (ev.target === lb || (ev.target.classList && ev.target.classList.contains('lb-x'))) close();
     });
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && lb.classList.contains('open')) close();
+      if (!lb.classList.contains('open')) return;
+      if (ev.key === 'Escape') { close(); return; }
+      /* Trap. The dialog holds exactly one focusable control, so Tab and
+         Shift+Tab both resolve to the same place — keeping focus inside
+         instead of letting it walk into the page behind the overlay. */
+      if (ev.key === 'Tab') { ev.preventDefault(); lb.querySelector('.lb-x').focus(); }
     });
   }
 
@@ -244,6 +249,36 @@
         entries.forEach(function (e) { e.isIntersecting ? start() : stop(); });
       }, { threshold: 0 }).observe(cv);
     } else { start(); }
+  }
+
+  /* ---------------------------------------------------------------
+     8. Sticky bar — reveal once the hero has gone past.
+        Deliberately not "hide on scroll down": on a page this long the
+        reader is almost always scrolling down, and a bar that keeps
+        leaving is worse than one that is simply always there.
+     --------------------------------------------------------------- */
+  var bar2 = document.getElementById('topbar');
+  var hero = document.querySelector('.hero');
+  if (bar2 && hero) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { bar2.classList.toggle('up', !e.isIntersecting); });
+      }, { rootMargin: '-72% 0px 0px 0px', threshold: 0 }).observe(hero);
+    } else {
+      bar2.classList.add('up');
+    }
+  }
+
+  /* ---------------------------------------------------------------
+     9. Mobile contents — collapse again after a jump, so the reader
+        lands on the section rather than on a list covering it.
+     --------------------------------------------------------------- */
+  var mob = document.querySelector('.mobnav');
+  if (mob) {
+    mob.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (a) mob.removeAttribute('open');
+    });
   }
 
   /* ---------------------------------------------------------------

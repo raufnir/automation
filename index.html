@@ -20,28 +20,105 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.remove("no-js");</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312100E'/><circle cx='8' cy='16' r='3' fill='%23D98E32'/><circle cx='24' cy='9' r='3' fill='%23EDB868'/><circle cx='24' cy='23' r='3' fill='%236FA694'/><path d='M9.5 14.5 L22.5 9.8 M9.5 17.5 L22.5 22.2' stroke='%23D98E32' stroke-width='1.4' fill='none'/></svg>">
+<!-- ————————————————————————————————————————————————————————————————
+     CANONICAL URL — the one thing on this page that cannot be filled in
+     from the n8n instance. When GitHub Pages is switched on, replace both
+     occurrences of PAGES-URL below with the real address (no trailing
+     slash) and uncomment the canonical link. og:image must be absolute:
+     relative paths are ignored by every scraper.
+     e.g. https://raufnir.github.io/n8n-arsenal
+     ———————————————————————————————————————————————————————————————— -->
+<!-- <link rel="canonical" href="PAGES-URL/"> -->
+<!-- <meta property="og:url" content="PAGES-URL/"> -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Rauf",
+  "jobTitle": "Automation Engineer",
+  "email": "mailto:raufnir.in@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+  "knowsAbout": [
+    "n8n", "Workflow automation", "PostgreSQL", "Meta Conversions API",
+    "TikTok Events API", "Document AI", "Retrieval-grounded LLM agents",
+    "Fraud detection", "WhatsApp Business API", "Webhook API design"
+  ],
+  "description": "Automation engineer running fifteen production n8n workflows across five systems in three businesses — server-side ad attribution, a ten-layer cash-on-delivery fraud gate, and AI document processing against a live supplier ledger."
+}
+</script>
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
+<a class="skip" href="#estate">Skip to content</a>
+
 <div class="progress" aria-hidden="true"></div>
+
+<!-- ============================ STICKY BAR ============================
+     Slides in once the hero is behind you. On a page this long the contact
+     details being only at the top and the bottom means a reader who is
+     convinced in section 05 has to go looking. -->
+<div class="topbar" id="topbar">
+  <div class="shell topbar-in">
+    <div class="who">
+      <b>Rauf</b>
+      <span>Automation Engineer</span>
+    </div>
+    <nav aria-label="Jump to section">
+      <a href="#estate">The estate</a>
+      <a href="#focs">Fraud gate</a>
+      <a href="#index">Workflow index</a>
+      <a href="#why">Why me</a>
+    </nav>
+    <a class="btn ghost sm" href="mailto:raufnir.in@gmail.com?subject=Automation%20engineering%20role">Email</a>
+    <a class="btn primary sm" href="Rauf-Automation-Engineering.pdf" download>
+      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+      <span class="lbl-long">Dossier</span><span class="sub">PDF</span>
+    </a>
+  </div>
+</div>
 
 <!-- ============================ HERO ============================ -->
 <header class="hero">
   <canvas id="lattice" aria-hidden="true"></canvas>
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="shell hero-inner">
-    <div class="hero-kicker">
-      <span class="pip">Live instance &middot; verified 22 Aug 2026</span>
-      <span class="eyebrow dim">Automation Engineer &middot; n8n &middot; AI Workflow Systems</span>
+    <div>
+      <div class="hero-kicker">
+        <span class="pip">Live instance &middot; verified 22 Aug 2026</span>
+        <span class="eyebrow dim">Automation Engineer &middot; n8n &middot; AI Workflow Systems</span>
+      </div>
+      <h1>Automation that runs<br>when <em>nobody is watching</em></h1>
+      <p class="hero-thesis">Fifteen substantial production workflows across five systems in three businesses and two countries. <strong>Server-side ad attribution, a ten-layer cash-on-delivery fraud gate, and AI document processing</strong> that keeps a real supplier ledger accurate without anyone opening a spreadsheet.</p>
+
+      <div class="actions hero-actions">
+        <a class="btn primary" href="Rauf-Automation-Engineering.pdf" download>
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+          Download the dossier <span class="sub">47 pp &middot; 1.7 MB</span>
+        </a>
+        <a class="btn ghost" href="mailto:raufnir.in@gmail.com?subject=Automation%20engineering%20role">
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1"/><path d="m2.2 4.4 5.8 4 5.8-4"/></svg>
+          Email me
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <span>Rauf</span>
+        <a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a>
+        <span>Dhaka, Bangladesh &middot; UTC+6</span>
+      </div>
     </div>
-    <h1>Automation that runs<br>when <em>nobody is watching</em></h1>
-    <p class="hero-thesis">Fifteen substantial production workflows across five systems in three businesses and two countries. <strong>Server-side ad attribution, a ten-layer cash-on-delivery fraud gate, and AI document processing</strong> that keeps a real supplier ledger accurate without anyone opening a spreadsheet.</p>
-    <div class="hero-meta">
-      <span>Rauf</span>
-      <a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a>
-      <span>Dhaka, Bangladesh &middot; UTC+6</span>
-    </div>
+
+    <aside class="skim" aria-label="Suggested reading order">
+      <div class="hd">If you have ninety seconds</div>
+      <ol>
+        <li><a href="#focs"><span class="n">03</span><span><b>A ten-layer fraud gate</b><i>Six workflows, one Postgres schema, and a refused delivery that raises the risk tier on the next order.</i></span></a></li>
+        <li><a href="#statements"><span class="n">05</span><span><b>Photographs to a validated ledger</b><i>Four validation gates, one bounded retry, then a human. Nothing ambiguous is written silently.</i></span></a></li>
+        <li><a href="#index"><span class="n">09</span><span><b>The workflow index</b><i>Fifteen workflows with node counts, triggers and live status, read from the instance.</i></span></a></li>
+      </ol>
+      <p class="tail">Everything else here is depth. Section 13 tells you how to check any of it against the running instance.</p>
+    </aside>
   </div>
 </header>
 
@@ -49,8 +126,8 @@
 <div class="rail">
   <div class="shell">
     <div class="rail-grid">
-      <div class="rail-cell"><div class="v acc tnum" data-count="565">0</div><div class="k">Production runs</div></div>
-      <div class="rail-cell"><div class="v tnum" data-count="0">0</div><div class="k">Failed prod runs</div></div>
+      <div class="rail-cell lead"><div class="v acc tnum" data-count="565">0</div><div class="k">Production runs</div></div>
+      <div class="rail-cell lead"><div class="v tnum" data-count="0">0</div><div class="k">Failed prod runs</div></div>
       <div class="rail-cell"><div class="v tnum" data-count="1.2" data-dec="1" data-suffix="s">0</div><div class="k">Avg run time</div></div>
       <div class="rail-cell"><div class="v tnum" data-count="21">0</div><div class="k">Workflows built</div></div>
       <div class="rail-cell"><div class="v tnum" data-count="5">0</div><div class="k">Systems</div></div>
@@ -58,6 +135,30 @@
     </div>
     <p class="rail-note">Twenty-one workflows exist on the instance; the fifteen worth your time are documented here. Read directly from n8n on 22 August 2026. Across the full retained log of 643 executions there is one recorded error, on 11 August, in a chat agent that has a wired fallback path. Everything on this page was compiled from live workflow definitions rather than from memory.</p>
   </div>
+</div>
+
+<!-- ============================ MOBILE CONTENTS ============================
+     Below 1080px the side rail is hidden. Without this there was no way to
+     navigate thirteen sections on a phone except to scroll all of them. -->
+<div class="shell">
+  <details class="mobnav">
+    <summary>Contents &mdash; 13 sections</summary>
+    <ol>
+      <li><a href="#estate"><span class="n">01</span>The estate</a></li>
+      <li><a href="#ladder"><span class="n">02</span>Capability ladder</a></li>
+      <li><a href="#focs"><span class="n">03</span>Fraud control system</a></li>
+      <li><a href="#creditors"><span class="n">04</span>Aged creditors</a></li>
+      <li><a href="#statements"><span class="n">05</span>Statement pipeline</a></li>
+      <li><a href="#signal"><span class="n">06</span>Signal hub</a></li>
+      <li><a href="#chat"><span class="n">07</span>Conversational</a></li>
+      <li><a href="#foundation"><span class="n">08</span>Mail assistant</a></li>
+      <li><a href="#index"><span class="n">09</span>Workflow index</a></li>
+      <li><a href="#method"><span class="n">10</span>Method</a></li>
+      <li><a href="#stack"><span class="n">11</span>Stack</a></li>
+      <li><a href="#why"><span class="n">12</span>Why me</a></li>
+      <li><a href="#verify"><span class="n">13</span>Verify</a></li>
+    </ol>
+  </details>
 </div>
 
 <div class="shell">
@@ -133,11 +234,11 @@
 
   <div class="shots2 rv" style="margin-top:40px">
     <figure>
-      <div class="shot"><img src="assets/img/instance-workflows.jpg" alt="n8n instance overview listing 21 workflows organised into folders, with production execution statistics above." loading="lazy" width="1600" height="757"></div>
+      <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/instance-workflows.jpg" alt="n8n instance overview listing 21 workflows organised into folders, with production execution statistics above." loading="lazy" width="1600" height="757"></button>
       <figcaption>Twenty-one workflows organised into six project folders. Published systems carry a live badge.</figcaption>
     </figure>
     <figure>
-      <div class="shot"><img src="assets/img/instance-credentials.jpg" alt="The n8n credentials list showing Gmail, Google Sheets, header auth secrets, Meta CAPI, TikTok and Telegram credentials with usage counts." loading="lazy" width="1600" height="757"></div>
+      <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/instance-credentials.jpg" alt="The n8n credentials list showing Gmail, Google Sheets, header auth secrets, Meta CAPI, TikTok and Telegram credentials with usage counts." loading="lazy" width="1600" height="757"></button>
       <figcaption>Eighteen live credentials across twelve services. Note the separate production and test inbound secrets.</figcaption>
     </figure>
   </div>
@@ -243,7 +344,7 @@
           <p>You cannot simply block anything suspicious. Block too aggressively and you destroy real revenue in a market where most customers are legitimate and unverifiable. The system has to grade risk and respond in proportion, and it has to improve as real delivery outcomes come back from the courier.</p>
         </div>
 
-        <pre class="flow"><b>WF-1</b>  POST /otp/send      &rarr; validate BD number &rarr; 6-digit code, 5 min TTL &rarr; SMS
+        <pre class="flow" data-scroll tabindex="0" role="region" aria-label="Workflow call flow diagram — scrolls sideways"><b>WF-1</b>  POST /otp/send      &rarr; validate BD number &rarr; 6-digit code, 5 min TTL &rarr; SMS
         POST /otp/verify    &rarr; single-use lookup &rarr; <i>crypto.randomBytes(24)</i> token, 15 min TTL
 
 <b>WF-2</b>  POST /order/create  &rarr; phone &rarr; OTP token &rarr; duplicate &rarr; blacklist
@@ -263,7 +364,7 @@
                               &rarr; cancelled: <u>no_receive_count + 1</u>  &#8617; feeds WF-2</pre>
 
       <figure class="dgfig">
-        <div class="dg-wrap">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
           <svg class="dg" viewBox="0 0 980 470" role="img" aria-label="Map of the six Fake Order Control System workflows. An order enters WF-2, which routes to one of five outcomes. WF-2, WF-3 and WF-6 all call the shared dispatch worker WF-4. The courier reports back to WF-5, which increments the customer's refusal count in the shared orders table, feeding the risk score of their next order.">
             <defs>
               <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
@@ -400,7 +501,7 @@
 
         <div class="code">
           <div class="code-bar"><span>Risk Query &middot; Postgres</span><span class="src">FOCS WF-2</span></div>
-          <pre><code><span class="c">-- four independent risk signals, one round trip</span>
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: Risk Query · Postgres — FOCS WF-2 — scrolls sideways"><code><span class="c">-- four independent risk signals, one round trip</span>
 <span class="k">SELECT</span>
   <span class="k">COUNT</span>(*) <span class="k">FILTER</span> (<span class="k">WHERE</span> phone = $1
     <span class="k">AND</span> created_at &gt; <span class="k">NOW</span>() - <span class="k">INTERVAL</span> <span class="s">'10 minutes'</span>)      <span class="k">AS</span> recent_order_count,
@@ -414,7 +515,7 @@
 
         <div class="code">
           <div class="code-bar"><span>Compute Risk Decision &middot; Code node</span><span class="src">FOCS WF-2</span></div>
-          <pre><code><span class="k">let</span> tier;
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: Compute Risk Decision · Code node — FOCS WF-2 — scrolls sideways"><code><span class="k">let</span> tier;
 <span class="k">if</span> (successRate === <span class="k">null</span>) tier = <span class="s">'unknown'</span>;
 <span class="k">else if</span> (successRate &gt;= 80) tier = <span class="s">'high'</span>;
 <span class="k">else if</span> (successRate &gt;= 50) tier = <span class="s">'medium'</span>;
@@ -441,7 +542,7 @@
         </div>
 
       <figure class="dgfig">
-        <div class="dg-wrap">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
           <svg class="dg" viewBox="0 0 900 400" role="img" aria-label="The risk decision ladder. Courier delivery success rate maps to a tier, which maps to a response. Above 80 percent ships directly, 50 to 80 percent asks for confirmation, under 20 percent demands a 20 percent advance. Blacklist and two-or-more suspicion flags override the tier entirely and route to blocked or manual review.">
             <defs>
               <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
@@ -520,7 +621,7 @@
       </figure>
 
         <figure>
-          <div class="shot"><img src="assets/img/wf-focs-2-detail.jpg" alt="A closer view of the FOCS WF-2 canvas showing the on-canvas documentation note describing the ten layers." loading="lazy" width="1600" height="802"></div>
+          <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/wf-focs-2-detail.jpg" alt="A closer view of the FOCS WF-2 canvas showing the on-canvas documentation note describing the ten layers." loading="lazy" width="1600" height="802"></button>
           <figcaption>The dark panel is on-canvas documentation: which of the ten layers this workflow implements, what routes where, and which thresholds to tune once real order volume exists.</figcaption>
         </figure>
       </div>
@@ -541,7 +642,7 @@
           <li><b>Provider abstraction, documented.</b> The canvas note reads: swap the HTTP node and credential to change gateways. The SMS vendor is one node, not a dependency threaded through the system.</li>
         </ul>
         <figure>
-          <div class="shot"><img src="assets/img/wf-focs-1.jpg" alt="The FOCS WF-1 OTP Gateway canvas showing two separate webhook flows for sending and verifying one-time passcodes." loading="lazy" width="1600" height="802"></div>
+          <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/wf-focs-1.jpg" alt="The FOCS WF-1 OTP Gateway canvas showing two separate webhook flows for sending and verifying one-time passcodes." loading="lazy" width="1600" height="802"></button>
           <figcaption>Two independent endpoints sharing one phone normaliser. Upper path issues, lower path verifies and mints the order token.</figcaption>
         </figure>
       </div>
@@ -627,7 +728,7 @@
 
         <div class="code">
           <div class="code-bar"><span>Extract &amp; Classify &middot; system prompt, step 3</span><span class="src">DH Main Tracker</span></div>
-          <pre><code>STEP 3 - Mark isNoise=true (docType='noise') and give noiseReason for:
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: Extract & Classify · system prompt, step 3 — DH Main Tracker — scrolls sideways"><code>STEP 3 - Mark isNoise=true (docType='noise') and give noiseReason for:
 payroll (payee/reference contains "(PTY)_EBRS"), Tyme Bank payments or any
 reference containing "Salary" (wages), fuel or personal payments, FNB merchant
 settlement reports, or marketing/spam senders (LinkedIn, TikTok, Namecheap,
@@ -647,7 +748,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
 
         <div class="code">
           <div class="code-bar"><span>Recompute Gross-Credits-Net &middot; Code node</span><span class="src">DH Main Tracker</span></div>
-          <pre><code><span class="k">for</span> (<span class="k">const</span> r <span class="k">of</span> rows) {
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: Recompute Gross-Credits-Net · Code node — DH Main Tracker — scrolls sideways"><code><span class="k">for</span> (<span class="k">const</span> r <span class="k">of</span> rows) {
   <span class="k">const</span> bal = <span class="k">Number</span>(r.balance) || 0;
   <span class="k">if</span> (r.branch === <span class="s">'Dunnottar'</span> &amp;&amp; (r.status === <span class="s">'active'</span> || r.status === <span class="s">'settled'</span>)) {
     count++;
@@ -663,7 +764,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
         </div>
 
       <figure class="dgfig">
-        <div class="dg-wrap">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
           <svg class="dg" viewBox="0 0 900 340" role="img" aria-label="The zero-mail-day merge. The schedule trigger fans out to both the mail pipeline and a marker node. Both converge on a merge, so the ledger rebuild, Telegram summary and watermark update all run even on a day when no relevant mail arrived. Without the marker branch the entire reporting tail would be skipped.">
             <defs>
               <marker id="ah7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
@@ -752,7 +853,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
 
         <div class="code">
           <div class="code-bar"><span>Resolve Identity &amp; Classify Type &middot; excerpt</span><span class="src">DH Telegram Intake</span></div>
-          <pre><code><span class="c">// Telegram auto-captions would otherwise poison the name match</span>
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: Resolve Identity & Classify Type · excerpt — DH Telegram Intake — scrolls sideways"><code><span class="c">// Telegram auto-captions would otherwise poison the name match</span>
 <span class="k">if</span> (/photo from|forwarded|whatsapp|screenshot|document from/i.test(caption)) caption = <span class="s">''</span>;
 
 <span class="c">// branch inference tolerant of both real-world misspellings</span>
@@ -799,7 +900,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
           <p>This is CQRS, read-model caching, implemented in a no-code tool with four nodes. The canvas note says it plainly: read-only, never writes, never triggers side effects.</p>
         </div>
       <figure class="dgfig">
-        <div class="dg-wrap">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
           <svg class="dg" viewBox="0 0 900 340" role="img" aria-label="Write path and read path separated. The 49-node scheduled tracker and the 49-node Telegram intake both write to the data tables and render the ledger HTML into a cache row. A separate 4-node workflow serves that row over a GET webhook and performs no writes, so a page view can never trigger a recalculation.">
             <defs>
               <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
@@ -885,7 +986,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
     </article>
 
     <figure class="rv">
-      <div class="shot"><img src="assets/img/instance-datatables.jpg" alt="The n8n data tables list showing DH Meta, DH Ledger Html, DH Payment Log, DH Suppliers and DH Action Items with column counts." loading="lazy" width="1600" height="757"></div>
+      <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/instance-datatables.jpg" alt="The n8n data tables list showing DH Meta, DH Ledger Html, DH Payment Log, DH Suppliers and DH Action Items with column counts." loading="lazy" width="1600" height="757"></button>
       <figcaption>The five data tables behind the creditors system. DH Suppliers carries fourteen typed columns including the full aging buckets; DH Meta holds the watermark and last-run KPIs; DH Ledger Html is a pure render cache. This is a designed data model, not a pile of columns.</figcaption>
     </figure>
 
@@ -933,7 +1034,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
 
         <div class="code">
           <div class="code-bar"><span>parseMoney &middot; generated from lib/normalize.mjs</span><span class="src">Statements: Ingest &amp; Extract</span></div>
-          <pre><code><span class="k">function</span> parseMoney(raw) {
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: parseMoney · generated from lib/normalize.mjs — Statements: Ingest & Extract — scrolls sideways"><code><span class="k">function</span> parseMoney(raw) {
   <span class="k">let</span> s = <span class="k">String</span>(raw).trim(), negative = <span class="k">false</span>;
   <span class="k">if</span> (s === <span class="s">''</span> || s === <span class="s">'-'</span> || s === <span class="s">'–'</span> || s === <span class="s">'—'</span>) <span class="k">return</span> 0;
 
@@ -976,7 +1077,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
         <h4 style="margin-top:8px">Three validation gates and a confidence status</h4>
         <div class="code">
           <div class="code-bar"><span>normalizeStatement &middot; validation</span><span class="src">Statements: Ingest &amp; Extract</span></div>
-          <pre><code><span class="c">// gate 1: the model blended two tables together</span>
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: normalizeStatement · validation — Statements: Ingest & Extract — scrolls sideways"><code><span class="c">// gate 1: the model blended two tables together</span>
 <span class="k">const</span> bucketArraysMismatched = labelsLen !== valuesLen;
 <span class="k">if</span> (bucketArraysMismatched) {
   notes += <span class="s">`bucket_labels/bucket_values length mismatch (${labelsLen} vs ${valuesLen})`</span>
@@ -1011,7 +1112,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
 
 
       <figure class="dgfig">
-        <div class="dg-wrap">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
           <svg class="dg" viewBox="0 0 900 400" role="img" aria-label="The statement validation funnel. Mail is classified four ways, only statements continue. Attachments are unpacked including ZIP archives, then vision-extracted. Four conditions must all hold for a row to be marked OK: confidence at least 0.75, branch resolved, bucket arrays the same length, and buckets summing to the stated total. Anything failing gets one further extraction attempt, then is written flagged for a human.">
             <defs>
               <marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
@@ -1102,7 +1203,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
         <figcaption>Four independent conditions gate the ledger. A row that fails any one of them gets a single bounded retry and is then written flagged rather than dropped, so the pipeline is always honest about what it could not read.</figcaption>
       </figure>
           <figure>
-            <div class="shot"><img src="assets/img/wf-statements-ingest-detail.jpg" alt="A closer view of the statement classifier with its five labelled outputs and the archive decompression branch." loading="lazy" width="1600" height="802"></div>
+            <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/wf-statements-ingest-detail.jpg" alt="A closer view of the statement classifier with its five labelled outputs and the archive decompression branch." loading="lazy" width="1600" height="802"></button>
             <figcaption>Closer on the classifier outputs and the ZIP decompression branch feeding back into extraction.</figcaption>
           </figure>
 
@@ -1154,7 +1255,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
 
       <div class="code">
         <div class="code-bar"><span>Clean Match Keys &middot; Code node, verbatim comments</span><span class="src">Ehumu Signal Hub</span></div>
-        <pre><code><span class="c">// Only a real browser session gives us a usable customer IP.</span>
+        <pre data-scroll tabindex="0" role="region" aria-label="Code: Clean Match Keys · Code node, verbatim comments — Ehumu Signal Hub — scrolls sideways"><code><span class="c">// Only a real browser session gives us a usable customer IP.</span>
 <span class="c">// LazyChat / REST orders arrive as user_agent 'GuzzleHttp/7' with LazyChat's</span>
 <span class="c">// own datacenter IP. Sending that to Meta creates the hot-IP diagnostic and</span>
 <span class="c">// geolocates a Bangladeshi customer to a US datacenter. Omit, never falsify.</span>
@@ -1177,7 +1278,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
       <p class="muted read">Three comments, three different lessons that each cost somebody a debugging session. <em>Omit, never falsify</em> is the whole philosophy of the system in three words.</p>
 
       <figure class="dgfig">
-        <div class="dg-wrap">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
           <svg class="dg" viewBox="0 0 900 360" role="img" aria-label="The signal hub decision path. An order status arrives, is hashed, then match keys are cleaned: empty keys are deleted because Meta counts them against match quality, hashed phone is added as an external id, and the client IP and user agent are dropped unless the user agent is a real browser. Events older than sixty days go to TikTok only; everything else goes to both platforms.">
             <defs>
               <marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
@@ -1274,7 +1375,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
           <li><b>The customer always gets a reply.</b> The agent node has its error output wired to a fallback WhatsApp message, so an LLM provider outage produces an apology, not a dead conversation.</li>
         </ul>
         <figure>
-          <div class="shot"><img src="assets/img/wf-grocery-whatsapp.jpg" alt="The Grocery Customer WhatsApp Agent canvas: WhatsApp trigger, text check, catalogue read, agent with model and memory attached, and success and fallback reply nodes." loading="lazy" width="1600" height="802"></div>
+          <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/wf-grocery-whatsapp.jpg" alt="The Grocery Customer WhatsApp Agent canvas: WhatsApp trigger, text check, catalogue read, agent with model and memory attached, and success and fallback reply nodes." loading="lazy" width="1600" height="802"></button>
           <figcaption>Note the two reply paths out of the agent. Success and error are both handled, which is why this workflow has run in production without a customer ever seeing silence.</figcaption>
         </figure>
       </div>
@@ -1314,7 +1415,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
         </ul>
         <div class="code">
           <div class="code-bar"><span>Normalize Extracted Lead &middot; second-layer validation</span><span class="src">Telegram Lead-Gen</span></div>
-          <pre><code><span class="c">// never lose a value the lead gave earlier in the conversation</span>
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: Normalize Extracted Lead · second-layer validation — Telegram Lead-Gen — scrolls sideways"><code><span class="c">// never lose a value the lead gave earlier in the conversation</span>
 <span class="k">const</span> name  = <span class="k">String</span>(extracted.name  || core.existingName  || <span class="s">''</span>).trim();
 <span class="k">const</span> email = <span class="k">String</span>(extracted.email || core.existingEmail || <span class="s">''</span>).trim().toLowerCase();
 <span class="k">const</span> phone = <span class="k">String</span>(extracted.phone || core.existingPhone || <span class="s">''</span>).trim();
@@ -1323,7 +1424,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
 <span class="k">const</span> readyConfirmed = extracted.ready === <span class="k">true</span> &amp;&amp; !!name &amp;&amp; !!email &amp;&amp; !!phone;</code></pre>
         </div>
       <figure class="dgfig">
-        <div class="dg-wrap">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
           <svg class="dg" viewBox="0 0 900 330" role="img" aria-label="Dual-agent lead capture. A warm conversational model at temperature 0.6 talks to the lead, while a cheap deterministic model at temperature 0 extracts contact fields. Each has its own schema and its own repair model for malformed JSON. Code then re-verifies the extracted fields before any handoff, and a guard ensures sales is emailed only once per lead.">
             <defs>
               <marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
@@ -1430,7 +1531,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
           <li><b>Forced classification.</b> Every draft is tagged Inquiry, Order, Support or Other, and the reply subject is a deterministic "Re: " plus the original.</li>
         </ul>
         <figure>
-          <div class="shot"><img src="assets/img/wf-smart-email.jpg" alt="The Smart Email Response canvas with a large green documentation note explaining that nothing is sent automatically, above a Gmail trigger, agent, and draft creation node." loading="lazy" width="1600" height="802"></div>
+          <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/wf-smart-email.jpg" alt="The Smart Email Response canvas with a large green documentation note explaining that nothing is sent automatically, above a Gmail trigger, agent, and draft creation node." loading="lazy" width="1600" height="802"></button>
           <figcaption>The note is the point: nothing is sent automatically, review and hit send manually. Human approval enforced by architecture rather than by policy.</figcaption>
         </figure>
       </div>
@@ -1447,7 +1548,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
     <h2>Workflow index</h2>
     <p class="lede">The fifteen worth your time. Node counts and status read from the live instance on 22 August 2026.</p>
   </div>
-  <div class="tw rv">
+  <div class="tw rv" data-scroll tabindex="0" role="region" aria-label="Workflow index table — scrolls sideways">
     <table>
       <thead>
         <tr><th>Workflow</th><th>System</th><th>Nodes</th><th>Trigger</th><th>Status</th><th>What it does</th></tr>
@@ -1504,7 +1605,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
     <h2>Stack in production</h2>
     <p class="lede">Everything below is authenticated and running on the live instance. It is not a list of things I have read about.</p>
   </div>
-  <div class="tw rv">
+  <div class="tw rv" data-scroll tabindex="0" role="region" aria-label="Production stack table — scrolls sideways">
     <table>
       <thead><tr><th>Layer</th><th>In use</th><th>Where it runs</th></tr></thead>
       <tbody>
@@ -1552,7 +1653,7 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
 
   <div class="stack-m">
     <figure class="rv">
-      <div class="shot"><img src="assets/img/overview-stats.jpg" alt="The n8n executions log showing consecutive successful runs of the Ehumu Signal Hub with timestamps and sub-two-second run times, above headline statistics reading 565 production executions and a 0% failure rate." loading="lazy" width="1600" height="757"></div>
+      <button class="shot" type="button" aria-haspopup="dialog"><img src="assets/img/overview-stats.jpg" alt="The n8n executions log showing consecutive successful runs of the Ehumu Signal Hub with timestamps and sub-two-second run times, above headline statistics reading 565 production executions and a 0% failure rate." loading="lazy" width="1600" height="757"></button>
       <figcaption>The live execution log, captured 22 August 2026. Consecutive successes with real timestamps, sub-two-second run times, and a headline failure rate of 0% across 565 production executions.</figcaption>
     </figure>
 
@@ -1575,11 +1676,62 @@ Only extract facts stated in the text. Leave fields blank/zero if not present.
 </div><!-- /.layout -->
 </div><!-- /.shell -->
 
+<!-- ============================ CLOSE ============================
+     The page used to end on section 13 and hand the reader nothing to do.
+     Three actions, all of which lead somewhere real. -->
+<section class="cta" id="next" aria-labelledby="next-h">
+  <div class="shell cta-in">
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow">The next step</span>
+        <h2 id="next-h" style="margin-top:12px">Any of this is open to inspection</h2>
+        <p class="lede">Three ways to take it further, in the order that costs you the least time.</p>
+
+        <ul class="pts" style="margin-bottom:30px">
+          <li><b>Take the dossier.</b> The same material as this page, paginated to A4 with selectable text and every diagram intact. Easier to forward to a hiring manager than a link, and it reads the same offline.</li>
+          <li><b>Pick a workflow and ask me to open it.</b> I will screen-share the instance and walk it node by node &mdash; including the three things in this estate I would design differently now.</li>
+          <li><b>Bring a statement the money parser should not survive.</b> A format it has never seen tells you more in ten minutes than a whiteboard exercise does in an hour. Section&nbsp;13 lists four more of those.</li>
+        </ul>
+
+        <div class="actions">
+          <a class="btn primary" href="Rauf-Automation-Engineering.pdf" download>
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+            Download the dossier <span class="sub">47 pp &middot; 1.7 MB</span>
+          </a>
+          <a class="btn ghost" href="mailto:raufnir.in@gmail.com?subject=Automation%20engineering%20role&amp;body=Hello%20Rauf%2C%0A%0AI%20read%20the%20automation%20engineering%20page.%20I%27d%20like%20to%20talk%20about%3A%0A%0A">
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1"/><path d="m2.2 4.4 5.8 4 5.8-4"/></svg>
+            Email me
+          </a>
+        </div>
+      </div>
+
+      <div class="cta-side">
+        <div class="hd">Details</div>
+        <dl>
+          <dt>Name</dt><dd>Rauf</dd>
+          <dt>Role</dt><dd>Automation engineer &mdash; n8n, AI workflow systems</dd>
+          <dt>Based</dt><dd>Dhaka, Bangladesh &middot; UTC+6</dd>
+          <dt>Email</dt><dd><a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a></dd>
+          <dt>Instance</dt><dd>Self-hosted n8n &middot; 21 workflows &middot; 18 credentials &middot; read 22 Aug 2026</dd>
+        </dl>
+        <!-- ————————————————————————————————————————————————————————
+             LinkedIn, GitHub and a phone number belong here. They are
+             left out rather than guessed at. Add each as another
+             <dt>/<dd> pair above, and mirror it in the footer .sig —
+             no placeholder link ships from this page.
+             ———————————————————————————————————————————————————————— -->
+        <p class="ev" style="font-family:var(--mono);font-size:11px;color:var(--ink-3);line-height:1.8;margin:0;padding-top:4px;border-top:1px solid var(--rule)">Would rather pick your own starting point? Section&nbsp;09 is the full index &mdash; fifteen workflows with node counts and live status.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="shell foot-in">
     <div class="sig">
       <span class="nm">Rauf</span>
       <a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a>
+      <a href="Rauf-Automation-Engineering.pdf" download>Download the dossier &middot; 47 pp &middot; 1.7 MB</a>
       <span class="muted">Dhaka, Bangladesh &middot; UTC+6</span>
     </div>
     <p>Compiled 22 August 2026 directly from the live n8n instance. Node counts, integration names, execution figures, prompt text and quoted code comments were read from workflow definitions and the execution log rather than reconstructed from memory. Where something could not be verified, it is marked as such rather than estimated. Client names and business details appear with permission.</p>

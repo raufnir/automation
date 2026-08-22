@@ -15,8 +15,12 @@
 
   /* ink */
   --ink:    #F2ECE3;
-  --ink-2:  #A89C8B;
-  --ink-3:  #6F665A;
+  --ink-2:  #B3A796;
+  --ink-3:  #8E8477;   /* 5.1:1 on --ground. Was #6F665A at 3.5:1 and carried
+                          real body copy — stat labels, captions, refs, footer.
+                          Raised rather than restricted: every use of it here is
+                          text somebody is meant to read. */
+  --ink-4:  #6F665A;   /* decorative only — rules, inactive dots. Never text. */
 
   /* rules */
   --rule:   #2B2620;
@@ -29,7 +33,8 @@
   --amber-wash: rgba(217,142,50,.09);
   --sage:       #6FA694;
   --sage-wash:  rgba(111,166,148,.10);
-  --rust:       #C4553A;
+  --rust:       #D4674A;
+  --rust-wash:  rgba(212,103,74,.10);
 
   /* type */
   --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
@@ -47,7 +52,7 @@
 
 *,*::before,*::after{ box-sizing:border-box }
 
-html{ scroll-behavior:smooth; scroll-padding-top:88px; -webkit-text-size-adjust:100% }
+html{ scroll-behavior:smooth; scroll-padding-top:82px; -webkit-text-size-adjust:100% }
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto } }
 
 body{
@@ -158,7 +163,14 @@ h4{ font-family:var(--ui); font-size:15.5px; font-weight:600; letter-spacing:-.0
 
 /* ---------- stat rail ---------- */
 .rail{ position:relative; border-top:1px solid var(--rule); background:var(--ground) }
-.rail-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule) }
+.rail-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--rule) }
+@media (min-width:620px){ .rail-grid{ grid-template-columns:repeat(3,1fr) } }
+@media (min-width:1040px){ .rail-grid{ grid-template-columns:1.5fr 1.5fr 1fr 1fr 1fr 1fr } }
+/* Six identical cells made the 565 and the 0 no more important than the 12.
+   Those two are the claim; the rest are context. */
+@media (min-width:1040px){
+  .rail-cell.lead .v{ font-size:clamp(38px,4.4vw,54px) }
+}
 .rail-cell{ background:var(--ground); padding:20px 18px 18px }
 .rail-cell .v{
   font-family:var(--display); font-size:clamp(30px,3.6vw,42px); line-height:1;
@@ -298,7 +310,7 @@ figure{ margin:0; display:flex; flex-direction:column; gap:10px }
 }
 .shot:hover::after{ opacity:1; transform:none }
 figcaption{ font-family:var(--mono); font-size:11.5px; color:var(--ink-3); line-height:1.7 }
-.shots2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px }
+.shots2{ display:grid; grid-template-columns:minmax(0,1fr); gap:26px }
 
 /* ---------- practices ---------- */
 .pracgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(288px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule) }
@@ -459,6 +471,179 @@ figure.dgfig{ gap:12px }
 /* section-level figures (instance shots) sit full width already */
 .sec > figure, .stack-l > figure{ width:100% }
 
+
+/* ==========================================================================
+   Conversion layer
+   The page was a document with no way out of it. Everything below exists so a
+   reader convinced at any point on a very long scroll can act without going
+   back to the top: a persistent bar, one primary action, and a close that
+   names the next step instead of trailing off.
+   ========================================================================== */
+
+/* ---------- skip link ---------- */
+.skip{
+  position:absolute; left:12px; top:-64px; z-index:300;
+  padding:10px 16px; background:var(--amber); color:#160F06;
+  font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+  border-radius:2px; transition:top .2s var(--ease);
+}
+.skip:focus{ top:12px; color:#160F06 }
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:9px; white-space:nowrap;
+  font-family:var(--ui); font-size:14px; font-weight:600; letter-spacing:-.005em;
+  padding:11px 18px; border-radius:2px; border:1px solid transparent; cursor:pointer;
+  transition:background .22s var(--ease), border-color .22s var(--ease),
+             color .22s var(--ease), transform .22s var(--ease);
+}
+.btn:active{ transform:translateY(1px) }
+.btn .ic{ width:15px; height:15px; flex:none }
+.btn .sub{ font-family:var(--mono); font-size:10.5px; font-weight:400; letter-spacing:.06em; opacity:.75 }
+
+.btn.primary{ background:var(--amber); color:#160F06; border-color:var(--amber) }
+.btn.primary:hover{ background:var(--amber-2); color:#160F06; border-color:var(--amber-2) }
+
+.btn.ghost{ background:transparent; color:var(--ink); border-color:var(--rule-2) }
+.btn.ghost:hover{ background:var(--surface-2); color:var(--ink); border-color:var(--ink-3) }
+
+.btn.sm{ font-size:13px; padding:8px 14px }
+
+.actions{ display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+
+/* ---------- sticky top bar ---------- */
+.topbar{
+  position:fixed; inset:0 0 auto 0; z-index:110;
+  background:rgba(18,16,14,.93); backdrop-filter:blur(10px) saturate(140%);
+  border-bottom:1px solid var(--rule);
+  transform:translateY(-101%); transition:transform .34s var(--ease-out);
+}
+.topbar.up{ transform:none }
+/* Tabbing from the top of the page reaches the bar before it has been
+   revealed. A fixed element cannot be scrolled into view, so without this the
+   focus ring lands off-screen — WCAG 2.4.11, and invisible to axe. */
+.topbar:focus-within{ transform:none }
+@media (prefers-reduced-motion:reduce){ .topbar{ transition:none } }
+.topbar-in{
+  display:flex; align-items:center; gap:clamp(12px,2.4vw,28px);
+  min-height:58px; padding-block:9px;
+}
+.topbar .who{ display:flex; align-items:baseline; gap:10px; margin-right:auto; min-width:0 }
+.topbar .who b{
+  font-family:var(--display); font-size:21px; font-weight:400;
+  color:var(--ink); letter-spacing:-.01em;
+}
+.topbar .who span{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink-3); white-space:nowrap;
+}
+@media (max-width:700px){ .topbar .who span{ display:none } }
+.topbar nav{ display:flex; gap:20px }
+@media (max-width:980px){ .topbar nav{ display:none } }
+.topbar nav a{
+  font-size:13.5px; color:var(--ink-2); white-space:nowrap;
+  border-bottom:1px solid transparent; padding-bottom:2px;
+  transition:color .22s var(--ease), border-color .22s var(--ease);
+}
+.topbar nav a:hover{ color:var(--ink); border-bottom-color:var(--amber) }
+@media (max-width:420px){ .topbar .lbl-long{ display:none } }
+
+/* ---------- hero, two columns ---------- */
+.hero-inner{
+  display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(34px,4.6vw,60px);
+  align-items:start;
+}
+@media (min-width:1180px){ .hero-inner{ grid-template-columns:minmax(0,1fr) 366px } }
+.hero-actions{ margin-top:32px }
+.hero-meta{ margin-top:26px }
+
+/* the skim panel — orientation for someone with ninety seconds */
+.skim{
+  border:1px solid var(--rule-2); background:rgba(26,23,20,.7);
+  border-radius:2px; padding:22px 22px 20px;
+}
+@media (min-width:1180px){ .skim{ margin-top:6px } }
+.skim .hd{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.17em; text-transform:uppercase;
+  color:var(--sage); margin-bottom:14px;
+}
+.skim ol{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column }
+.skim li + li{ border-top:1px solid var(--rule) }
+.skim a{
+  display:grid; grid-template-columns:26px minmax(0,1fr); gap:12px;
+  padding:13px 0; color:var(--ink-2); transition:color .22s var(--ease);
+}
+.skim a:hover{ color:var(--ink) }
+.skim a .n{ font-family:var(--mono); font-size:11px; color:var(--amber); padding-top:3px }
+.skim a b{ display:block; font-size:15px; font-weight:600; color:var(--ink); line-height:1.35 }
+.skim a:hover b{ color:var(--amber-2) }
+.skim a i{
+  display:block; font-style:normal; font-family:var(--mono); font-size:11px;
+  color:var(--ink-3); line-height:1.6; margin-top:4px;
+}
+.skim .tail{
+  margin-top:14px; padding-top:14px; border-top:1px solid var(--rule);
+  font-family:var(--mono); font-size:11px; color:var(--ink-3); line-height:1.7;
+}
+
+/* ---------- mobile contents ---------- */
+.mobnav{ display:none; border-bottom:1px solid var(--rule); background:var(--ground) }
+@media (max-width:1080px){ .mobnav{ display:block } }
+.mobnav summary{
+  list-style:none; cursor:pointer; padding:15px 0;
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-2);
+}
+.mobnav summary::-webkit-details-marker{ display:none }
+.mobnav summary::after{
+  content:""; width:8px; height:8px; margin-left:auto;
+  border-right:1.5px solid var(--ink-3); border-bottom:1.5px solid var(--ink-3);
+  transform:rotate(45deg) translate(-2px,-2px); transition:transform .25s var(--ease);
+}
+.mobnav[open] summary::after{ transform:rotate(-135deg) translate(-2px,-2px) }
+.mobnav ol{
+  list-style:none; margin:0; padding:0 0 18px;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:0 22px;
+}
+.mobnav ol a{ display:flex; gap:10px; align-items:baseline; padding:8px 0; font-size:14px; color:var(--ink-2) }
+.mobnav ol a .n{ font-family:var(--mono); font-size:10.5px; color:var(--amber) }
+
+/* ---------- closing call ---------- */
+.cta{ border-top:1px solid var(--rule); background:var(--ground-deep) }
+.cta-in{ padding-block:clamp(56px,7vw,88px) }
+.cta-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(28px,4vw,56px); align-items:start }
+@media (min-width:900px){ .cta-grid{ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) } }
+.cta h2{ margin-bottom:16px }
+.cta .lede{ margin-bottom:28px }
+.cta-side{
+  border:1px solid var(--rule); background:var(--surface); border-radius:2px;
+  padding:22px 22px 24px; display:flex; flex-direction:column; gap:16px;
+}
+.cta-side .hd{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.17em; text-transform:uppercase;
+  color:var(--ink-3);
+}
+.cta-side dl{ margin:0; display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 18px; align-items:baseline }
+.cta-side dt{ font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3) }
+.cta-side dd{ margin:0; font-size:14.5px; color:var(--ink) }
+.cta-side dd a{ border-bottom:1px solid var(--rule-2) }
+.cta-side dd a:hover{ border-bottom-color:var(--amber) }
+
+/* ---------- screenshot trigger ----------
+   Was a <div> with a delegated click handler, so the lightbox — the only way
+   to read a screenshot at full size — was unreachable by keyboard. */
+button.shot{
+  display:block; width:100%; padding:0; margin:0; font:inherit; color:inherit;
+  text-align:left; appearance:none;
+}
+
+/* ---------- keyboard-reachable scroll regions ----------
+   A <pre> or table that scrolls sideways cannot be scrolled by keyboard unless
+   it can hold focus. tabindex makes it focusable, this makes that visible, and
+   the label tells a screen-reader user what they have landed in. */
+[data-scroll]:focus-visible{ outline:2px solid var(--amber); outline-offset:2px }
+
 /* ==========================================================================
    Print
    The browser-extension export produced 4 sheets of 1366x14400pt at 22MB.
@@ -475,7 +660,27 @@ figure.dgfig{ gap:12px }
   }
   html,body{ background:#fff !important; color:#14110e !important; font-size:10.5pt }
 
-  .progress,.sidenav,.lb,#lattice,.hero-veil,.shot::after{ display:none !important }
+  .progress,.sidenav,.lb,#lattice,.hero-veil,.shot::after,
+  .topbar,.skip,.mobnav,.actions{ display:none !important }
+
+  /* The conversion layer is a screen affordance. In a PDF a download button
+     is dead ink, but the contact block behind it is the whole point of the
+     document — so the buttons go and the details stay. */
+  .hero-inner{ display:block }
+  .skim{
+    border:1px solid var(--rule); background:#faf9f7; padding:9pt 11pt;
+    margin-top:12pt; page-break-inside:avoid; break-inside:avoid;
+  }
+  .skim .hd{ color:#245c4c }
+  .skim a{ color:#14110e; padding:5pt 0 }
+  .skim a b{ color:#14110e; font-size:10pt }
+  .skim a i{ color:#3d3831; max-width:78ch }
+  .skim .tail{ color:#6b6459 }
+  .cta{ background:#fff; border-top:1px solid var(--rule) }
+  .cta-in{ padding-block:16pt }
+  .cta-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:18pt }
+  .cta-side{ background:#faf9f7; border:1px solid var(--rule); page-break-inside:avoid; break-inside:avoid }
+  button.shot{ cursor:default }
   .rv,.rv-in{ opacity:1 !important; transform:none !important }
 
   .layout{ display:block }
