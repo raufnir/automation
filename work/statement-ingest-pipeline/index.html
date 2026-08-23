@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statement Ingest Pipeline &middot; Rauf Ibna Rafiq</title>
+<meta name="description" content="Gmail to a validated supplier ledger: four-way classification, ZIP unpacking, vision extraction, a hardened money parser, four validation gates and a bounded retry.">
+<meta name="author" content="Rauf Ibna Rafiq">
+<meta name="theme-color" content="#12100E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Statement Ingest Pipeline &middot; Rauf Ibna Rafiq">
+<meta property="og:description" content="Gmail to a validated supplier ledger: four-way classification, ZIP unpacking, vision extraction, a hardened money parser, four validation gates and a bounded retry.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.remove("no-js");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312100E'/><circle cx='8' cy='16' r='3' fill='%23D98E32'/><circle cx='24' cy='9' r='3' fill='%23EDB868'/><circle cx='24' cy='23' r='3' fill='%236FA694'/><path d='M9.5 14.5 L22.5 9.8 M9.5 17.5 L22.5 22.2' stroke='%23D98E32' stroke-width='1.4' fill='none'/></svg>">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"></div>
+
+<div class="topbar up" id="topbar">
+  <div class="shell topbar-in">
+    <div class="who">
+      <b><a href="../../index.html">Rauf Ibna Rafiq</a></b>
+      <span>AI Automation Engineer</span>
+    </div>
+    <nav aria-label="Sections">
+      <a href="../../work/index.html">Work</a>
+      <a href="../../index.html#skills">Skills</a>
+      <a href="../../index.html#about">About</a>
+      <a href="../../index.html#next">Contact</a>
+    </nav>
+    <a class="btn primary sm" href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>
+      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+      <span class="lbl-long">CV</span><span class="sub">PDF</span>
+    </a>
+  </div>
+</div>
+
+<div class="shell subhead">
+  <p class="crumb"><a href="../../index.html">Home</a> <span aria-hidden="true">/</span> Statement Ingest Pipeline</p>
+</div>
+
+<div class="shell">
+<div class="layout solo">
+<main id="main">
+<div class="casemeta rv">
+  <p class="k">Client &middot; AutoXinity &middot; Jun&ndash;Jul 2026 &middot; Built</p>
+  <p class="outcome"><b>Outcome.</b> Gmail ingestion and vision extraction feeding the supplier dashboard that replaced manual reconciliation for a multi-branch retail client.</p>
+</div>
+<section class="sec" id="statements">
+  <div class="sec-head rv">
+    <span class="num">Case study</span>
+    <h1>Statement Ingest Pipeline</h1>
+    <p class="lede">The workflow I would point at first if the question is whether I can be trusted with data that becomes somebody's financial position.</p>
+  </div>
+
+  <div class="stack-l">
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags">
+          <span class="tag hot">22 nodes</span><span class="tag">Gmail trigger</span><span class="tag">Text classifier</span>
+          <span class="tag">Vision extraction</span><span class="tag">ZIP handling</span><span class="tag">Google Sheets</span>
+        </div>
+        <h3>Mail to a validated ledger</h3>
+      </div>
+      <div class="proj-body">
+        <p class="lead">Mail arrives, gets classified into four categories with a Gmail label applied on every branch, attachments are unpacked including ZIP archives, documents go through vision extraction, and the result is scored before it is allowed anywhere near the ledger.</p>
+
+        <div class="call">
+          <span class="l">The hard part</span>
+          <p>An extraction that is ninety percent right is worse than no extraction at all, because nobody notices the other ten percent until a supplier calls. The pipeline has to know when it is unsure, and say so in a way that stops the bad row rather than logging a warning nobody reads.</p>
+        </div>
+
+        <ul class="pts">
+          <li><b>The classifier sees attachment filenames.</b> Its input block is subject, sender, <em>the list of attachment filenames</em>, and the first five hundred characters of the body. Filenames carry a great deal of signal about what a document is, and almost nobody includes them.</li>
+          <li><b>Four categories with written definitions, plus a fallback.</b> Statement, Order, Debit, Inquiry, each described in a sentence rather than named and hoped for, with <code>fallback: 'other'</code> and auto-fixing enabled.</li>
+          <li><b>Every branch labels the mail.</b> Even categories the pipeline does not process get their Gmail label applied, so the mailbox stays organised as a side effect.</li>
+          <li><b>ZIP archives are unpacked in-flow.</b> Suppliers who email a compressed folder of statements are handled rather than skipped.</li>
+          <li><b>One extraction node, two media types.</b> The vision request branches on MIME type internally to send either an image block or a document block, so PDFs and photographs share a single code path.</li>
+        </ul>
+
+        <div class="call sage">
+          <span class="l">The detail that says the most</span>
+          <p>The largest Code node opens with: <em>generated inline copy of lib/normalize.mjs, do not hand-edit, regenerate with tools/render-node-code.mjs</em>. There is a versioned source library and a render script behind these workflows. That is source control and code reuse applied to n8n, which is genuinely rare.</p>
+        </div>
+
+        <div class="code">
+          <div class="code-bar"><span>parseMoney &middot; generated from lib/normalize.mjs</span><span class="src">Statements: Ingest &amp; Extract</span></div>
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: parseMoney · generated from lib/normalize.mjs — Statements: Ingest & Extract — scrolls sideways"><code><span class="k">function</span> parseMoney(raw) {
+  <span class="k">let</span> s = <span class="k">String</span>(raw).trim(), negative = <span class="k">false</span>;
+  <span class="k">if</span> (s === <span class="s">''</span> || s === <span class="s">'-'</span> || s === <span class="s">'–'</span> || s === <span class="s">'—'</span>) <span class="k">return</span> 0;
+
+  <span class="c">// four ways a South African statement writes a negative</span>
+  <span class="k">if</span> (/CR$/i.test(s))      { negative = <span class="k">true</span>; s = s.replace(/CR$/i, <span class="s">''</span>).trim(); }  <span class="c">// 1234.56 CR</span>
+  <span class="k">if</span> (/^\(.*\)$/.test(s))  { negative = <span class="k">true</span>; s = s.slice(1, -1).trim(); }          <span class="c">// (1234.56)</span>
+  <span class="k">if</span> (/-\s*$/.test(s))     { negative = <span class="k">true</span>; s = s.replace(/-\s*$/, <span class="s">''</span>).trim(); }   <span class="c">// 1234.56-</span>
+  <span class="k">if</span> (/^-/.test(s))        { negative = <span class="k">true</span>; s = s.slice(1).trim(); }              <span class="c">// -1234.56</span>
+
+  s = s.replace(/^(R|ZAR|\$|€|£)\s*/i, <span class="s">''</span>).trim();
+
+  <span class="c">// comma or dot as the decimal separator? whichever appears LAST wins,</span>
+  <span class="c">// and a lone comma only decimalises when the final group is 2 digits</span>
+  <span class="k">const</span> hasComma = s.includes(<span class="s">','</span>), hasDot = s.includes(<span class="s">'.'</span>);
+  <span class="k">if</span> (hasComma &amp;&amp; hasDot) {
+    s = (s.lastIndexOf(<span class="s">','</span>) &gt; s.lastIndexOf(<span class="s">'.'</span>))
+      ? s.replace(/\./g, <span class="s">''</span>).replace(<span class="s">','</span>, <span class="s">'.'</span>)   <span class="c">// 1.234,56</span>
+      : s.replace(/,/g, <span class="s">''</span>);                       <span class="c">// 1,234.56</span>
+  } <span class="k">else if</span> (hasComma) {
+    <span class="k">const</span> parts = s.split(<span class="s">','</span>), last = parts[parts.length - 1];
+    s = (last.length === 2) ? parts.slice(0, -1).join(<span class="s">''</span>) + <span class="s">'.'</span> + last : s.replace(/,/g, <span class="s">''</span>);
+  }
+
+  <span class="k">const</span> n = <span class="k">parseFloat</span>(s.replace(/\s+/g, <span class="s">''</span>));
+  <span class="k">return</span> <span class="k">isNaN</span>(n) ? 0 : (negative ? -<span class="k">Math</span>.abs(n) : n);
+}</code></pre>
+        </div>
+
+        <p class="muted read">That function is not clever. It is the shape of code somebody writes after a real document broke a real ledger. Trailing <code>CR</code> means credit in South African bookkeeping; an en-dash in a total column means zero, not a parse error; and a European-formatted supplier will send <code>1.234,56</code> in the same inbox as a local one sending <code>1,234.56</code>.</p>
+
+        <h4 style="margin-top:8px">Branch resolution, four fallbacks deep</h4>
+        <ul class="pts">
+          <li><b>Exact alias match</b> against seven recorded spellings of one company name, including OCR damage such as <span class="icode">DUNNOTTAR H WARE AND GENERAL DEALER</span>.</li>
+          <li><b>Normalised substring match</b> after uppercasing, stripping punctuation with unicode <code>\p{L}\p{N}</code> classes, and removing corporate noise words: PTY, LTD, CC, T A, AND, &amp;, THE.</li>
+          <li><b>Physical street address tokens.</b> The street number, the road name and the postal code of each branch, held as match tokens. If the letterhead is unreadable, the delivery address still identifies the branch. The literal values are the client's premises, so they are not reproduced here.</li>
+          <li><b>Token overlap scoring</b> with a 0.6 threshold, as a last statistical attempt.</li>
+          <li><b>Otherwise it returns Unknown</b> and the downstream renderer excludes Unknown rows from every total, so an unresolved statement can never quietly inflate a figure.</li>
+        </ul>
+
+        <h4 style="margin-top:8px">Three validation gates and a confidence status</h4>
+        <div class="code">
+          <div class="code-bar"><span>normalizeStatement &middot; validation</span><span class="src">Statements: Ingest &amp; Extract</span></div>
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: normalizeStatement · validation — Statements: Ingest & Extract — scrolls sideways"><code><span class="c">// gate 1: the model blended two tables together</span>
+<span class="k">const</span> bucketArraysMismatched = labelsLen !== valuesLen;
+<span class="k">if</span> (bucketArraysMismatched) {
+  notes += <span class="s">`bucket_labels/bucket_values length mismatch (${labelsLen} vs ${valuesLen})`</span>
+        +  <span class="s">` -- model likely blended two tables, buckets not trusted`</span>;
+}
+<span class="k">const</span> buckets = bucketArraysMismatched
+  ? { current: 0, d30: 0, d60: 0, d90: 0, d120plus: 0 }   <span class="c">// discard entirely</span>
+  : mapBuckets(raw.bucket_labels, raw.bucket_values);
+
+<span class="c">// gate 2: aging buckets must reconcile to the stated total, 1 unit tolerance</span>
+<span class="k">const</span> sumMismatched = !bucketArraysMismatched &amp;&amp; <span class="k">Math</span>.abs(sum - total) &gt; 1;
+
+<span class="c">// gate 3: doc type must be one we recognise, else infer from tax markers</span>
+<span class="k">if</span> (!validDocTypes.includes(docType)) {
+  docType = TAX_STATEMENT_MARKERS.some(m =&gt; haystack.includes(m)) ? <span class="s">'tax_statement'</span> : <span class="s">'other'</span>;
+}
+
+<span class="c">// all four conditions, or it does not enter the ledger unreviewed</span>
+<span class="k">const</span> status = confidence &gt;= 0.75 &amp;&amp; branch !== <span class="s">'Unknown'</span>
+             &amp;&amp; !bucketArraysMismatched &amp;&amp; !sumMismatched ? <span class="s">'OK'</span> : <span class="s">'Needs Manual'</span>;</code></pre>
+        </div>
+
+        <div class="call sage">
+          <span class="l">What gate one actually represents</span>
+          <p>A specific, reproducible failure mode of vision models on multi-table documents was diagnosed, and then defended against structurally rather than by asking the model to try harder. The mismatch is detected by comparing array lengths, the untrustworthy data is discarded rather than partially used, and the reason is written into the row so a human reviewing it knows what happened.</p>
+        </div>
+
+        <ul class="pts">
+          <li><b>A bounded retry, then a person.</b> Anything quarantined gets exactly one further extraction attempt with a different configuration. If that also fails, the row is written flagged for manual entry. Automated recovery, capped, then a graceful handoff.</li>
+          <li><b>Downstream reporting inherits the honesty.</b> Anything reading this sheet totals only <code>status === 'OK'</code> rows and carries the Needs Manual count alongside, so a figure never appears without the margin of error attached to it.</li>
+        </ul>
+
+
+      <figure class="dgfig">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
+          <svg class="dg" viewBox="0 0 900 400" role="img" aria-label="The statement validation funnel. Mail is classified four ways, only statements continue. Attachments are unpacked including ZIP archives, then vision-extracted. Four conditions must all hold for a row to be marked OK: confidence at least 0.75, branch resolved, bucket arrays the same length, and buckets summing to the stated total. Anything failing gets one further extraction attempt, then is written flagged for a human.">
+            <defs>
+              <marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
+              <marker id="ah4-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head sage"/></marker>
+              <marker id="ah4-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head hot"/></marker>
+            </defs>
+
+            <rect class="dg-box ghost" x="14" y="60" width="112" height="44" rx="2"/>
+            <text class="dg-t sm" x="70" y="79" text-anchor="middle">Inbox</text>
+            <text class="dg-s" x="70" y="93" text-anchor="middle">unread mail</text>
+
+            <rect class="dg-box" x="164" y="52" width="130" height="60" rx="2"/>
+            <text class="dg-t sm" x="178" y="73">Classify</text>
+            <text class="dg-s" x="178" y="90">subject · sender</text>
+            <text class="dg-s" x="178" y="104">filenames · body</text>
+            <path class="dg-line" d="M130 82 L160 82" marker-end="url(#ah4)"/>
+
+            <text class="dg-l" x="316" y="42">Order</text>
+            <text class="dg-l" x="316" y="60">Debit</text>
+            <text class="dg-l" x="316" y="78">Inquiry</text>
+            <text class="dg-l" x="316" y="96">other</text>
+            <text class="dg-l sage" x="316" y="120">Statement</text>
+            <path class="dg-line dash" d="M298 76 L312 44"/>
+            <path class="dg-line dash" d="M298 78 L312 56"/>
+            <path class="dg-line dash" d="M298 80 L312 74"/>
+            <path class="dg-line dash" d="M298 84 L312 92"/>
+            <path class="dg-line sage" d="M298 90 L312 114" marker-end="url(#ah4-sage)"/>
+            <text class="dg-l" x="316" y="150">labelled in Gmail,</text>
+            <text class="dg-l" x="316" y="164">then dropped</text>
+
+            <rect class="dg-box" x="418" y="52" width="130" height="60" rx="2"/>
+            <text class="dg-t sm" x="432" y="73">Unpack</text>
+            <text class="dg-s" x="432" y="90">PDF · image · ZIP</text>
+            <text class="dg-s" x="432" y="104">base64</text>
+            <path class="dg-line sage" d="M388 116 C404 116 404 84 414 82" marker-end="url(#ah4-sage)"/>
+
+            <rect class="dg-box" x="596" y="52" width="130" height="60" rx="2"/>
+            <text class="dg-t sm" x="610" y="73">Vision extract</text>
+            <text class="dg-s" x="610" y="90">OpenRouter</text>
+            <text class="dg-s" x="610" y="104">structured JSON</text>
+            <path class="dg-line" d="M552 82 L592 82" marker-end="url(#ah4)"/>
+
+            <!-- gates -->
+            <line class="dg-rule" x1="14" y1="150" x2="886" y2="150"/>
+            <text class="dg-l hot" x="14" y="172">ALL FOUR MUST HOLD</text>
+
+            <rect class="dg-box" x="14" y="186" width="204" height="46" rx="2"/>
+            <text class="dg-t sm" x="28" y="206">confidence ≥ 0.75</text>
+            <text class="dg-s" x="28" y="222">model's own score</text>
+
+            <rect class="dg-box" x="234" y="186" width="204" height="46" rx="2"/>
+            <text class="dg-t sm" x="248" y="206">branch ≠ Unknown</text>
+            <text class="dg-s" x="248" y="222">four-stage resolver</text>
+
+            <rect class="dg-box" x="454" y="186" width="204" height="46" rx="2"/>
+            <text class="dg-t sm" x="468" y="206">bucket arrays match</text>
+            <text class="dg-s" x="468" y="222">else two tables blended</text>
+
+            <rect class="dg-box" x="674" y="186" width="204" height="46" rx="2"/>
+            <text class="dg-t sm" x="688" y="206">buckets sum to total</text>
+            <text class="dg-s" x="688" y="222">±1 rounding tolerance</text>
+
+            <path class="dg-line" d="M661 112 C661 140 116 150 116 182" marker-end="url(#ah4)"/>
+
+            <!-- outcomes -->
+            <rect class="dg-box sage" x="14" y="290" width="230" height="52" rx="2"/>
+            <text class="dg-t sm" x="28" y="311">status = OK</text>
+            <text class="dg-s" x="28" y="328">upserted into the ledger</text>
+            <path class="dg-line sage" d="M116 236 L116 286" marker-end="url(#ah4-sage)"/>
+            <text class="dg-l sage" x="124" y="266">all pass</text>
+
+            <rect class="dg-box hot" x="330" y="290" width="230" height="52" rx="2"/>
+            <text class="dg-t sm" x="344" y="311">one more attempt</text>
+            <text class="dg-s" x="344" y="328">re-extract, different config</text>
+            <path class="dg-line hot" d="M556 236 C556 262 460 262 444 286" marker-end="url(#ah4-rust)"/>
+            <text class="dg-l hot" x="470" y="266">any fail</text>
+
+            <rect class="dg-box rust" x="648" y="290" width="230" height="52" rx="2"/>
+            <text class="dg-t sm" x="662" y="311">status = Needs Manual</text>
+            <text class="dg-s" x="662" y="328">written with the reason, held for a person</text>
+            <path class="dg-line" d="M564 316 L644 316" marker-end="url(#ah4)"/>
+            <text class="dg-l" x="576" y="308">fails again</text>
+
+            <text class="dg-l" x="14" y="372">Nothing is discarded and nothing enters the ledger unvouched for. Downstream reporting totals only OK rows</text>
+            <text class="dg-l" x="14" y="390">and carries the Needs Manual count alongside, so the figure always comes with its own margin of error.</text>
+          </svg>
+        </div>
+        <figcaption>Four independent conditions gate the ledger. A row that fails any one of them gets a single bounded retry and is then written flagged rather than dropped, so the pipeline is always honest about what it could not read.</figcaption>
+      </figure>
+          <figure>
+            <button class="shot" type="button" aria-haspopup="dialog" data-zoom data-hint="Expand"><img src="../../assets/img/wf-statements-ingest-detail.jpg" alt="A closer view of the statement classifier with its five labelled outputs and the archive decompression branch." loading="lazy" width="1918" height="764"></button>
+            <figcaption><b class="zoomnote">Click for a better view of the workflow.</b> Closer on the classifier outputs and the ZIP decompression branch feeding back into extraction.</figcaption>
+          </figure>
+
+
+
+        <div class="call">
+          <span class="l">Why ingestion is its own workflow</span>
+          <p>Extract, transform and load stops here. Reporting and presentation sit in separate workflows that read the same sheet, so a broken render can never block an ingest and a re-run of one does not disturb the other.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+<nav class="pager" aria-label="Case studies">
+  <a class="pager-prev" href="../../work/aged-creditors-tracker/index.html">
+    <span class="l">Previous</span>
+    <b>Aged Creditors Tracker</b>
+  </a>
+  <a class="pager-next" href="../../work/ehumu-signal-hub/index.html">
+    <span class="l">Next</span>
+    <b>Ehumu Signal Hub</b>
+  </a>
+</nav>
+
+</main>
+</div><!-- /.layout -->
+</div><!-- /.shell -->
+
+<section class="cta" id="next" aria-labelledby="next-h">
+  <div class="shell cta-in">
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow">The next step</span>
+        <h2 id="next-h" style="margin-top:12px">Any of this is open to inspection</h2>
+        <p class="lede">I am happy to screen-share the instance, walk any workflow node by node, or export the JSON for anything on this page.</p>
+        <div class="actions">
+          <a class="btn primary" href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+            Download CV (PDF) <span class="sub">1 page &middot; 0.6 MB</span>
+          </a>
+          <a class="btn ghost" href="mailto:raufnir.in@gmail.com?subject=Automation%20engineering%20role">
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1"/><path d="m2.2 4.4 5.8 4 5.8-4"/></svg>
+            Email me
+          </a>
+          <a class="btn ghost" href="../../work/index.html">All work</a>
+        </div>
+      </div>
+      <div class="cta-side">
+        <div class="hd">Details</div>
+        <dl>
+          <dt>Name</dt><dd>Rauf Ibna Rafiq</dd>
+          <dt>Role</dt><dd>AI Automation Engineer, n8n and GoHighLevel</dd>
+          <dt>Based</dt><dd>Bangladesh, remote &middot; GMT+6</dd>
+          <dt>Available</dt><dd>Full time, US hours</dd>
+          <dt>Email</dt><dd><a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a></dd>
+          <dt>Web</dt><dd><a href="https://rauf.pro.bd">rauf.pro.bd</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/raufnir">linkedin.com/in/raufnir</a></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="shell foot-in">
+    <div class="sig">
+      <span class="nm">Rauf Ibna Rafiq</span>
+      <a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a>
+      <a href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>Download CV &middot; 1 page &middot; 0.6 MB</a>
+      <span class="muted">Mymensingh, Bangladesh &middot; GMT+6</span>
+    </div>
+    <p>Compiled 22 August 2026 directly from the live n8n instance. Node counts, integration names, execution figures, prompt text and quoted code comments were read from workflow definitions and the execution log rather than reconstructed from memory. Where something could not be verified, it is marked as such rather than estimated. Client names and business details appear with permission.</p>
+    <p>&copy; <span data-year>2026</span> Rauf Ibna Rafiq. Built as a static site, no framework, no tracking, no analytics.</p>
+  </div>
+</footer>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Expanded screenshot">
+  <button class="lb-x" type="button" aria-label="Close">&times;</button>
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

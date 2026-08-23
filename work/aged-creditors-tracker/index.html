@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aged Creditors Tracker &middot; Rauf Ibna Rafiq</title>
+<meta name="description" content="A scheduled mail reader and a Telegram bot that maintain a live supplier ledger, raise action items, and close them again on proof of payment.">
+<meta name="author" content="Rauf Ibna Rafiq">
+<meta name="theme-color" content="#12100E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Aged Creditors Tracker &middot; Rauf Ibna Rafiq">
+<meta property="og:description" content="A scheduled mail reader and a Telegram bot that maintain a live supplier ledger, raise action items, and close them again on proof of payment.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.remove("no-js");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312100E'/><circle cx='8' cy='16' r='3' fill='%23D98E32'/><circle cx='24' cy='9' r='3' fill='%23EDB868'/><circle cx='24' cy='23' r='3' fill='%236FA694'/><path d='M9.5 14.5 L22.5 9.8 M9.5 17.5 L22.5 22.2' stroke='%23D98E32' stroke-width='1.4' fill='none'/></svg>">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"></div>
+
+<div class="topbar up" id="topbar">
+  <div class="shell topbar-in">
+    <div class="who">
+      <b><a href="../../index.html">Rauf Ibna Rafiq</a></b>
+      <span>AI Automation Engineer</span>
+    </div>
+    <nav aria-label="Sections">
+      <a href="../../work/index.html">Work</a>
+      <a href="../../index.html#skills">Skills</a>
+      <a href="../../index.html#about">About</a>
+      <a href="../../index.html#next">Contact</a>
+    </nav>
+    <a class="btn primary sm" href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>
+      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+      <span class="lbl-long">CV</span><span class="sub">PDF</span>
+    </a>
+  </div>
+</div>
+
+<div class="shell subhead">
+  <p class="crumb"><a href="../../index.html">Home</a> <span aria-hidden="true">/</span> Aged Creditors Tracker</p>
+</div>
+
+<div class="shell">
+<div class="layout solo">
+<main id="main">
+<div class="casemeta rv">
+  <p class="k">Client &middot; AutoXinity &middot; Jul 2026 &middot; Running</p>
+  <p class="outcome"><b>Outcome.</b> Replaced manual supplier reconciliation for a multi-branch retail client, and became the dashboard the client checks daily instead of chasing paperwork.</p>
+</div>
+<section class="sec" id="creditors">
+  <div class="sec-head rv">
+    <span class="num">Case study</span>
+    <h1>Aged Creditors Tracker</h1>
+    <p class="lede">A South African hardware group's supplier ledger, maintained by a scheduled mail reader and a Telegram bot that reads photographs. Two workflows of forty-nine nodes each, and a four-node one that matters as much as either.</p>
+  </div>
+
+  <div class="stack-l">
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags">
+          <span class="tag live">Live</span><span class="tag hot">49 nodes</span><span class="tag">Gmail</span>
+          <span class="tag">Claude Sonnet 4.6</span><span class="tag">LangChain agent</span><span class="tag">n8n Data Tables</span><span class="tag">Telegram</span>
+        </div>
+        <h3>Main Tracker &middot; the scheduled half</h3>
+      </div>
+      <div class="proj-body">
+        <p class="lead">Twice a day it reads new mail, decides what each message is, updates supplier balances, rebuilds a live HTML ledger, and sends the owner a Telegram summary. It has never sent an email or moved money, because it structurally cannot.</p>
+
+        <div class="call">
+          <span class="l">The hard part</span>
+          <p>Two sister companies share suppliers, so an identical statement can belong to either branch. Payroll and marketing mail is structurally indistinguishable from supplier payments. And the ledger has to be correct on days when no relevant mail arrives at all.</p>
+        </div>
+
+        <ul class="pts">
+          <li><b>Incremental by watermark.</b> Each run reads <code>lastProcessedAt</code> from a meta table and constructs a Gmail query with an <code>after:</code> clause. It never rescans the mailbox and never skips a window. The date parse is guarded with Luxon's <code>isValid</code> and a hardcoded floor.</li>
+          <li><b>The classification prompt carries a denylist earned from live data.</b> Payroll references containing <span class="icode">(PTY)_EBRS</span>, anything mentioning Salary, fuel and personal payments, merchant settlement reports, and named newsletter senders are all marked noise. Then the counter-rule that matters more.</li>
+          <li><b>Structured output, not free text.</b> The agent is paired with an output parser carrying a full JSON example, so every downstream node receives a guaranteed shape.</li>
+          <li><b>The same document produces different actions depending on ledger state.</b> An overdue demand for an invoice already paid raises a "send proof of payment" task. The identical letter for an unpaid invoice raises a "chase this" task. It checks the ledger before it decides what the letter means.</li>
+          <li><b>It runs correctly on a zero-mail day.</b> The schedule trigger fans out to both the mail pipeline and a marker node, and everything converges on a merge. The ledger rebuild, the Telegram summary and the watermark update all still happen. This is the subtle correctness bug most scheduled n8n builds ship with.</li>
+          <li><b>Accounting semantics, not naive summing.</b> Positive balances become gross owing, negatives become credits at absolute value, net is the difference. The second branch totals separately because it is a different legal entity. SARS VAT sits in a memo category explicitly outside the trade creditors figure.</li>
+          <li><b>Tasks close themselves.</b> A follow-up pass searches sent mail for proof-of-payment messages and matches them to open action items using extracted reference codes plus a stopword-filtered keyword match. Send the proof and the task disappears on the next run.</li>
+        </ul>
+
+        <div class="code">
+          <div class="code-bar"><span>Extract &amp; Classify &middot; system prompt, step 3</span><span class="src">DH Main Tracker</span></div>
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: Extract & Classify · system prompt, step 3 — DH Main Tracker — scrolls sideways"><code>STEP 3 - Mark isNoise=true (docType='noise') and give noiseReason for:
+payroll (payee/reference contains "(PTY)_EBRS"), Tyme Bank payments or any
+reference containing "Salary" (wages), fuel or personal payments, FNB merchant
+settlement reports, or marketing/spam senders (LinkedIn, TikTok, Namecheap,
+Booking.com, and similar newsletters/ads).
+
+<span class="s">Genuine supplier payments, statements, and overdue notices are NEVER noise,
+even from unfamiliar payees.</span>
+
+Only extract facts stated in the text. Leave fields blank/zero if not present.
+<span class="s">Never invent a Trace ID or amount.</span></code></pre>
+        </div>
+
+        <div class="call sage">
+          <span class="l">Why that prompt is the good part</span>
+          <p>Most people write the denylist. Very few write the sentence immediately after it. Filtering aggressively creates false negatives that are invisible, because a supplier payment silently dropped as noise never shows up as an error. The counter-rule is what makes the filter safe to be aggressive.</p>
+        </div>
+
+        <div class="code">
+          <div class="code-bar"><span>Recompute Gross-Credits-Net &middot; Code node</span><span class="src">DH Main Tracker</span></div>
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: Recompute Gross-Credits-Net · Code node — DH Main Tracker — scrolls sideways"><code><span class="k">for</span> (<span class="k">const</span> r <span class="k">of</span> rows) {
+  <span class="k">const</span> bal = <span class="k">Number</span>(r.balance) || 0;
+  <span class="k">if</span> (r.branch === <span class="s">'Dunnottar'</span> &amp;&amp; (r.status === <span class="s">'active'</span> || r.status === <span class="s">'settled'</span>)) {
+    count++;
+    <span class="c">// a negative balance is a credit note, not negative debt</span>
+    <span class="k">if</span> (bal &gt; 0) gross += bal; <span class="k">else</span> credits += <span class="k">Math</span>.abs(bal);
+  } <span class="k">else if</span> (r.branch === <span class="s">'Selcourt'</span>) {
+    <span class="c">// different legal entity - never folded into the primary total</span>
+    selcourtTotal += bal;
+  }
+}
+<span class="c">// float-safe money rounding</span>
+<span class="k">const</span> net = <span class="k">Math</span>.round((gross - credits) * 100) / 100;</code></pre>
+        </div>
+
+      <figure class="dgfig">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
+          <svg class="dg" viewBox="0 0 900 340" role="img" aria-label="The zero-mail-day merge. The schedule trigger fans out to both the mail pipeline and a marker node. Both converge on a merge, so the ledger rebuild, Telegram summary and watermark update all run even on a day when no relevant mail arrived. Without the marker branch the entire reporting tail would be skipped.">
+            <defs>
+              <marker id="ah7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
+              <marker id="ah7-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head hot"/></marker>
+              <marker id="ah7-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head sage"/></marker>
+            </defs>
+
+            <rect class="dg-box" x="14" y="120" width="112" height="56" rx="2"/>
+            <text class="dg-t sm" x="28" y="142">Schedule</text>
+            <text class="dg-s" x="28" y="158">13:00 · 19:00</text>
+            <text class="dg-l" x="28" y="171">server time</text>
+
+            <!-- mail branch -->
+            <rect class="dg-box" x="182" y="40" width="150" height="60" rx="2"/>
+            <text class="dg-t sm" x="196" y="61">Watermark</text>
+            <text class="dg-s" x="196" y="78">after: lastProcessedAt</text>
+            <text class="dg-s" x="196" y="92">incremental query</text>
+
+            <rect class="dg-box" x="360" y="40" width="150" height="60" rx="2"/>
+            <text class="dg-t sm" x="374" y="61">Classify</text>
+            <text class="dg-s" x="374" y="78">AI + noise filter</text>
+            <text class="dg-s" x="374" y="92">5-way routing</text>
+
+            <rect class="dg-box" x="538" y="40" width="150" height="60" rx="2"/>
+            <text class="dg-t sm" x="552" y="61">Update balances</text>
+            <text class="dg-s" x="552" y="78">dedupe, then write</text>
+            <text class="dg-s" x="552" y="92">or raise an item</text>
+
+            <path class="dg-line" d="M130 138 C158 138 158 70 178 70" marker-end="url(#ah7)"/>
+            <path class="dg-line" d="M336 70 L356 70" marker-end="url(#ah7)"/>
+            <path class="dg-line" d="M514 70 L534 70" marker-end="url(#ah7)"/>
+            <text class="dg-l" x="196" y="26">may produce nothing at all on a quiet day</text>
+
+            <!-- marker branch -->
+            <rect class="dg-box hot" x="182" y="196" width="150" height="56" rx="2"/>
+            <text class="dg-t sm" x="196" y="217">Mark scheduled run</text>
+            <text class="dg-s" x="196" y="234">one item, always</text>
+            <path class="dg-line hot" d="M130 158 C158 158 158 222 178 222" marker-end="url(#ah7-hot)"/>
+            <text class="dg-l hot" x="196" y="266">this branch is the whole trick</text>
+
+            <!-- merge -->
+            <rect class="dg-box hot" x="722" y="120" width="150" height="60" rx="2"/>
+            <text class="dg-t sm" x="736" y="141">Fan-in merge</text>
+            <text class="dg-s" x="736" y="158">records + always-run</text>
+            <text class="dg-l hot" x="736" y="172">never empty</text>
+            <path class="dg-line" d="M692 78 C712 78 706 128 718 134" marker-end="url(#ah7)"/>
+            <path class="dg-line hot" d="M336 218 C560 218 640 180 718 166" marker-end="url(#ah7-hot)"/>
+
+            <!-- tail -->
+            <line class="dg-rule" x1="14" y1="288" x2="886" y2="288"/>
+            <text class="dg-l sage" x="14" y="308">ALWAYS-RUN TAIL</text>
+            <text class="dg-l" x="150" y="308">recompute totals → rebuild ledger HTML → persist → Telegram summary → advance the watermark</text>
+            <path class="dg-line sage" d="M797 184 L797 278" marker-end="url(#ah7-sage)"/>
+          </svg>
+        </div>
+        <figcaption>Why the tracker is still correct on a day with no mail. The trigger fans out to a marker node as well as the pipeline, and both converge on a merge, so the reporting tail can never be starved of input. Remove the amber branch and the ledger silently stops refreshing on quiet days.</figcaption>
+      </figure>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags">
+          <span class="tag live">Live</span><span class="tag hot">49 nodes</span><span class="tag">Vision extraction</span>
+          <span class="tag">Telegram</span><span class="tag">Gmail drafts</span><span class="tag">Entity resolution</span>
+        </div>
+        <h3>Telegram Intake &middot; the human half</h3>
+      </div>
+      <div class="proj-body">
+        <p class="lead">The owner forwards a photograph or a PDF to a bot. It reads the document, works out which supplier it belongs to, updates the ledger, rebuilds the page, and replies. Send plain text instead and the same bot answers questions about the ledger it just updated.</p>
+
+        <div class="call">
+          <span class="l">The hard part</span>
+          <p>Photographs of statements from roughly twenty-five suppliers, most with no consistent format, some misspelled, some addressed to the sister company. And forwarding the same photo twice must not move the balance twice.</p>
+        </div>
+
+        <ul class="pts">
+          <li><b>Two input modes, one AI call.</b> Images route through base64 encoding, PDFs through text extraction, and both converge on a single OpenRouter request. Claude Sonnet 4.6 at temperature 0.1, because this is extraction rather than writing.</li>
+          <li><b>Branch resolution by reading the address.</b> The prompt instructs the model to read the "To:" line on the document to decide which company the statement belongs to, and the resolver downstream tolerates both real-world misspellings of each branch name.</li>
+          <li><b>Entity resolution in eight stages.</b> Telegram's own auto-captions are stripped first so they cannot poison the name match. Then roughly twenty-five hand-tuned supplier aliases, several resolving differently per branch. Then bank account number as an independent identity key. Then reference number. Then bidirectional substring matching against the live supplier table with a minimum length guard.</li>
+          <li><b>An unknown supplier does not fail the run.</b> It routes to a human review action item, and the ledger rebuild still completes.</li>
+          <li><b>Idempotent by construction.</b> A dedupe key is built per document type and checked with <code>rowNotExists</code> before any write. Bank trace ID for payments, supplier plus statement date plus balance for statements, with a composite fallback when the trace ID is unreadable.</li>
+          <li><b>Three layers of LLM output parsing.</b> Handles content returned as an array of parts, strips markdown fences and a leading language tag, and falls back to a regex that grabs the first JSON object if parsing still fails.</li>
+          <li><b>The email branch creates drafts, never sends.</b> Ask it to email a supplier and it finds the address in Gmail, searches for the matching proof-of-payment attachment, and builds a draft with that file attached. A person presses send.</li>
+        </ul>
+
+        <div class="code">
+          <div class="code-bar"><span>Resolve Identity &amp; Classify Type &middot; excerpt</span><span class="src">DH Telegram Intake</span></div>
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: Resolve Identity & Classify Type · excerpt — DH Telegram Intake — scrolls sideways"><code><span class="c">// Telegram auto-captions would otherwise poison the name match</span>
+<span class="k">if</span> (/photo from|forwarded|whatsapp|screenshot|document from/i.test(caption)) caption = <span class="s">''</span>;
+
+<span class="c">// branch inference tolerant of both real-world misspellings</span>
+<span class="k">if</span> (billed.includes(<span class="s">'selcourt'</span>) || billed.includes(<span class="s">'selcort'</span>))   branchFromBilled = <span class="s">'Selcourt'</span>;
+<span class="k">else if</span> (billed.includes(<span class="s">'dunnottar'</span>) || billed.includes(<span class="s">'dunottar'</span>)) branchFromBilled = <span class="s">'Dunnottar'</span>;
+
+<span class="c">// same supplier, different account per branch</span>
+<span class="k">else if</span> (nameN.includes(<span class="s">'eureka'</span>))
+  supplierCode = (branchFromBilled === <span class="s">'Selcourt'</span>) ? <span class="s">'0000886-SH'</span> : <span class="s">'0000886-DH'</span>;
+
+<span class="c">// bank account number is an independent identity key</span>
+<span class="k">else if</span> (nameN.includes(<span class="s">'we sell tiles'</span>) || acct === <span class="s">'628••••••50'</span>)   <span class="c">// redacted</span>
+  supplierCode = <span class="s">'OMA001-WST'</span>;
+
+<span class="c">// last resort: bidirectional substring against the live supplier table</span>
+<span class="k">else</span> {
+  <span class="k">for</span> (<span class="k">const</span> s <span class="k">of</span> suppliers) {
+    <span class="k">const</span> sName = norm(s.supplierName);
+    <span class="k">if</span> (!sName || sName.length &lt; 4) <span class="k">continue</span>;          <span class="c">// avoid junk matches</span>
+    <span class="k">if</span> ((nameN &amp;&amp; (nameN.includes(sName) || sName.includes(nameN)))
+        || (acct &amp;&amp; sBank &amp;&amp; acct === sBank)) { supplierCode = s.supplierCode; <span class="k">break</span>; }
+  }
+}</code></pre>
+        </div>
+
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags"><span class="tag live">Live</span><span class="tag">4 nodes</span><span class="tag">Read model</span></div>
+        <h3>Serve Ledger Page &middot; the small one that matters</h3>
+      </div>
+      <div class="proj-body">
+        <p class="lead">A GET webhook, a single data table read, and a response with an explicit <code>text/html; charset=utf-8</code> header. Four nodes. Architecturally it is the most deliberate decision in the system.</p>
+        <ul class="pts">
+          <li><b>Write path and read path are separated.</b> The forty-nine-node tracker renders the ledger HTML and persists it. This workflow only serves it.</li>
+          <li><b>A page view can never trigger a recalculation.</b> No side effects, no writes, no chance that opening a dashboard mutates the ledger it is displaying.</li>
+          <li><b>Page loads are one row read.</b> Instant, regardless of how many suppliers or how much history the ledger covers.</li>
+          <li><b>The tracker can be edited or paused without taking the dashboard offline.</b> The two concerns have independent lifecycles.</li>
+        </ul>
+        <div class="call sage">
+          <span class="l">The pattern</span>
+          <p>This is CQRS, read-model caching, implemented in a no-code tool with four nodes. The canvas note says it plainly: read-only, never writes, never triggers side effects.</p>
+        </div>
+      <figure class="dgfig">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
+          <svg class="dg" viewBox="0 0 900 340" role="img" aria-label="Write path and read path separated. The 49-node scheduled tracker and the 49-node Telegram intake both write to the data tables and render the ledger HTML into a cache row. A separate 4-node workflow serves that row over a GET webhook and performs no writes, so a page view can never trigger a recalculation.">
+            <defs>
+              <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
+              <marker id="ah3-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head sage"/></marker>
+              <marker id="ah3-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head hot"/></marker>
+            </defs>
+
+            <text class="dg-l hot" x="14" y="20">WRITE PATH</text>
+            <text class="dg-l sage" x="646" y="20">READ PATH</text>
+            <line class="dg-rule" x1="14" y1="30" x2="886" y2="30"/>
+
+            <!-- inputs -->
+            <rect class="dg-box ghost" x="14" y="52" width="118" height="40" rx="2"/>
+            <text class="dg-t sm" x="73" y="70" text-anchor="middle">Gmail</text>
+            <text class="dg-s" x="73" y="84" text-anchor="middle">twice daily</text>
+
+            <rect class="dg-box ghost" x="14" y="148" width="118" height="40" rx="2"/>
+            <text class="dg-t sm" x="73" y="166" text-anchor="middle">Telegram</text>
+            <text class="dg-s" x="73" y="180" text-anchor="middle">photo or PDF</text>
+
+            <!-- writers -->
+            <rect class="dg-box hot" x="176" y="44" width="164" height="56" rx="2"/>
+            <text class="dg-t sm" x="190" y="65">Main Tracker</text>
+            <text class="dg-s" x="190" y="82">49 nodes · scheduled</text>
+
+            <rect class="dg-box hot" x="176" y="140" width="164" height="56" rx="2"/>
+            <text class="dg-t sm" x="190" y="161">Telegram Intake</text>
+            <text class="dg-s" x="190" y="178">49 nodes · on demand</text>
+
+            <path class="dg-line" d="M136 72 L172 72" marker-end="url(#ah3)"/>
+            <path class="dg-line" d="M136 168 L172 168" marker-end="url(#ah3)"/>
+
+            <!-- store -->
+            <rect class="dg-box" x="396" y="44" width="164" height="80" rx="2"/>
+            <text class="dg-t sm" x="410" y="65">Data tables</text>
+            <text class="dg-s" x="410" y="82">suppliers · payments</text>
+            <text class="dg-s" x="410" y="96">action items · meta</text>
+            <text class="dg-l" x="410" y="114">the source of truth</text>
+
+            <rect class="dg-box sage" x="396" y="152" width="164" height="60" rx="2"/>
+            <text class="dg-t sm" x="410" y="173">DH Ledger Html</text>
+            <text class="dg-s" x="410" y="190">one row, rendered</text>
+            <text class="dg-l sage" x="410" y="205">the read model</text>
+
+            <path class="dg-line hot" d="M344 72 L392 76" marker-end="url(#ah3-hot)"/>
+            <path class="dg-line hot" d="M344 164 C368 158 368 96 392 90" marker-end="url(#ah3-hot)"/>
+            <path class="dg-line hot" d="M478 128 L478 148" marker-end="url(#ah3-hot)"/>
+            <text class="dg-l hot" x="486" y="142">render + persist</text>
+
+            <!-- reader -->
+            <rect class="dg-box sage" x="646" y="152" width="164" height="60" rx="2"/>
+            <text class="dg-t sm" x="660" y="173">Serve Ledger Page</text>
+            <text class="dg-s" x="660" y="190">4 nodes · GET</text>
+            <text class="dg-l sage" x="660" y="205">no writes, ever</text>
+
+            <path class="dg-line sage" d="M564 182 L642 182" marker-end="url(#ah3-sage)"/>
+            <text class="dg-l sage" x="570" y="174">1 row read</text>
+
+            <rect class="dg-box ghost" x="646" y="52" width="164" height="40" rx="2"/>
+            <text class="dg-t sm" x="728" y="70" text-anchor="middle">Browser</text>
+            <text class="dg-s" x="728" y="84" text-anchor="middle">owner, any device</text>
+            <path class="dg-line sage" d="M728 148 L728 96" marker-end="url(#ah3-sage)"/>
+
+            <!-- the absent arrow -->
+            <path class="dg-line dash" d="M646 172 C600 128 560 118 564 106"/>
+            <circle cx="606" cy="132" r="13" fill="none" stroke="var(--rust)" stroke-width="1.25"/>
+            <line x1="597" y1="123" x2="615" y2="141" stroke="var(--rust)" stroke-width="1.25"/>
+            <text class="dg-l rust" x="628" y="126">no path back</text>
+
+            <line class="dg-rule" x1="14" y1="268" x2="886" y2="268"/>
+            <text class="dg-l" x="14" y="292">The arrow that does not exist is the point: opening the dashboard cannot recalculate the ledger,</text>
+            <text class="dg-l" x="14" y="310">page loads stay a single row read whatever the history size, and the tracker can be edited</text>
+            <text class="dg-l" x="14" y="328">or paused without taking the dashboard down.</text>
+          </svg>
+        </div>
+        <figcaption>Read and write separated. Two heavy workflows own the writes and render the page; one small workflow serves it. The missing arrow from the reader back into the store is what makes the dashboard safe to open.</figcaption>
+      </figure>
+        <div class="call rust">
+          <span class="l">Current status, stated honestly</span>
+          <p>At the time this page was compiled the production webhook for this workflow was returning a 404 registration error despite the workflow showing as published. It is a re-activation issue on the instance, not a defect in the workflow, and it is being resolved. The live URL is deliberately omitted from this page until it responds correctly, because a link that 404s is worse than no link.</p>
+        </div>
+      </div>
+    </article>
+
+    <figure class="rv">
+      <button class="shot" type="button" aria-haspopup="dialog" data-hint="Expand"><img src="../../assets/img/instance-datatables.jpg" alt="The n8n data tables list showing DH Meta, DH Ledger Html, DH Payment Log, DH Suppliers and DH Action Items with column counts." loading="lazy" width="1133" height="731"></button>
+      <figcaption>The five data tables behind the creditors system. DH Suppliers carries fourteen typed columns including the full aging buckets; DH Meta holds the watermark and last-run KPIs; DH Ledger Html is a pure render cache. This is a designed data model, not a pile of columns.</figcaption>
+    </figure>
+
+  </div>
+</section>
+<nav class="pager" aria-label="Case studies">
+  <a class="pager-prev" href="../../work/fake-order-control-system/index.html">
+    <span class="l">Previous</span>
+    <b>Fake Order Control System</b>
+  </a>
+  <a class="pager-next" href="../../work/statement-ingest-pipeline/index.html">
+    <span class="l">Next</span>
+    <b>Statement Ingest Pipeline</b>
+  </a>
+</nav>
+
+</main>
+</div><!-- /.layout -->
+</div><!-- /.shell -->
+
+<section class="cta" id="next" aria-labelledby="next-h">
+  <div class="shell cta-in">
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow">The next step</span>
+        <h2 id="next-h" style="margin-top:12px">Any of this is open to inspection</h2>
+        <p class="lede">I am happy to screen-share the instance, walk any workflow node by node, or export the JSON for anything on this page.</p>
+        <div class="actions">
+          <a class="btn primary" href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+            Download CV (PDF) <span class="sub">1 page &middot; 0.6 MB</span>
+          </a>
+          <a class="btn ghost" href="mailto:raufnir.in@gmail.com?subject=Automation%20engineering%20role">
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1"/><path d="m2.2 4.4 5.8 4 5.8-4"/></svg>
+            Email me
+          </a>
+          <a class="btn ghost" href="../../work/index.html">All work</a>
+        </div>
+      </div>
+      <div class="cta-side">
+        <div class="hd">Details</div>
+        <dl>
+          <dt>Name</dt><dd>Rauf Ibna Rafiq</dd>
+          <dt>Role</dt><dd>AI Automation Engineer, n8n and GoHighLevel</dd>
+          <dt>Based</dt><dd>Bangladesh, remote &middot; GMT+6</dd>
+          <dt>Available</dt><dd>Full time, US hours</dd>
+          <dt>Email</dt><dd><a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a></dd>
+          <dt>Web</dt><dd><a href="https://rauf.pro.bd">rauf.pro.bd</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/raufnir">linkedin.com/in/raufnir</a></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="shell foot-in">
+    <div class="sig">
+      <span class="nm">Rauf Ibna Rafiq</span>
+      <a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a>
+      <a href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>Download CV &middot; 1 page &middot; 0.6 MB</a>
+      <span class="muted">Mymensingh, Bangladesh &middot; GMT+6</span>
+    </div>
+    <p>Compiled 22 August 2026 directly from the live n8n instance. Node counts, integration names, execution figures, prompt text and quoted code comments were read from workflow definitions and the execution log rather than reconstructed from memory. Where something could not be verified, it is marked as such rather than estimated. Client names and business details appear with permission.</p>
+    <p>&copy; <span data-year>2026</span> Rauf Ibna Rafiq. Built as a static site, no framework, no tracking, no analytics.</p>
+  </div>
+</footer>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Expanded screenshot">
+  <button class="lb-x" type="button" aria-label="Close">&times;</button>
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

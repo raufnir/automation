@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake Order Control System &middot; Rauf Ibna Rafiq</title>
+<meta name="description" content="A ten-layer cash-on-delivery fraud gate: six n8n workflows on one Postgres schema, OTP, risk scoring, human review and a delivery-outcome feedback loop.">
+<meta name="author" content="Rauf Ibna Rafiq">
+<meta name="theme-color" content="#12100E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fake Order Control System &middot; Rauf Ibna Rafiq">
+<meta property="og:description" content="A ten-layer cash-on-delivery fraud gate: six n8n workflows on one Postgres schema, OTP, risk scoring, human review and a delivery-outcome feedback loop.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.remove("no-js");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312100E'/><circle cx='8' cy='16' r='3' fill='%23D98E32'/><circle cx='24' cy='9' r='3' fill='%23EDB868'/><circle cx='24' cy='23' r='3' fill='%236FA694'/><path d='M9.5 14.5 L22.5 9.8 M9.5 17.5 L22.5 22.2' stroke='%23D98E32' stroke-width='1.4' fill='none'/></svg>">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"></div>
+
+<div class="topbar up" id="topbar">
+  <div class="shell topbar-in">
+    <div class="who">
+      <b><a href="../../index.html">Rauf Ibna Rafiq</a></b>
+      <span>AI Automation Engineer</span>
+    </div>
+    <nav aria-label="Sections">
+      <a href="../../work/index.html">Work</a>
+      <a href="../../index.html#skills">Skills</a>
+      <a href="../../index.html#about">About</a>
+      <a href="../../index.html#next">Contact</a>
+    </nav>
+    <a class="btn primary sm" href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>
+      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+      <span class="lbl-long">CV</span><span class="sub">PDF</span>
+    </a>
+  </div>
+</div>
+
+<div class="shell subhead">
+  <p class="crumb"><a href="../../index.html">Home</a> <span aria-hidden="true">/</span> Fake Order Control System</p>
+</div>
+
+<div class="shell">
+<div class="layout solo">
+<main id="main">
+<div class="casemeta rv">
+  <p class="k">Client &middot; AutoXinity &middot; Jul 2026 &middot; Built</p>
+  <p class="outcome"><b>Outcome.</b> Sized against a 300 to 500 order per month volume model, with closed-loop ROI tracking. Complete and tested; not yet switched on, because the client system it fronts is not in production.</p>
+</div>
+<section class="sec" id="focs">
+  <div class="sec-head rv">
+    <span class="num">Case study</span>
+    <h1>Fake Order Control System</h1>
+    <p class="lede">Six workflows, ten layers, one shared Postgres schema. The dominant loss centre in Bangladeshi cash-on-delivery retail, treated as a distributed systems problem.</p>
+  </div>
+
+  <div class="stack-l">
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags">
+          <span class="tag hot">6 workflows</span><span class="tag">26 nodes in the gate</span><span class="tag">PostgreSQL</span>
+          <span class="tag">WhatsApp Business</span><span class="tag">Steadfast courier</span><span class="tag">BulkSMSBD</span>
+          <span class="tag">fraudbd.com</span><span class="tag">Meta CAPI</span><span class="tag">Gmail approvals</span>
+        </div>
+        <h3>The problem, stated plainly</h3>
+      </div>
+      <div class="proj-body">
+        <p class="lead">In cash-on-delivery retail a prank order costs the merchant twice: the outbound courier fee and the return leg, with nothing collected at the door. Nothing is charged up front, so there is no payment step to filter on. This system inserts ten checks between the order form and the shipping label.</p>
+
+        <div class="call">
+          <span class="l">The hard part</span>
+          <p>You cannot simply block anything suspicious. Block too aggressively and you destroy real revenue in a market where most customers are legitimate and unverifiable. The system has to grade risk and respond in proportion, and it has to improve as real delivery outcomes come back from the courier.</p>
+        </div>
+
+        <pre class="flow" data-scroll tabindex="0" role="region" aria-label="Workflow call flow diagram — scrolls sideways"><b>WF-1</b>  POST /otp/send      &rarr; validate BD number &rarr; 6-digit code, 5 min TTL &rarr; SMS
+        POST /otp/verify    &rarr; single-use lookup &rarr; <i>crypto.randomBytes(24)</i> token, 15 min TTL
+
+<b>WF-2</b>  POST /order/create  &rarr; phone &rarr; OTP token &rarr; duplicate &rarr; blacklist
+                            &rarr; courier success rate &rarr; risk score
+                            &rarr; INSERT orders &rarr; <i>switch on decision</i>
+                                 direct_ship      &rarr; WF-4
+                                 confirm_required &rarr; WhatsApp, awaits WF-3
+                                 advance_required &rarr; WhatsApp, ask 20% &rarr; WF-3
+                                 manual_review    &rarr; WF-6
+                                 blocked          &rarr; 403 (still logged)
+                                 <i>unknown          &rarr; 500, held, never shipped</i>
+
+<b>WF-3</b>  WhatsApp "YES" reply, or payment gateway webhook &rarr; WF-4
+<b>WF-4</b>  shared dispatch: build parcel, create consignment, mark in_transit
+<b>WF-6</b>  Gmail send-and-wait &rarr; Approve &rarr; WF-4  |  Reject &rarr; blacklist upsert
+<b>WF-5</b>  courier status &rarr; delivered: Meta Purchase event
+                              &rarr; cancelled: <u>no_receive_count + 1</u>  &#8617; feeds WF-2</pre>
+
+      <figure class="dgfig">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
+          <svg class="dg" viewBox="0 0 980 470" role="img" aria-label="Map of the six Fake Order Control System workflows. An order enters WF-2, which routes to one of five outcomes. WF-2, WF-3 and WF-6 all call the shared dispatch worker WF-4. The courier reports back to WF-5, which increments the customer's refusal count in the shared orders table, feeding the risk score of their next order.">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
+              <marker id="ah-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head hot"/></marker>
+              <marker id="ah-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head sage"/></marker>
+            </defs>
+
+            <!-- entry -->
+            <rect class="dg-box ghost" x="14" y="120" width="104" height="46" rx="2"/>
+            <text class="dg-t sm" x="66" y="141" text-anchor="middle">Checkout</text>
+            <text class="dg-s" x="66" y="156" text-anchor="middle">website</text>
+
+            <!-- WF-1 -->
+            <rect class="dg-box" x="14" y="30" width="104" height="60" rx="2"/>
+            <text class="dg-n" x="26" y="48">WF-1</text>
+            <text class="dg-t sm" x="26" y="66">OTP Gateway</text>
+            <text class="dg-s" x="26" y="81">SMS + token</text>
+            <path class="dg-line" d="M66 90 L66 118" marker-end="url(#ah)"/>
+            <text class="dg-l" x="72" y="108">token</text>
+
+            <!-- WF-2 -->
+            <rect class="dg-box hot" x="168" y="86" width="150" height="114" rx="2"/>
+            <text class="dg-n" x="182" y="106">WF-2</text>
+            <text class="dg-t sm" x="182" y="124">Order Intake</text>
+            <text class="dg-t sm" x="182" y="140">&amp; Risk Decision</text>
+            <text class="dg-s" x="182" y="158">phone · OTP · dupe</text>
+            <text class="dg-s" x="182" y="172">blacklist · courier</text>
+            <text class="dg-s" x="182" y="186">score → route</text>
+            <path class="dg-line" d="M118 143 L164 143" marker-end="url(#ah)"/>
+
+            <!-- five outcomes -->
+            <rect class="dg-box" x="378" y="16" width="150" height="34" rx="2"/>
+            <text class="dg-t sm" x="392" y="37">direct_ship</text>
+            <rect class="dg-box" x="378" y="60" width="150" height="34" rx="2"/>
+            <text class="dg-t sm" x="392" y="81">confirm_required</text>
+            <rect class="dg-box" x="378" y="104" width="150" height="34" rx="2"/>
+            <text class="dg-t sm" x="392" y="125">advance_required</text>
+            <rect class="dg-box" x="378" y="148" width="150" height="34" rx="2"/>
+            <text class="dg-t sm" x="392" y="169">manual_review</text>
+            <rect class="dg-box rust" x="378" y="192" width="150" height="34" rx="2"/>
+            <text class="dg-t sm" x="392" y="213">blocked</text>
+            <rect class="dg-box rust" x="378" y="236" width="150" height="34" rx="2"/>
+            <text class="dg-t sm" x="392" y="252">unknown</text>
+            <text class="dg-l rust" x="392" y="265">held, never shipped</text>
+
+            <path class="dg-line" d="M318 130 C348 130 348 33 374 33" marker-end="url(#ah)"/>
+            <path class="dg-line" d="M318 134 C348 134 348 77 374 77" marker-end="url(#ah)"/>
+            <path class="dg-line" d="M318 139 C348 139 348 121 374 121" marker-end="url(#ah)"/>
+            <path class="dg-line" d="M318 148 C348 148 348 165 374 165" marker-end="url(#ah)"/>
+            <path class="dg-line" d="M318 155 C348 155 348 209 374 209" marker-end="url(#ah)"/>
+            <path class="dg-line dash" d="M318 162 C348 162 348 253 374 253" marker-end="url(#ah)"/>
+
+            <!-- WF-3 / WF-6 -->
+            <rect class="dg-box" x="574" y="60" width="128" height="78" rx="2"/>
+            <text class="dg-n" x="586" y="79">WF-3</text>
+            <text class="dg-t sm" x="586" y="97">Confirm &amp; Pay</text>
+            <text class="dg-s" x="586" y="113">WhatsApp YES</text>
+            <text class="dg-s" x="586" y="127">payment webhook</text>
+            <path class="dg-line" d="M528 77 L570 84" marker-end="url(#ah)"/>
+            <path class="dg-line" d="M528 121 L570 116" marker-end="url(#ah)"/>
+
+            <rect class="dg-box" x="574" y="150" width="128" height="66" rx="2"/>
+            <text class="dg-n" x="586" y="169">WF-6</text>
+            <text class="dg-t sm" x="586" y="187">Manual Review</text>
+            <text class="dg-s" x="586" y="203">human approves</text>
+            <path class="dg-line" d="M528 165 L570 176" marker-end="url(#ah)"/>
+
+            <!-- WF-4 shared dispatch : three parents -->
+            <rect class="dg-box sage" x="762" y="86" width="150" height="76" rx="2"/>
+            <text class="dg-n" x="776" y="105">WF-4</text>
+            <text class="dg-t sm" x="776" y="123">Steadfast Dispatch</text>
+            <text class="dg-s" x="776" y="139">one parcel builder</text>
+            <text class="dg-l sage" x="776" y="153">3 parents · 1 edit</text>
+
+            <path class="dg-line sage" d="M528 33 C660 33 700 96 758 106" marker-end="url(#ah-sage)"/>
+            <path class="dg-line sage" d="M702 99 L758 116" marker-end="url(#ah-sage)"/>
+            <path class="dg-line sage" d="M702 183 L758 140" marker-end="url(#ah-sage)"/>
+
+            <!-- courier + WF-5 -->
+            <rect class="dg-box ghost" x="762" y="212" width="150" height="44" rx="2"/>
+            <text class="dg-t sm" x="837" y="232" text-anchor="middle">Courier</text>
+            <text class="dg-s" x="837" y="247" text-anchor="middle">Steadfast</text>
+            <path class="dg-line" d="M837 162 L837 208" marker-end="url(#ah)"/>
+
+            <rect class="dg-box hot" x="762" y="286" width="150" height="78" rx="2"/>
+            <text class="dg-n" x="776" y="305">WF-5</text>
+            <text class="dg-t sm" x="776" y="323">Status → CAPI</text>
+            <text class="dg-s" x="776" y="339">delivered → Purchase</text>
+            <text class="dg-s" x="776" y="353">cancelled → count+1</text>
+            <path class="dg-line" d="M837 256 L837 282" marker-end="url(#ah)"/>
+
+            <!-- shared table -->
+            <rect class="dg-box" x="168" y="286" width="150" height="60" rx="2"/>
+            <text class="dg-t sm" x="182" y="308">orders</text>
+            <text class="dg-s" x="182" y="324">PostgreSQL</text>
+            <text class="dg-s" x="182" y="338">shared by all six</text>
+            <path class="dg-line dash" d="M243 200 L243 282" marker-end="url(#ah)"/>
+
+            <!-- THE LOOP -->
+            <path class="dg-line hot" d="M758 325 L322 325" marker-end="url(#ah-hot)"/>
+            <text class="dg-l hot" x="540" y="316" text-anchor="middle">no_receive_count + 1</text>
+
+            <path class="dg-line hot" d="M182 286 C150 270 150 230 164 172" marker-end="url(#ah-hot)"/>
+            <text class="dg-l hot" x="106" y="240">scores the</text>
+            <text class="dg-l hot" x="106" y="253">next order</text>
+
+            <!-- band label -->
+            <line class="dg-rule" x1="14" y1="410" x2="966" y2="410"/>
+            <text class="dg-l hot" x="14" y="432">amber</text>
+            <text class="dg-l" x="62" y="432">the feedback loop: a refused delivery today raises the risk tier on this customer's next order</text>
+            <text class="dg-l sage" x="14" y="452">sage</text>
+            <text class="dg-l" x="62" y="452">three independent callers, one shared dispatch worker — changing courier is a single edit</text>
+          </svg>
+        </div>
+        <figcaption>The six workflows and how they compose. Five of the six write to one shared <code>orders</code> table; WF-4 is called by three different parents; and WF-5 closes the loop by writing a refusal back into the same row WF-2 reads on the customer's next attempt.</figcaption>
+      </figure>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags"><span class="tag">WF-2</span><span class="tag">Layers 1, 3, 4, 5, 8, 9</span></div>
+        <h3>Inside the gate</h3>
+      </div>
+      <div class="proj-body">
+        <ul class="pts">
+          <li><b>One query, four risk signals.</b> Duplicate detection, IP burst detection and refusal history all resolve in a single Postgres statement using four <code>COUNT(*) FILTER</code> aggregates. One round trip instead of four sequential lookups.</li>
+          <li><b>Graded response, not a binary block.</b> The courier success rate becomes a tier. Above 80% ships directly. Between 50 and 80% triggers a WhatsApp confirmation. Below 20% requires a 20% advance payment. Two or more independent suspicion flags routes to a human instead.</li>
+          <li><b>It fails closed.</b> The routing switch carries a named fallback branch that returns HTTP 500 and holds the order. An order that cannot be classified is never shipped by default.</li>
+          <li><b>Blocked orders are still written.</b> The INSERT happens before the 403 response, so there is a complete audit trail of every attempt, not only of the ones that succeeded.</li>
+          <li><b>Every statement is parameterised.</b> Thirty-one placeholders in the order insert alone, with explicit <code>::jsonb</code> casts on the two JSON columns. No string concatenation anywhere in the estate.</li>
+          <li><b>Empty results are handled as data, not errors.</b> The blacklist and OTP lookups run with <code>alwaysOutputData</code> so a legitimate no-rows result flows onward instead of halting the branch.</li>
+        </ul>
+
+        <div class="code">
+          <div class="code-bar"><span>Risk Query &middot; Postgres</span><span class="src">FOCS WF-2</span></div>
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: Risk Query · Postgres — FOCS WF-2 — scrolls sideways"><code><span class="c">-- four independent risk signals, one round trip</span>
+<span class="k">SELECT</span>
+  <span class="k">COUNT</span>(*) <span class="k">FILTER</span> (<span class="k">WHERE</span> phone = $1
+    <span class="k">AND</span> created_at &gt; <span class="k">NOW</span>() - <span class="k">INTERVAL</span> <span class="s">'10 minutes'</span>)      <span class="k">AS</span> recent_order_count,
+  <span class="k">COUNT</span>(*) <span class="k">FILTER</span> (<span class="k">WHERE</span> phone = $1 <span class="k">AND</span> product_name = $2
+    <span class="k">AND</span> address = $3 <span class="k">AND</span> delivery_status &lt;&gt; <span class="s">'cancelled'</span>)   <span class="k">AS</span> exact_repeat_count,
+  <span class="k">COUNT</span>(*) <span class="k">FILTER</span> (<span class="k">WHERE</span> client_ip = $4
+    <span class="k">AND</span> created_at &gt; <span class="k">NOW</span>() - <span class="k">INTERVAL</span> <span class="s">'24 hours'</span>)        <span class="k">AS</span> ip_order_count_24h,
+  <span class="k">COALESCE</span>(<span class="k">MAX</span>(no_receive_count) <span class="k">FILTER</span> (<span class="k">WHERE</span> phone = $1), 0) <span class="k">AS</span> prior_no_receive_count
+<span class="k">FROM</span> orders <span class="k">WHERE</span> phone = $1 <span class="k">OR</span> client_ip = $4;</code></pre>
+        </div>
+
+        <div class="code">
+          <div class="code-bar"><span>Compute Risk Decision &middot; Code node</span><span class="src">FOCS WF-2</span></div>
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: Compute Risk Decision · Code node — FOCS WF-2 — scrolls sideways"><code><span class="k">let</span> tier;
+<span class="k">if</span> (successRate === <span class="k">null</span>) tier = <span class="s">'unknown'</span>;
+<span class="k">else if</span> (successRate &gt;= 80) tier = <span class="s">'high'</span>;
+<span class="k">else if</span> (successRate &gt;= 50) tier = <span class="s">'medium'</span>;
+<span class="k">else if</span> (successRate &gt;= 20) tier = <span class="s">'low'</span>;
+<span class="k">else</span> tier = <span class="s">'very_bad'</span>;
+
+<span class="c">// independent suspicion signals, additive</span>
+<span class="k">const</span> flags = [];
+<span class="k">if</span> (!order.address || order.address.trim().length &lt; 10) flags.push(<span class="s">'incomplete_address'</span>);
+<span class="k">if</span> (!order.city)                                        flags.push(<span class="s">'incomplete_address'</span>);
+<span class="k">if</span> (<span class="k">Number</span>(order.quantity) &gt; 5)                        flags.push(<span class="s">'unusual_quantity'</span>);
+<span class="k">if</span> (<span class="k">Number</span>(risk.ip_order_count_24h) &gt; 3)              flags.push(<span class="s">'ip_order_burst'</span>);
+<span class="k">if</span> (<span class="k">Number</span>(risk.prior_no_receive_count) &gt; 0)          flags.push(<span class="s">'previous_no_receive'</span>);
+
+<span class="k">const</span> manualReview = !isBlacklisted &amp;&amp; (flags.length &gt;= 2 || tier === <span class="s">'very_bad'</span>);
+
+<span class="c">// precedence matters: safety first, revenue second</span>
+<span class="k">let</span> decision;
+<span class="k">if</span> (isBlacklisted)                      decision = <span class="s">'blocked'</span>;
+<span class="k">else if</span> (manualReview)                  decision = <span class="s">'manual_review'</span>;
+<span class="k">else if</span> (tier === <span class="s">'high'</span>)              decision = <span class="s">'direct_ship'</span>;
+<span class="k">else if</span> (tier === <span class="s">'medium'</span> || tier === <span class="s">'unknown'</span>) decision = <span class="s">'confirm_required'</span>;
+<span class="k">else</span>                                    decision = <span class="s">'advance_required'</span>;</code></pre>
+        </div>
+
+      <figure class="dgfig">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
+          <svg class="dg" viewBox="0 0 900 400" role="img" aria-label="The risk decision ladder. Courier delivery success rate maps to a tier, which maps to a response. Above 80 percent ships directly, 50 to 80 percent asks for confirmation, under 20 percent demands a 20 percent advance. Blacklist and two-or-more suspicion flags override the tier entirely and route to blocked or manual review.">
+            <defs>
+              <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
+              <marker id="ah2-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head hot"/></marker>
+            </defs>
+
+            <text class="dg-l" x="14" y="20">COURIER SUCCESS RATE</text>
+            <text class="dg-l" x="330" y="20">TIER</text>
+            <text class="dg-l" x="560" y="20">RESPONSE</text>
+
+            <!-- scale bar -->
+            <rect class="dg-band" x="14" y="34" width="250" height="196" rx="2"/>
+            <line class="dg-rule" x1="14" y1="34" x2="264" y2="34"/>
+
+            <text class="dg-t sm" x="30" y="60">≥ 80%</text>
+            <text class="dg-t sm" x="30" y="104">50 – 79%</text>
+            <text class="dg-t sm" x="30" y="148">20 – 49%</text>
+            <text class="dg-t sm" x="30" y="192">&lt; 20%</text>
+            <text class="dg-s" x="30" y="222">null → unknown</text>
+
+            <rect class="dg-box sage" x="322" y="42" width="104" height="28" rx="2"/>
+            <text class="dg-t sm" x="374" y="61" text-anchor="middle">high</text>
+            <rect class="dg-box" x="322" y="86" width="104" height="28" rx="2"/>
+            <text class="dg-t sm" x="374" y="105" text-anchor="middle">medium</text>
+            <rect class="dg-box" x="322" y="130" width="104" height="28" rx="2"/>
+            <text class="dg-t sm" x="374" y="149" text-anchor="middle">low</text>
+            <rect class="dg-box rust" x="322" y="174" width="104" height="28" rx="2"/>
+            <text class="dg-t sm" x="374" y="193" text-anchor="middle">very_bad</text>
+
+            <path class="dg-line" d="M270 56 L318 56" marker-end="url(#ah2)"/>
+            <path class="dg-line" d="M270 100 L318 100" marker-end="url(#ah2)"/>
+            <path class="dg-line" d="M270 144 L318 144" marker-end="url(#ah2)"/>
+            <path class="dg-line" d="M270 188 L318 188" marker-end="url(#ah2)"/>
+
+            <rect class="dg-box sage" x="560" y="42" width="180" height="28" rx="2"/>
+            <text class="dg-t sm" x="574" y="61">ship immediately</text>
+            <rect class="dg-box" x="560" y="86" width="180" height="28" rx="2"/>
+            <text class="dg-t sm" x="574" y="105">WhatsApp confirm</text>
+            <rect class="dg-box" x="560" y="130" width="180" height="28" rx="2"/>
+            <text class="dg-t sm" x="574" y="149">ask 20% advance</text>
+            <rect class="dg-box rust" x="560" y="174" width="180" height="28" rx="2"/>
+            <text class="dg-t sm" x="574" y="193">hold for a human</text>
+
+            <path class="dg-line" d="M430 56 L556 56" marker-end="url(#ah2)"/>
+            <path class="dg-line" d="M430 100 L556 100" marker-end="url(#ah2)"/>
+            <path class="dg-line" d="M430 144 L556 144" marker-end="url(#ah2)"/>
+            <path class="dg-line" d="M430 188 L556 188" marker-end="url(#ah2)"/>
+            <path class="dg-line dash" d="M270 218 C300 218 300 104 318 102" marker-end="url(#ah2)"/>
+            <text class="dg-l" x="276" y="240">unknown is treated as medium, not as safe</text>
+
+            <!-- overrides -->
+            <line class="dg-rule" x1="14" y1="272" x2="886" y2="272"/>
+            <text class="dg-l hot" x="14" y="294">OVERRIDES — these ignore the tier entirely</text>
+
+            <rect class="dg-box hot" x="14" y="308" width="250" height="56" rx="2"/>
+            <text class="dg-t sm" x="30" y="329">on the blacklist</text>
+            <text class="dg-s" x="30" y="346">phone · ip · email</text>
+
+            <rect class="dg-box hot" x="322" y="308" width="250" height="56" rx="2"/>
+            <text class="dg-t sm" x="338" y="329">2+ suspicion flags</text>
+            <text class="dg-s" x="338" y="346">address · qty · ip burst · refusals</text>
+
+            <rect class="dg-box rust" x="630" y="308" width="110" height="26" rx="2"/>
+            <text class="dg-t sm" x="685" y="326" text-anchor="middle">blocked</text>
+            <rect class="dg-box" x="630" y="340" width="110" height="26" rx="2"/>
+            <text class="dg-t sm" x="685" y="358" text-anchor="middle">manual_review</text>
+
+            <path class="dg-line hot" d="M268 328 L626 322" marker-end="url(#ah2-hot)"/>
+            <path class="dg-line hot" d="M576 344 L626 350" marker-end="url(#ah2-hot)"/>
+
+            <text class="dg-l" x="756" y="326">403, still logged</text>
+            <text class="dg-l" x="756" y="358">WF-6, human decides</text>
+          </svg>
+        </div>
+        <figcaption>Graded response rather than a binary block. The courier's national delivery rate for that phone number sets a tier, the tier sets how much friction the customer gets, and two independent override conditions can bypass the tier in either direction.</figcaption>
+      </figure>
+
+        <figure>
+          <button class="shot" type="button" aria-haspopup="dialog" data-zoom data-hint="Expand"><img src="../../assets/img/wf-focs-2-detail.jpg" alt="A closer view of the FOCS WF-2 canvas showing the on-canvas documentation note describing the ten layers." loading="lazy" width="1913" height="535"></button>
+          <figcaption><b class="zoomnote">Click for a better view of the workflow.</b> The dark panel is on-canvas documentation: which of the ten layers this workflow implements, what routes where, and which thresholds to tune once real order volume exists.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags"><span class="tag">WF-1</span><span class="tag">Two REST endpoints</span><span class="tag">17 nodes</span></div>
+        <h3>OTP Gateway, and why it is real auth</h3>
+      </div>
+      <div class="proj-body">
+        <p class="lead">Two endpoints in one workflow: one issues a code over SMS, one exchanges a correct code for a short-lived bearer token that the order endpoint actually trusts.</p>
+        <ul class="pts">
+          <li><b>The code is single-use by construction.</b> <code>verified = false</code> is part of the lookup predicate and the successful path flips it. A replayed code matches nothing.</li>
+          <li><b>Newest code wins.</b> <code>ORDER BY created_at DESC LIMIT 1</code> means a customer who requests a second code is not locked out by the first.</li>
+          <li><b>Two-stage credential exchange.</b> The six-digit SMS code proves possession of the phone. It is then exchanged for a 48-character <code>crypto.randomBytes(24)</code> token with its own fifteen-minute expiry, and that token is what WF-2 verifies. This is the authorisation-code-for-access-token pattern, hand-built.</li>
+          <li><b>Entropy where it counts.</b> <code>Math.random</code> generates the human-typed six-digit code, where entropy is not the control. <code>crypto.randomBytes</code> generates the security-bearing token. The distinction is deliberate.</li>
+          <li><b>Provider abstraction, documented.</b> The canvas note reads: swap the HTTP node and credential to change gateways. The SMS vendor is one node, not a dependency threaded through the system.</li>
+        </ul>
+        <figure>
+          <button class="shot" type="button" aria-haspopup="dialog" data-zoom data-hint="Expand"><img src="../../assets/img/wf-focs-1.jpg" alt="The FOCS WF-1 OTP Gateway canvas showing two separate webhook flows for sending and verifying one-time passcodes." loading="lazy" width="1659" height="756"></button>
+          <figcaption><b class="zoomnote">Click for a better view of the workflow.</b> Two independent endpoints sharing one phone normaliser. Upper path issues, lower path verifies and mints the order token.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags"><span class="tag">WF-3 &middot; WF-4 &middot; WF-6</span><span class="tag">Typed contracts</span><span class="tag">Human in the loop</span></div>
+        <h3>Confirmation, dispatch, and the human gate</h3>
+      </div>
+      <div class="proj-body">
+        <ul class="pts">
+          <li><b>WF-4 exists because three parents need it.</b> WF-2 on a direct ship, WF-3 on a confirmed or paid order, WF-6 on a manual approval. One place owns how a parcel is created, so changing courier is a single edit rather than three.</li>
+          <li><b>Sub-workflow inputs are typed.</b> WF-4 declares nine fields with names and types; WF-6 declares ten. These are interface contracts between workflows, not loose JSON handoffs.</li>
+          <li><b>COD amount is computed, and clamped.</b> <code>advance_paid ? order_value - advance_amount : order_value</code>, wrapped in <code>Math.max(0, ...)</code> so a full advance can never produce a negative cash-on-delivery figure.</li>
+          <li><b>WhatsApp confirmations are regex-anchored.</b> <code>^(yes|y|confirm|ok|okay)\b</code>, case-insensitive with a word boundary, so a message beginning "yesterday" does not confirm an order.</li>
+          <li><b>Meta's webhook nesting is walked defensively.</b> The reply extractor tries <code>entry[0].changes[0].value.messages</code> with a fallback at every level, because the payload shape is not guaranteed.</li>
+          <li><b>Approval genuinely suspends execution.</b> WF-6 uses Gmail send-and-wait with double approval, custom button labels, and a 24-hour limit. The workflow pauses, a person decides, and it resumes down the chosen branch. A review nobody answers times out rather than hanging forever.</li>
+          <li><b>Blacklist writes are upserts.</b> <code>ON CONFLICT (entity_type, entity_value) DO UPDATE SET active = true</code>, so re-blacklisting a previously cleared customer reactivates the row instead of failing. The table is polymorphic across phone, IP and email.</li>
+        </ul>
+        
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags"><span class="tag hot">WF-5</span><span class="tag">Closed loop</span></div>
+        <h3>The loop that makes it learn</h3>
+      </div>
+      <div class="proj-body">
+        <p class="lead">WF-5 receives delivery status from the courier and does two things that matter far more than they look.</p>
+        <ul class="pts">
+          <li><b>On delivered</b> it hashes the customer's data and sends a Meta Conversions API Purchase event, then sets <code>capi_sent = true</code> as an idempotency marker. Only delivered orders produce a conversion event, so the ad platform optimises on money actually collected.</li>
+          <li><b>On cancelled</b> it runs <code>no_receive_count = no_receive_count + 1</code>. That column is read by WF-2's risk query on this customer's <em>next</em> order. A refused parcel today makes the next order from that phone more likely to require advance payment.</li>
+          <li><b>The courier payload is not trusted.</b> Status is normalised by substring: <code>deliver</code> counts only when <code>fail</code>, <code>partial</code> and <code>pending</code> are absent. Consignment ID and invoice are each read from three possible locations in the payload.</li>
+          <li><b>Nothing is dropped.</b> A status that is neither delivered nor cancelled still writes through to <code>delivery_status</code>, so the record stays truthful even for states the system has no opinion about.</li>
+        </ul>
+        <div class="call sage">
+          <span class="l">Why this is the interesting part</span>
+          <p>The rule set is static. The risk profile is not. Five webhooks and one Postgres table produce a fraud system that gets better at its job without anyone retraining anything or editing a threshold.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+<nav class="pager" aria-label="Case studies">
+  <a class="pager-prev" href="../../work/mail-assistant/index.html">
+    <span class="l">Previous</span>
+    <b>The mail assistant</b>
+  </a>
+  <a class="pager-next" href="../../work/aged-creditors-tracker/index.html">
+    <span class="l">Next</span>
+    <b>Aged Creditors Tracker</b>
+  </a>
+</nav>
+
+</main>
+</div><!-- /.layout -->
+</div><!-- /.shell -->
+
+<section class="cta" id="next" aria-labelledby="next-h">
+  <div class="shell cta-in">
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow">The next step</span>
+        <h2 id="next-h" style="margin-top:12px">Any of this is open to inspection</h2>
+        <p class="lede">I am happy to screen-share the instance, walk any workflow node by node, or export the JSON for anything on this page.</p>
+        <div class="actions">
+          <a class="btn primary" href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+            Download CV (PDF) <span class="sub">1 page &middot; 0.6 MB</span>
+          </a>
+          <a class="btn ghost" href="mailto:raufnir.in@gmail.com?subject=Automation%20engineering%20role">
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1"/><path d="m2.2 4.4 5.8 4 5.8-4"/></svg>
+            Email me
+          </a>
+          <a class="btn ghost" href="../../work/index.html">All work</a>
+        </div>
+      </div>
+      <div class="cta-side">
+        <div class="hd">Details</div>
+        <dl>
+          <dt>Name</dt><dd>Rauf Ibna Rafiq</dd>
+          <dt>Role</dt><dd>AI Automation Engineer, n8n and GoHighLevel</dd>
+          <dt>Based</dt><dd>Bangladesh, remote &middot; GMT+6</dd>
+          <dt>Available</dt><dd>Full time, US hours</dd>
+          <dt>Email</dt><dd><a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a></dd>
+          <dt>Web</dt><dd><a href="https://rauf.pro.bd">rauf.pro.bd</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/raufnir">linkedin.com/in/raufnir</a></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="shell foot-in">
+    <div class="sig">
+      <span class="nm">Rauf Ibna Rafiq</span>
+      <a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a>
+      <a href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>Download CV &middot; 1 page &middot; 0.6 MB</a>
+      <span class="muted">Mymensingh, Bangladesh &middot; GMT+6</span>
+    </div>
+    <p>Compiled 22 August 2026 directly from the live n8n instance. Node counts, integration names, execution figures, prompt text and quoted code comments were read from workflow definitions and the execution log rather than reconstructed from memory. Where something could not be verified, it is marked as such rather than estimated. Client names and business details appear with permission.</p>
+    <p>&copy; <span data-year>2026</span> Rauf Ibna Rafiq. Built as a static site, no framework, no tracking, no analytics.</p>
+  </div>
+</footer>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Expanded screenshot">
+  <button class="lb-x" type="button" aria-label="Close">&times;</button>
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

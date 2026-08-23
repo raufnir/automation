@@ -1,3 +1,10 @@
 node_modules/
 package-lock.json
 .gate/
+
+# Private working files. This repository is public and serves the live site, so
+# anything here that is notes-to-self rather than site content stays local.
+TODO.md
+last-update.md
+Last - update.txt
+gate-screens/

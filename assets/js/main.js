@@ -73,6 +73,10 @@
      3. Count-up on the stat rail
      --------------------------------------------------------------- */
   var counters = [].slice.call(document.querySelectorAll('[data-count]'));
+  /* The true figure ships in the HTML so the rail still reads correctly with
+     scripting off. Zero it here, before the observer fires, so the count-up
+     starts from nothing exactly as it did when 0 was hard-coded in markup. */
+  counters.forEach(function (el) { el.textContent = '0'; });
   var runCount = function (el) {
     var target = parseFloat(el.getAttribute('data-count'));
     var dec = (el.getAttribute('data-dec') | 0);
@@ -286,4 +290,123 @@
      --------------------------------------------------------------- */
   var y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
+
+  /* ---------------------------------------------------------------
+     10. Selected builds reel
+         The track is animated in CSS with a single -50% translate, which
+         only loops seamlessly if the card set appears exactly twice. The
+         clone is made here rather than in the markup so the source stays
+         one set, and so a no-JS visitor gets a plain scrollable rail
+         instead of a track that translates half of itself off-screen.
+
+         Everything below is transform- or scroll-based. Nothing measures
+         layout on a timer and nothing runs per-frame.
+     --------------------------------------------------------------- */
+  var reel = document.querySelector('[data-reel]');
+  if (reel) {
+    var track = reel.querySelector('[data-reel-track]');
+    var view = reel.querySelector('.reel-view');
+    var cards = track ? [].slice.call(track.children) : [];
+
+    if (track && view && cards.length && !reduced) {
+      /* One clone of the set, hidden from assistive tech and from Tab order,
+         so the reel reads as six builds rather than twelve. */
+      cards.forEach(function (card) {
+        var copy = card.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        [].slice.call(copy.querySelectorAll('a,button')).forEach(function (el) {
+          el.setAttribute('tabindex', '-1');
+        });
+        track.appendChild(copy);
+      });
+      reel.classList.add('is-live');
+
+      /* Any deliberate interaction hands control to the reader. The CSS
+         pauses on :hover and :focus-within already; this covers pointer
+         drag, wheel and touch, where the pointer may leave the element
+         mid-gesture. Control returns after a idle beat. */
+      var idle = null;
+      var hold = function () {
+        reel.classList.add('is-manual');
+        window.clearTimeout(idle);
+        idle = window.setTimeout(function () {
+          reel.classList.remove('is-manual');
+        }, 3200);
+      };
+      ['pointerdown', 'wheel', 'touchstart', 'scroll'].forEach(function (ev) {
+        view.addEventListener(ev, hold, { passive: true });
+      });
+
+      /* Pointer drag to pan. Native overflow already gives touch and
+         trackpad panning; this adds click-and-drag for a mouse. */
+      var down = false, startX = 0, startL = 0, moved = false;
+      view.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch') return;
+        down = true; moved = false;
+        startX = e.clientX; startL = view.scrollLeft;
+      });
+      view.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        var dx = e.clientX - startX;
+        if (Math.abs(dx) > 3) {
+          moved = true;
+          if (view.setPointerCapture && e.pointerId != null) {
+            try { view.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+        }
+        view.scrollLeft = startL - dx;
+      });
+      var release = function () { down = false; };
+      view.addEventListener('pointerup', function (e) {
+        /* Suppress the click that ends a real drag, so panning the rail
+           never navigates to a case study by accident. */
+        if (moved) {
+          var kill = function (ev) { ev.preventDefault(); ev.stopPropagation(); };
+          view.addEventListener('click', kill, { capture: true, once: true });
+          window.setTimeout(function () {
+            view.removeEventListener('click', kill, true);
+          }, 0);
+        }
+        release();
+      });
+      view.addEventListener('pointercancel', release);
+      view.addEventListener('pointerleave', release);
+    }
+  }
+
+  /* ---------------------------------------------------------------
+     11. System-in-focus architecture nodes
+         Progressive disclosure, one stage open at a time. With JS off the
+         detail panels stay hidden and the stage list still reads in order;
+         each panel's text is also on the case study page.
+     --------------------------------------------------------------- */
+  var archNodes = [].slice.call(document.querySelectorAll('.arch-node'));
+  if (archNodes.length) {
+    var closeAll = function (except) {
+      archNodes.forEach(function (btn) {
+        if (btn === except) return;
+        btn.setAttribute('aria-expanded', 'false');
+        var p = document.getElementById(btn.getAttribute('aria-controls'));
+        if (p) p.hidden = true;
+      });
+    };
+    archNodes.forEach(function (btn) {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!panel) return;
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        closeAll(btn);
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        panel.hidden = open;
+      });
+    });
+    /* Open the decisive stage by default so the section is never a row of
+       closed doors. Stage 02 is where the order is actually judged. */
+    var first = archNodes[1] || archNodes[0];
+    if (first) {
+      var fp = document.getElementById(first.getAttribute('aria-controls'));
+      if (fp) { first.setAttribute('aria-expanded', 'true'); fp.hidden = false; }
+    }
+  }
+
 })();

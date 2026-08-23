@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversational systems &middot; Rauf Ibna Rafiq</title>
+<meta name="description" content="A catalogue-grounded WhatsApp storefront agent, its Telegram price admin counterpart, and a bilingual dual-agent lead capture bot.">
+<meta name="author" content="Rauf Ibna Rafiq">
+<meta name="theme-color" content="#12100E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Conversational systems &middot; Rauf Ibna Rafiq">
+<meta property="og:description" content="A catalogue-grounded WhatsApp storefront agent, its Telegram price admin counterpart, and a bilingual dual-agent lead capture bot.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.remove("no-js");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312100E'/><circle cx='8' cy='16' r='3' fill='%23D98E32'/><circle cx='24' cy='9' r='3' fill='%23EDB868'/><circle cx='24' cy='23' r='3' fill='%236FA694'/><path d='M9.5 14.5 L22.5 9.8 M9.5 17.5 L22.5 22.2' stroke='%23D98E32' stroke-width='1.4' fill='none'/></svg>">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"></div>
+
+<div class="topbar up" id="topbar">
+  <div class="shell topbar-in">
+    <div class="who">
+      <b><a href="../../index.html">Rauf Ibna Rafiq</a></b>
+      <span>AI Automation Engineer</span>
+    </div>
+    <nav aria-label="Sections">
+      <a href="../../work/index.html">Work</a>
+      <a href="../../index.html#skills">Skills</a>
+      <a href="../../index.html#about">About</a>
+      <a href="../../index.html#next">Contact</a>
+    </nav>
+    <a class="btn primary sm" href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>
+      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+      <span class="lbl-long">CV</span><span class="sub">PDF</span>
+    </a>
+  </div>
+</div>
+
+<div class="shell subhead">
+  <p class="crumb"><a href="../../index.html">Home</a> <span aria-hidden="true">/</span> Conversational systems</p>
+</div>
+
+<div class="shell">
+<div class="layout solo">
+<main id="main">
+<div class="casemeta rv">
+  <p class="k">Client &middot; Jun&ndash;Jul 2026 &middot; Running</p>
+  <p class="outcome"><b>Outcome.</b> Three chat systems in production: a catalogue-grounded storefront agent, its owner-facing price admin, and a bilingual lead capture bot that notifies sales exactly once.</p>
+</div>
+<section class="sec" id="chat">
+  <div class="sec-head rv">
+    <span class="num">Case study</span>
+    <h1>Conversational systems</h1>
+    <p class="lede">Three chat products with different jobs, and the patterns that keep all of them from inventing things.</p>
+  </div>
+
+  <div class="stack-l">
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags"><span class="tag live">Live</span><span class="tag">WhatsApp Business</span><span class="tag">GPT-5.4</span><span class="tag">Buffer memory</span><span class="tag">Google Sheets</span></div>
+        <h3>Grocery WhatsApp Agent &middot; grounding done properly</h3>
+      </div>
+      <div class="proj-body">
+        <p class="lead">Customers ask about products and prices on WhatsApp. The agent answers from a catalogue that is re-read on every single message.</p>
+        <ul class="pts">
+          <li><b>The catalogue is injected fresh each turn.</b> The prompt says: always use these exact prices, never guess or remember an old price; if a product is not in this list say you do not carry it; prices and units come only from the catalogue above.</li>
+          <li><b>That solves the actual hard problem in retail chatbots.</b> The model cannot quote a stale price, because the price is retrieved per turn rather than remembered or embedded. Change a price and the very next customer message reflects it.</li>
+          <li><b>Memory is per customer and bounded.</b> Session key is the customer's own WhatsApp number, window is twenty turns. Conversations stay isolated from each other and token cost stays predictable.</li>
+          <li><b>Non-text messages get a real answer.</b> A voice note or a sticker receives "I can only read text messages right now, could you type your question instead" rather than an error or silence.</li>
+          <li><b>The customer always gets a reply.</b> The agent node has its error output wired to a fallback WhatsApp message, so an LLM provider outage produces an apology, not a dead conversation.</li>
+        </ul>
+        <figure>
+          <button class="shot" type="button" aria-haspopup="dialog" data-zoom data-hint="Expand"><img src="../../assets/img/wf-grocery-whatsapp.jpg" alt="The Grocery Customer WhatsApp Agent canvas: WhatsApp trigger, text check, catalogue read, agent with model and memory attached, and success and fallback reply nodes." loading="lazy" width="1548" height="506"></button>
+          <figcaption><b class="zoomnote">Click for a better view of the workflow.</b> Note the two reply paths out of the agent. Success and error are both handled, which is why this workflow has run in production without a customer ever seeing silence.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags"><span class="tag live">Live</span><span class="tag">Telegram</span><span class="tag">Information extractor</span><span class="tag">Authorisation gate</span></div>
+        <h3>Grocery Price Admin &middot; the other half of the same catalogue</h3>
+      </div>
+      <div class="proj-body">
+        <p class="lead">The shop owner texts a Telegram bot in plain English. The customer-facing agent reads the result instantly. No admin panel, no app, no training.</p>
+        <ul class="pts">
+          <li><b>Authorisation is a hard equality check.</b> The Telegram sender ID is compared against a single allowed value before anything is read or written.</li>
+          <li><b>Typed extraction, not prompt-and-hope.</b> An information extractor node declares three attributes: product name as a string, new price as a number, and a boolean for whether this is a new product. The live product list is injected into its system prompt.</li>
+          <li><b>Typos are resolved against the catalogue.</b> The prompt instructs the model to match case-insensitively, fix minor typos, and return the catalogue's exact spelling. The owner can write "tomatos are 45 now" and the correct row updates.</li>
+          <li><b>Three ANDed conditions before any write.</b> Name non-empty, price present as a number, and not flagged as a new product. Anything ambiguous gets a clarification message containing a worked example rather than a silent guess.</li>
+          <li><b>The confirmation shows before and after.</b> "Updated Tomato: 40 to 45", or "Added X at Y" for a genuinely new item. A non-technical user can verify the change from the reply alone.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags"><span class="tag hot">24 nodes</span><span class="tag">Dual agent</span><span class="tag">Two models</span><span class="tag">Auto-fix parsers</span><span class="tag">Bilingual</span></div>
+        <h3>Telegram Lead-Gen &middot; two models, two jobs</h3>
+      </div>
+      <div class="proj-body">
+        <p class="lead">A bilingual bot that answers questions while gradually collecting a name, email and phone, then hands off to sales exactly once, ever.</p>
+        <ul class="pts">
+          <li><b>Talking and parsing are different jobs, so they use different models.</b> Claude Sonnet 4.6 at temperature 0.6 handles conversation. GPT-5.4-mini at temperature 0 does the extraction. The expensive model runs once per turn; extraction runs only when a handoff is plausible.</li>
+          <li><b>Each agent has its own schema and its own repair model.</b> Both output parsers have auto-fix enabled with GPT-5.4-mini at temperature 0 attached, so malformed JSON from the creative model is repaired cheaply instead of by re-running it.</li>
+          <li><b>Code verifies the model rather than trusting it.</b> The handoff does not accept the agent's own <code>ready</code> flag. It independently re-checks that name, email and phone are all actually non-empty, and merges with previously stored values so information given ten messages ago is never lost.</li>
+          <li><b>Sales is notified exactly once.</b> The gate requires both that the agent signals ready <em>and</em> that the lead is not already marked qualified in the sheet. The node's own annotation calls this the re-notify guard from the SOP runbook.</li>
+          <li><b>Conversation memory is a sorted, bounded window.</b> History rows are filtered for malformed entries, sorted by timestamp, and sliced to the last twenty turns before being rendered into the prompt.</li>
+          <li><b>Prompt discipline throughout.</b> Collect one field at a time, never as an interrogation. Only ask for what is missing. Never invent prices, availability or promises. Match the user's language, Bangla or English. Keep replies short enough for a chat bubble.</li>
+        </ul>
+        <div class="code">
+          <div class="code-bar"><span>Normalize Extracted Lead &middot; second-layer validation</span><span class="src">Telegram Lead-Gen</span></div>
+          <pre data-scroll tabindex="0" role="region" aria-label="Code: Normalize Extracted Lead · second-layer validation — Telegram Lead-Gen — scrolls sideways"><code><span class="c">// never lose a value the lead gave earlier in the conversation</span>
+<span class="k">const</span> name  = <span class="k">String</span>(extracted.name  || core.existingName  || <span class="s">''</span>).trim();
+<span class="k">const</span> email = <span class="k">String</span>(extracted.email || core.existingEmail || <span class="s">''</span>).trim().toLowerCase();
+<span class="k">const</span> phone = <span class="k">String</span>(extracted.phone || core.existingPhone || <span class="s">''</span>).trim();
+
+<span class="c">// the model says it is ready; the code decides whether it actually is</span>
+<span class="k">const</span> readyConfirmed = extracted.ready === <span class="k">true</span> &amp;&amp; !!name &amp;&amp; !!email &amp;&amp; !!phone;</code></pre>
+        </div>
+      <figure class="dgfig">
+        <div class="dg-wrap" data-scroll tabindex="0" role="region" aria-label="Architecture diagram — scrolls sideways">
+          <svg class="dg" viewBox="0 0 900 330" role="img" aria-label="Dual-agent lead capture. A warm conversational model at temperature 0.6 talks to the lead, while a cheap deterministic model at temperature 0 extracts contact fields. Each has its own schema and its own repair model for malformed JSON. Code then re-verifies the extracted fields before any handoff, and a guard ensures sales is emailed only once per lead.">
+            <defs>
+              <marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
+              <marker id="ah5-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head hot"/></marker>
+              <marker id="ah5-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head sage"/></marker>
+            </defs>
+
+            <rect class="dg-box ghost" x="14" y="96" width="104" height="52" rx="2"/>
+            <text class="dg-t sm" x="66" y="118" text-anchor="middle">Lead</text>
+            <text class="dg-s" x="66" y="133" text-anchor="middle">Telegram</text>
+
+            <rect class="dg-box" x="154" y="88" width="128" height="68" rx="2"/>
+            <text class="dg-t sm" x="168" y="109">History</text>
+            <text class="dg-s" x="168" y="126">sorted, last 20</text>
+            <text class="dg-s" x="168" y="140">from Sheets</text>
+            <path class="dg-line" d="M122 122 L150 122" marker-end="url(#ah5)"/>
+
+            <!-- agent 1 -->
+            <rect class="dg-box hot" x="330" y="24" width="196" height="76" rx="2"/>
+            <text class="dg-t sm" x="344" y="45">Conversation agent</text>
+            <text class="dg-s" x="344" y="62">Claude Sonnet 4.6</text>
+            <text class="dg-l hot" x="344" y="78">temp 0.6 · warm</text>
+            <text class="dg-s" x="344" y="93">returns { reply, ready }</text>
+
+            <!-- agent 2 -->
+            <rect class="dg-box sage" x="330" y="150" width="196" height="76" rx="2"/>
+            <text class="dg-t sm" x="344" y="171">Extraction agent</text>
+            <text class="dg-s" x="344" y="188">GPT-5.4-mini</text>
+            <text class="dg-l sage" x="344" y="204">temp 0 · deterministic</text>
+            <text class="dg-s" x="344" y="219">returns { name, email, phone }</text>
+
+            <path class="dg-line" d="M286 112 C310 112 306 62 326 62" marker-end="url(#ah5)"/>
+            <path class="dg-line" d="M286 128 C310 128 306 188 326 188" marker-end="url(#ah5)"/>
+
+            <!-- repair models -->
+            <rect class="dg-box ghost" x="330" y="108" width="196" height="30" rx="2"/>
+            <text class="dg-s" x="344" y="127">repair model · GPT-5.4-mini · temp 0</text>
+            <path class="dg-line dash" d="M428 100 L428 106" marker-end="url(#ah5)"/>
+            <path class="dg-line dash" d="M428 146 L428 140" marker-end="url(#ah5)"/>
+
+            <!-- verify -->
+            <rect class="dg-box" x="574" y="150" width="180" height="76" rx="2"/>
+            <text class="dg-t sm" x="588" y="171">Code re-verifies</text>
+            <text class="dg-s" x="588" y="188">all three fields non-empty</text>
+            <text class="dg-s" x="588" y="203">merged with stored values</text>
+            <text class="dg-l" x="588" y="219">the model does not decide</text>
+            <path class="dg-line sage" d="M530 188 L570 188" marker-end="url(#ah5-sage)"/>
+
+            <!-- guard -->
+            <rect class="dg-box hot" x="574" y="252" width="180" height="52" rx="2"/>
+            <text class="dg-t sm" x="588" y="273">Re-notify guard</text>
+            <text class="dg-s" x="588" y="290">status ≠ already qualified</text>
+            <path class="dg-line" d="M664 230 L664 248" marker-end="url(#ah5)"/>
+
+            <rect class="dg-box sage" x="790" y="252" width="96" height="52" rx="2"/>
+            <text class="dg-t sm" x="838" y="274" text-anchor="middle">Sales</text>
+            <text class="dg-l sage" x="838" y="291" text-anchor="middle">emailed once</text>
+            <path class="dg-line hot" d="M758 278 L786 278" marker-end="url(#ah5-hot)"/>
+
+            <!-- reply back -->
+            <rect class="dg-box" x="574" y="40" width="180" height="44" rx="2"/>
+            <text class="dg-t sm" x="588" y="61">Reply to the lead</text>
+            <text class="dg-s" x="588" y="76">Bangla or English</text>
+            <path class="dg-line" d="M530 62 L570 62" marker-end="url(#ah5)"/>
+
+            <text class="dg-l" x="14" y="196">Talking and</text>
+            <text class="dg-l" x="14" y="210">parsing are</text>
+            <text class="dg-l" x="14" y="224">different jobs,</text>
+            <text class="dg-l" x="14" y="238">so they use</text>
+            <text class="dg-l" x="14" y="252">different models.</text>
+            <text class="dg-l" x="14" y="276">The expensive one</text>
+            <text class="dg-l" x="14" y="290">runs once a turn.</text>
+          </svg>
+        </div>
+        <figcaption>Two models, two jobs. The warm one converses, the cheap deterministic one extracts, each with its own repair model for malformed JSON. Code then re-checks the extraction independently, and a guard makes the sales notification fire exactly once per lead.</figcaption>
+      </figure>
+      </div>
+    </article>
+
+  </div>
+</section>
+<nav class="pager" aria-label="Case studies">
+  <a class="pager-prev" href="../../work/ehumu-signal-hub/index.html">
+    <span class="l">Previous</span>
+    <b>Ehumu Signal Hub</b>
+  </a>
+  <a class="pager-next" href="../../work/mail-assistant/index.html">
+    <span class="l">Next</span>
+    <b>The mail assistant</b>
+  </a>
+</nav>
+
+</main>
+</div><!-- /.layout -->
+</div><!-- /.shell -->
+
+<section class="cta" id="next" aria-labelledby="next-h">
+  <div class="shell cta-in">
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow">The next step</span>
+        <h2 id="next-h" style="margin-top:12px">Any of this is open to inspection</h2>
+        <p class="lede">I am happy to screen-share the instance, walk any workflow node by node, or export the JSON for anything on this page.</p>
+        <div class="actions">
+          <a class="btn primary" href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+            Download CV (PDF) <span class="sub">1 page &middot; 0.6 MB</span>
+          </a>
+          <a class="btn ghost" href="mailto:raufnir.in@gmail.com?subject=Automation%20engineering%20role">
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1"/><path d="m2.2 4.4 5.8 4 5.8-4"/></svg>
+            Email me
+          </a>
+          <a class="btn ghost" href="../../work/index.html">All work</a>
+        </div>
+      </div>
+      <div class="cta-side">
+        <div class="hd">Details</div>
+        <dl>
+          <dt>Name</dt><dd>Rauf Ibna Rafiq</dd>
+          <dt>Role</dt><dd>AI Automation Engineer, n8n and GoHighLevel</dd>
+          <dt>Based</dt><dd>Bangladesh, remote &middot; GMT+6</dd>
+          <dt>Available</dt><dd>Full time, US hours</dd>
+          <dt>Email</dt><dd><a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a></dd>
+          <dt>Web</dt><dd><a href="https://rauf.pro.bd">rauf.pro.bd</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/raufnir">linkedin.com/in/raufnir</a></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="shell foot-in">
+    <div class="sig">
+      <span class="nm">Rauf Ibna Rafiq</span>
+      <a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a>
+      <a href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>Download CV &middot; 1 page &middot; 0.6 MB</a>
+      <span class="muted">Mymensingh, Bangladesh &middot; GMT+6</span>
+    </div>
+    <p>Compiled 22 August 2026 directly from the live n8n instance. Node counts, integration names, execution figures, prompt text and quoted code comments were read from workflow definitions and the execution log rather than reconstructed from memory. Where something could not be verified, it is marked as such rather than estimated. Client names and business details appear with permission.</p>
+    <p>&copy; <span data-year>2026</span> Rauf Ibna Rafiq. Built as a static site, no framework, no tracking, no analytics.</p>
+  </div>
+</footer>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Expanded screenshot">
+  <button class="lb-x" type="button" aria-label="Close">&times;</button>
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

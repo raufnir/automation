@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mail assistant &middot; Rauf Ibna Rafiq</title>
+<meta name="description" content="A Gmail responder that classifies incoming mail, drafts a contextual reply into the original thread, and structurally cannot send it.">
+<meta name="author" content="Rauf Ibna Rafiq">
+<meta name="theme-color" content="#12100E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The mail assistant &middot; Rauf Ibna Rafiq">
+<meta property="og:description" content="A Gmail responder that classifies incoming mail, drafts a contextual reply into the original thread, and structurally cannot send it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.remove("no-js");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312100E'/><circle cx='8' cy='16' r='3' fill='%23D98E32'/><circle cx='24' cy='9' r='3' fill='%23EDB868'/><circle cx='24' cy='23' r='3' fill='%236FA694'/><path d='M9.5 14.5 L22.5 9.8 M9.5 17.5 L22.5 22.2' stroke='%23D98E32' stroke-width='1.4' fill='none'/></svg>">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"></div>
+
+<div class="topbar up" id="topbar">
+  <div class="shell topbar-in">
+    <div class="who">
+      <b><a href="../../index.html">Rauf Ibna Rafiq</a></b>
+      <span>AI Automation Engineer</span>
+    </div>
+    <nav aria-label="Sections">
+      <a href="../../work/index.html">Work</a>
+      <a href="../../index.html#skills">Skills</a>
+      <a href="../../index.html#about">About</a>
+      <a href="../../index.html#next">Contact</a>
+    </nav>
+    <a class="btn primary sm" href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>
+      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+      <span class="lbl-long">CV</span><span class="sub">PDF</span>
+    </a>
+  </div>
+</div>
+
+<div class="shell subhead">
+  <p class="crumb"><a href="../../index.html">Home</a> <span aria-hidden="true">/</span> The mail assistant</p>
+</div>
+
+<div class="shell">
+<div class="layout solo">
+<main id="main">
+<div class="casemeta rv">
+  <p class="k">Client &middot; AutoXinity &middot; Jun 2026 &middot; Running</p>
+  <p class="outcome"><b>Outcome.</b> Traced early misrouting to overlapping category definitions and rebuilt the classifier around mutually exclusive categories, which cleared it.</p>
+</div>
+<section class="sec" id="foundation">
+  <div class="sec-head rv">
+    <span class="num">Case study</span>
+    <h1>The mail assistant</h1>
+    <p class="lede">One workflow, included because of what it deliberately cannot do.</p>
+  </div>
+
+  <div class="stack-l">
+
+    <article class="proj rv">
+      <div class="proj-head">
+        <div class="tags"><span class="tag">Gmail poll</span><span class="tag">Claude Sonnet 4.6</span><span class="tag">Structured output</span><span class="tag">Draft only</span></div>
+        <h3>Smart Email Response</h3>
+      </div>
+      <div class="proj-body">
+        <p class="lead">Polls Gmail for unread mail, drafts a reply, and saves it as a draft in the original thread. It has no send node. It cannot send.</p>
+        <ul class="pts">
+          <li><b>Noise filtering happens in the query, not in code.</b> <span class="icode">-from:noreply -from:no-reply -category:promotions -category:social</span> with unread status, so the model is never invoked on mail that was never going to need a reply.</li>
+          <li><b>Thread continuity is preserved.</b> The draft is created against the original <code>threadId</code> with the sender pre-filled, so it appears where a human expects to find it.</li>
+          <li><b>An explicit anti-hallucination clause tied to commercial risk.</b> The prompt says: if the email asks about pricing, scheduling, or specific details you do not have enough information for, ask a clarifying question instead of guessing.</li>
+          <li><b>Forced classification.</b> Every draft is tagged Inquiry, Order, Support or Other, and the reply subject is a deterministic "Re: " plus the original.</li>
+        </ul>
+        <figure>
+          <button class="shot" type="button" aria-haspopup="dialog" data-zoom data-hint="Expand"><img src="../../assets/img/wf-smart-email.jpg" alt="The Smart Email Response canvas with a large green documentation note explaining that nothing is sent automatically, above a Gmail trigger, agent, and draft creation node." loading="lazy" width="1453" height="723"></button>
+          <figcaption><b class="zoomnote">Click for a better view of the workflow.</b> The note is the point: nothing is sent automatically, review and hit send manually. Human approval enforced by architecture rather than by policy.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+  </div>
+</section>
+<nav class="pager" aria-label="Case studies">
+  <a class="pager-prev" href="../../work/conversational-systems/index.html">
+    <span class="l">Previous</span>
+    <b>Conversational systems</b>
+  </a>
+  <a class="pager-next" href="../../work/fake-order-control-system/index.html">
+    <span class="l">Next</span>
+    <b>Fake Order Control System</b>
+  </a>
+</nav>
+
+</main>
+</div><!-- /.layout -->
+</div><!-- /.shell -->
+
+<section class="cta" id="next" aria-labelledby="next-h">
+  <div class="shell cta-in">
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow">The next step</span>
+        <h2 id="next-h" style="margin-top:12px">Any of this is open to inspection</h2>
+        <p class="lede">I am happy to screen-share the instance, walk any workflow node by node, or export the JSON for anything on this page.</p>
+        <div class="actions">
+          <a class="btn primary" href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+            Download CV (PDF) <span class="sub">1 page &middot; 0.6 MB</span>
+          </a>
+          <a class="btn ghost" href="mailto:raufnir.in@gmail.com?subject=Automation%20engineering%20role">
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1"/><path d="m2.2 4.4 5.8 4 5.8-4"/></svg>
+            Email me
+          </a>
+          <a class="btn ghost" href="../../work/index.html">All work</a>
+        </div>
+      </div>
+      <div class="cta-side">
+        <div class="hd">Details</div>
+        <dl>
+          <dt>Name</dt><dd>Rauf Ibna Rafiq</dd>
+          <dt>Role</dt><dd>AI Automation Engineer, n8n and GoHighLevel</dd>
+          <dt>Based</dt><dd>Bangladesh, remote &middot; GMT+6</dd>
+          <dt>Available</dt><dd>Full time, US hours</dd>
+          <dt>Email</dt><dd><a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a></dd>
+          <dt>Web</dt><dd><a href="https://rauf.pro.bd">rauf.pro.bd</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/raufnir">linkedin.com/in/raufnir</a></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="shell foot-in">
+    <div class="sig">
+      <span class="nm">Rauf Ibna Rafiq</span>
+      <a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a>
+      <a href="../../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>Download CV &middot; 1 page &middot; 0.6 MB</a>
+      <span class="muted">Mymensingh, Bangladesh &middot; GMT+6</span>
+    </div>
+    <p>Compiled 22 August 2026 directly from the live n8n instance. Node counts, integration names, execution figures, prompt text and quoted code comments were read from workflow definitions and the execution log rather than reconstructed from memory. Where something could not be verified, it is marked as such rather than estimated. Client names and business details appear with permission.</p>
+    <p>&copy; <span data-year>2026</span> Rauf Ibna Rafiq. Built as a static site, no framework, no tracking, no analytics.</p>
+  </div>
+</footer>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Expanded screenshot">
+  <button class="lb-x" type="button" aria-label="Close">&times;</button>
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

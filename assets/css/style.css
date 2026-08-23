@@ -16,10 +16,10 @@
   /* ink */
   --ink:    #F2ECE3;
   --ink-2:  #B3A796;
-  --ink-3:  #8E8477;   /* 5.1:1 on --ground. Was #6F665A at 3.5:1 and carried
-                          real body copy — stat labels, captions, refs, footer.
-                          Raised rather than restricted: every use of it here is
-                          text somebody is meant to read. */
+  --ink-3:  #9A9082;   /* 6.0:1 on --ground, 4.8:1 on the darkest card surface.
+                          Was #6F665A at 3.5:1, then #8E8477 at 5.1:1 on ground
+                          but 4.5:1 on --surface-2. Raised again rather than
+                          restricted: every use of it is text meant to be read. */
   --ink-4:  #6F665A;   /* decorative only — rules, inactive dots. Never text. */
 
   /* rules */
@@ -43,7 +43,7 @@
 
   /* rhythm */
   --shell: 1440px;
-  --read: 74ch;
+  --read: 70ch;
   --nav-w: 250px;
 
   --ease: cubic-bezier(.22,.61,.36,1);
@@ -79,10 +79,10 @@ h1,h2,h3,h4{ margin:0; font-weight:400; line-height:1.08; text-wrap:balance }
 h1{ font-family:var(--display); font-size:clamp(46px,7.2vw,92px); letter-spacing:-.018em }
 h2{ font-family:var(--display); font-size:clamp(32px,4.4vw,52px); letter-spacing:-.012em }
 h3{ font-family:var(--ui); font-size:clamp(19px,2vw,23px); font-weight:600; letter-spacing:-.01em; line-height:1.28 }
-h4{ font-family:var(--ui); font-size:15.5px; font-weight:600; letter-spacing:-.005em; line-height:1.35 }
+h4{ font-family:var(--ui); font-size:16.5px; font-weight:600; letter-spacing:-.005em; line-height:1.35 }
 
 .eyebrow{
-  font-family:var(--mono); font-size:11px; font-weight:500;
+  font-family:var(--mono); font-size:12px; font-weight:500;
   letter-spacing:.19em; text-transform:uppercase; color:var(--amber);
 }
 .eyebrow.dim{ color:var(--ink-3) }
@@ -134,10 +134,10 @@ h4{ font-family:var(--ui); font-size:15.5px; font-weight:600; letter-spacing:-.0
   pointer-events:none;
 }
 .hero-inner{ position:relative; padding-block:clamp(72px,11vw,148px) clamp(44px,6vw,72px) }
-.hero-kicker{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:26px }
+.hero-kicker{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:18px }
 .pip{
   display:inline-flex; align-items:center; gap:8px;
-  font-family:var(--mono); font-size:11px; letter-spacing:.13em; text-transform:uppercase;
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.13em; text-transform:uppercase;
   color:var(--sage); padding:5px 11px; border:1px solid rgba(111,166,148,.34);
   background:var(--sage-wash); border-radius:2px;
 }
@@ -150,41 +150,37 @@ h4{ font-family:var(--ui); font-size:15.5px; font-weight:600; letter-spacing:-.0
   70%{ box-shadow:0 0 0 7px rgba(111,166,148,0) }
   100%{ box-shadow:0 0 0 0 rgba(111,166,148,0) }
 }
-.hero h1{ margin-bottom:22px }
+.hero h1{ margin-bottom:16px }
 .hero h1 em{ font-style:italic; color:var(--amber-2) }
 .hero-thesis{ max-width:60ch; font-size:clamp(17.5px,1.9vw,21px); color:var(--ink-2); line-height:1.6 }
 .hero-thesis strong{ color:var(--ink); font-weight:500 }
 .hero-meta{
   margin-top:34px; display:flex; flex-wrap:wrap; gap:10px 26px;
-  font-family:var(--mono); font-size:12.5px; color:var(--ink-3);
+  font-family:var(--mono); font-size:16px; color:var(--ink-3);
 }
 .hero-meta a{ color:var(--ink-2); border-bottom:1px solid var(--rule-2); transition:color .25s var(--ease), border-color .25s var(--ease) }
 .hero-meta a:hover{ color:var(--amber-2); border-bottom-color:var(--amber) }
 
 /* ---------- stat rail ---------- */
 .rail{ position:relative; border-top:1px solid var(--rule); background:var(--ground) }
-.rail-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--rule) }
-@media (min-width:620px){ .rail-grid{ grid-template-columns:repeat(3,1fr) } }
-@media (min-width:1040px){ .rail-grid{ grid-template-columns:1.5fr 1.5fr 1fr 1fr 1fr 1fr } }
-/* Six identical cells made the 565 and the 0 no more important than the 12.
-   Those two are the claim; the rest are context. */
-@media (min-width:1040px){
-  .rail-cell.lead .v{ font-size:clamp(38px,4.4vw,54px) }
-}
-.rail-cell{ background:var(--ground); padding:20px 18px 18px }
+/* Was six cells. Three that can each be explained beat six that cannot, and
+   each one now carries the unit, the period and how it was measured. */
+.rail-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:var(--rule) }
+@media (min-width:760px){ .rail-grid{ grid-template-columns:repeat(3,minmax(0,1fr)) } }
+.rail-cell{ background:var(--ground); padding:22px 18px 20px }
 .rail-cell .v{
   font-family:var(--display); font-size:clamp(30px,3.6vw,42px); line-height:1;
   letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--ink);
 }
 .rail-cell .v.acc{ color:var(--amber-2) }
-.rail-cell .k{ font-family:var(--mono); font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-3); margin-top:10px }
-.rail-note{ font-family:var(--mono); font-size:11.5px; color:var(--ink-3); line-height:1.75; padding-block:16px 0; max-width:88ch }
+.rail-cell .k{ font-family:var(--mono); font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-3); margin-top:10px }
+.rail-note{ font-family:var(--mono); font-size:16px; color:var(--ink-3); line-height:1.75; padding-block:16px 0; max-width:70ch }
 
 /* ---------- sections ---------- */
 .sec{ padding:clamp(60px,8vw,104px) 0; border-bottom:1px solid var(--rule) }
 .sec:last-of-type{ border-bottom:none }
 .sec-head{ display:flex; flex-direction:column; gap:14px; margin-bottom:clamp(32px,4vw,52px) }
-.sec-head .num{ font-family:var(--mono); font-size:11px; letter-spacing:.19em; color:var(--amber) }
+.sec-head .num{ font-family:var(--mono); font-size:12px; letter-spacing:.19em; color:var(--amber) }
 
 .stack{ display:flex; flex-direction:column; gap:20px; min-width:0 }
 .stack-l{ display:flex; flex-direction:column; gap:clamp(36px,5vw,64px); min-width:0 }
@@ -208,9 +204,9 @@ h4{ font-family:var(--ui); font-size:15.5px; font-weight:600; letter-spacing:-.0
 }
 .sys:hover{ background:var(--surface-2) }
 .sys .top{ display:flex; align-items:baseline; justify-content:space-between; gap:12px }
-.sys .cnt{ font-family:var(--mono); font-size:11px; color:var(--amber); letter-spacing:.08em; white-space:nowrap }
-.sys p{ color:var(--ink-2); font-size:15px; line-height:1.6 }
-.sys .who{ font-family:var(--mono); font-size:11px; color:var(--ink-3); letter-spacing:.06em; margin-top:auto; padding-top:6px }
+.sys .cnt{ font-family:var(--mono); font-size:12.5px; color:var(--amber); letter-spacing:.08em; white-space:nowrap }
+.sys p{ color:var(--ink-2); font-size:16px; line-height:1.6 }
+.sys .who{ font-family:var(--mono); font-size:12.5px; color:var(--ink-3); letter-spacing:.06em; margin-top:auto; padding-top:6px }
 
 /* ---------- ladder ---------- */
 .ladder{ border:1px solid var(--rule); background:var(--rule); display:flex; flex-direction:column; gap:1px }
@@ -220,13 +216,13 @@ h4{ font-family:var(--ui); font-size:15.5px; font-weight:600; letter-spacing:-.0
   transition:background .35s var(--ease);
 }
 .rung:hover{ background:var(--surface-2) }
-.rung .lvl{ font-family:var(--mono); font-size:10.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-3) }
+.rung .lvl{ font-family:var(--mono); font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-3) }
 .rung .lvl b{
   display:block; font-family:var(--display); font-size:38px; line-height:.9;
   color:var(--amber); font-weight:400; letter-spacing:-.02em; margin-bottom:7px;
 }
-.rung .body p{ color:var(--ink-2); font-size:15.5px; margin-top:9px }
-.rung .refs{ font-family:var(--mono); font-size:11.5px; color:var(--ink-3); line-height:2 }
+.rung .body p{ color:var(--ink-2); font-size:16.5px; margin-top:9px }
+.rung .refs{ font-family:var(--mono); font-size:14px; color:var(--ink-3); line-height:2 }
 .rung .refs span{ display:block }
 @media (max-width:860px){
   .rung{ grid-template-columns:1fr; gap:14px }
@@ -239,7 +235,7 @@ h4{ font-family:var(--ui); font-size:15.5px; font-weight:600; letter-spacing:-.0
 .proj-head{ padding:26px 26px 22px; border-bottom:1px solid var(--rule); display:flex; flex-direction:column; gap:13px }
 .tags{ display:flex; flex-wrap:wrap; gap:6px }
 .tag{
-  font-family:var(--mono); font-size:10px; letter-spacing:.09em; text-transform:uppercase;
+  font-family:var(--mono); font-size:12px; letter-spacing:.09em; text-transform:uppercase;
   padding:4px 9px; border:1px solid var(--rule-2); color:var(--ink-2); border-radius:2px; white-space:nowrap;
 }
 .tag.live{ border-color:rgba(111,166,148,.4); color:var(--sage); background:var(--sage-wash) }
@@ -251,7 +247,7 @@ h4{ font-family:var(--ui); font-size:15.5px; font-weight:600; letter-spacing:-.0
 
 /* callout */
 .call{ border-left:2px solid var(--amber); padding:3px 0 3px 18px; display:flex; flex-direction:column; gap:7px }
-.call .l{ font-family:var(--mono); font-size:10.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--amber) }
+.call .l{ font-family:var(--mono); font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--amber) }
 .call p{ color:var(--ink); font-size:16px }
 .call.sage{ border-left-color:var(--sage) }
 .call.sage .l{ color:var(--sage) }
@@ -274,7 +270,7 @@ h4{ font-family:var(--ui); font-size:15.5px; font-weight:600; letter-spacing:-.0
 .code-bar{
   display:flex; align-items:center; justify-content:space-between; gap:14px;
   padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--surface);
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3);
+  font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3);
 }
 .code-bar .src{ color:var(--amber); text-transform:none; letter-spacing:.04em }
 .code pre{ margin:0; padding:16px 18px; overflow-x:auto; scrollbar-width:thin }
@@ -285,7 +281,7 @@ h4{ font-family:var(--ui); font-size:15.5px; font-weight:600; letter-spacing:-.0
 
 /* bullets */
 ul.pts{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:13px }
-ul.pts li{ position:relative; padding-left:22px; color:var(--ink-2); font-size:15.8px; line-height:1.62 }
+ul.pts li{ position:relative; padding-left:22px; color:var(--ink-2); font-size:16.5px; line-height:1.62 }
 ul.pts li::before{ content:""; position:absolute; left:0; top:.66em; width:9px; height:1px; background:var(--amber); opacity:.85 }
 ul.pts li b{ color:var(--ink); font-weight:600 }
 ul.pts li code, .icode{
@@ -303,7 +299,7 @@ figure{ margin:0; display:flex; flex-direction:column; gap:10px }
 .shot:hover img{ transform:scale(1.012) }
 .shot::after{
   content:attr(data-hint); position:absolute; right:10px; bottom:10px;
-  font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase;
+  font-family:var(--mono); font-size:12px; letter-spacing:.13em; text-transform:uppercase;
   color:var(--ink-2); background:rgba(12,10,9,.88); border:1px solid var(--rule-2);
   padding:5px 9px; border-radius:2px; opacity:.9; pointer-events:none;
   transition:opacity .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
@@ -319,7 +315,7 @@ figure{ margin:0; display:flex; flex-direction:column; gap:10px }
 }
 .shot[data-zoom]:hover::after,
 .shot[data-zoom]:focus-visible::after{ color:var(--amber-2); border-color:var(--amber) }
-figcaption{ font-family:var(--mono); font-size:11.5px; color:var(--ink-3); line-height:1.7 }
+figcaption{ font-family:var(--mono); font-size:16px; color:var(--ink-3); line-height:1.7 }
 /* Five of the nine canvases are wider than the column they sit in. Shrinking an
    n8n node label to eight pixels and calling it evidence helps nobody, so those
    say so plainly and send you to the lightbox, where they render 1:1. */
@@ -331,16 +327,16 @@ figcaption{ font-family:var(--mono); font-size:11.5px; color:var(--ink-3); line-
 .pracgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(288px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule) }
 .prac{ background:var(--surface); padding:24px 22px 26px; display:flex; flex-direction:column; gap:10px; transition:background .35s var(--ease) }
 .prac:hover{ background:var(--surface-2) }
-.prac p{ color:var(--ink-2); font-size:15px }
-.prac .ev{ font-family:var(--mono); font-size:11px; color:var(--ink-3); line-height:1.8; margin-top:auto; padding-top:8px }
+.prac p{ color:var(--ink-2); font-size:16.5px }
+.prac .ev{ font-family:var(--mono); font-size:15px; color:var(--ink-3); line-height:1.8; margin-top:auto; padding-top:8px }
 
 /* ---------- table ---------- */
 .tw{ border:1px solid var(--rule); background:var(--surface); overflow-x:auto; scrollbar-width:thin; min-width:0; max-width:100% }
-table{ width:100%; border-collapse:collapse; font-size:14.5px; min-width:720px }
+table{ width:100%; border-collapse:collapse; font-size:16px; min-width:720px }
 th{
   position:sticky; top:0; z-index:2;
   text-align:left; padding:13px 16px; background:var(--surface-2);
-  font-family:var(--mono); font-size:10px; letter-spacing:.15em; text-transform:uppercase;
+  font-family:var(--mono); font-size:12px; letter-spacing:.15em; text-transform:uppercase;
   color:var(--ink-3); font-weight:500; border-bottom:1px solid var(--rule-2); white-space:nowrap;
 }
 td{ padding:12px 16px; border-bottom:1px solid var(--rule); color:var(--ink-2); vertical-align:top }
@@ -348,7 +344,7 @@ tbody tr{ transition:background .25s var(--ease) }
 tbody tr:hover{ background:var(--surface-2) }
 tr:last-child td{ border-bottom:none }
 td.nm{ color:var(--ink); font-weight:500 }
-td.m{ font-family:var(--mono); font-size:12px; white-space:nowrap; font-variant-numeric:tabular-nums }
+td.m{ font-family:var(--mono); font-size:15px; white-space:nowrap; font-variant-numeric:tabular-nums }
 .dot{ display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:7px; vertical-align:middle }
 .dot.on{ background:var(--sage) }
 .dot.off{ background:var(--rule-2) }
@@ -357,13 +353,13 @@ td.m{ font-family:var(--mono); font-size:12px; white-space:nowrap; font-variant-
 .closegrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule) }
 .close{ background:var(--surface); padding:26px 24px 28px; display:flex; flex-direction:column; gap:10px }
 .close h4{ color:var(--amber-2) }
-.close p{ color:var(--ink-2); font-size:15.5px }
+.close p{ color:var(--ink-2); font-size:16.5px }
 
 /* ---------- footer ---------- */
 .foot{ border-top:1px solid var(--rule); background:var(--ground-deep) }
 .foot-in{ padding-block:48px 64px; display:flex; flex-direction:column; gap:22px }
-.foot p{ font-family:var(--mono); font-size:11.5px; color:var(--ink-3); line-height:1.9; max-width:92ch }
-.foot .sig{ display:flex; flex-wrap:wrap; gap:10px 26px; align-items:baseline; font-family:var(--mono); font-size:12.5px }
+.foot p{ font-family:var(--mono); font-size:16px; color:var(--ink-3); line-height:1.9; max-width:70ch }
+.foot .sig{ display:flex; flex-wrap:wrap; gap:10px 26px; align-items:baseline; font-family:var(--mono); font-size:16px }
 .foot .sig .nm{ font-family:var(--display); font-size:26px; color:var(--ink) }
 .foot .sig a{ color:var(--ink-2); border-bottom:1px solid var(--rule-2) }
 .foot .sig a:hover{ color:var(--amber-2); border-bottom-color:var(--amber) }
@@ -383,7 +379,7 @@ td.m{ font-family:var(--mono); font-size:12px; white-space:nowrap; font-variant-
   transform:scale(.985); transition:transform .38s var(--ease-out);
 }
 .lb.show img{ transform:none }
-.lb figcaption{ text-align:center; font-size:12px; color:var(--ink-2) }
+.lb figcaption{ text-align:center; font-size:16px; color:var(--ink-2) }
 .lb-x{
   position:absolute; top:clamp(12px,3vw,26px); right:clamp(12px,3vw,26px);
   width:40px; height:40px; border:1px solid var(--rule-2); background:var(--surface);
@@ -514,7 +510,7 @@ figure.dgfig{ gap:12px }
 }
 .btn:active{ transform:translateY(1px) }
 .btn .ic{ width:15px; height:15px; flex:none }
-.btn .sub{ font-family:var(--mono); font-size:10.5px; font-weight:400; letter-spacing:.06em; opacity:.75 }
+.btn .sub{ font-family:var(--mono); font-size:12px; font-weight:400; letter-spacing:.06em; opacity:.75 }
 
 .btn.primary{ background:var(--amber); color:#160F06; border-color:var(--amber) }
 .btn.primary:hover{ background:var(--amber-2); color:#160F06; border-color:var(--amber-2) }
@@ -549,7 +545,7 @@ figure.dgfig{ gap:12px }
   color:var(--ink); letter-spacing:-.01em;
 }
 .topbar .who span{
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase;
+  font-family:var(--mono); font-size:12px; letter-spacing:.13em; text-transform:uppercase;
   color:var(--ink-3); white-space:nowrap;
 }
 @media (max-width:700px){ .topbar .who span{ display:none } }
@@ -569,8 +565,8 @@ figure.dgfig{ gap:12px }
   align-items:start;
 }
 @media (min-width:1180px){ .hero-inner{ grid-template-columns:minmax(0,1fr) 366px } }
-.hero-actions{ margin-top:32px }
-.hero-meta{ margin-top:26px }
+.hero-actions{ margin-top:26px }
+.hero-meta{ margin-top:18px }
 
 /* the skim panel — orientation for someone with ninety seconds */
 .skim{
@@ -636,12 +632,12 @@ figure.dgfig{ gap:12px }
   padding:22px 22px 24px; display:flex; flex-direction:column; gap:16px;
 }
 .cta-side .hd{
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.17em; text-transform:uppercase;
+  font-family:var(--mono); font-size:12px; letter-spacing:.17em; text-transform:uppercase;
   color:var(--ink-3);
 }
 .cta-side dl{ margin:0; display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 18px; align-items:baseline }
-.cta-side dt{ font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3) }
-.cta-side dd{ margin:0; font-size:14.5px; color:var(--ink) }
+.cta-side dt{ font-family:var(--mono); font-size:12px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3) }
+.cta-side dd{ margin:0; font-size:16.5px; color:var(--ink) }
 .cta-side dd a{ border-bottom:1px solid var(--rule-2) }
 .cta-side dd a:hover{ border-bottom-color:var(--amber) }
 
@@ -660,6 +656,122 @@ button.shot{
 [data-scroll]:focus-visible{ outline:2px solid var(--amber); outline-offset:2px }
 
 /* ==========================================================================
+
+/* ==========================================================================
+   Home and /work components
+   Added when the single long page was split into a home page plus /work.
+   Nothing here introduces a new colour, face or spacing unit — the tokens
+   above are the whole vocabulary.
+   ========================================================================== */
+
+/* the page no longer has thirteen sections, so it no longer has a side nav */
+.layout.solo{ grid-template-columns:minmax(0,1fr) }
+
+/* ---------- hero identity ---------- */
+.hero-id{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px;
+  margin-bottom:12px;
+}
+.hero-id b{
+  font-family:var(--display); font-size:clamp(24px,2.4vw,30px); font-weight:400;
+  color:var(--ink); letter-spacing:-.01em;
+}
+.hero-id span{
+  font-family:var(--mono); font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--amber-2);
+}
+.hero-thesis{ max-width:68ch }
+.hero-chips{ margin-top:18px }
+.hero-inner{ padding-block:clamp(44px,6vh,76px) clamp(32px,5vh,52px) }
+
+/* ---------- stack chips ---------- */
+.chips{ display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0 }
+.chip{
+  font-family:var(--mono); font-size:13.5px; letter-spacing:.02em;
+  padding:7px 13px; border:1px solid var(--rule-2); border-radius:2px;
+  color:var(--ink-2); background:var(--surface); white-space:nowrap;
+}
+
+/* ---------- stat method notes ---------- */
+.rail-cell .method{
+  font-family:var(--mono); font-size:16px; line-height:1.7; color:var(--ink-3);
+  margin-top:10px; max-width:44ch;
+}
+
+/* ---------- case study cards ---------- */
+.cases{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1px; background:var(--rule); border:1px solid var(--rule);
+}
+.case{
+  background:var(--surface); padding:28px 26px 24px;
+  display:flex; flex-direction:column; gap:12px; min-width:0;
+}
+.case h3{ color:var(--ink) }
+.case .line{ color:var(--ink-2); font-size:16px; line-height:1.6; max-width:64ch }
+.case .line b{ color:var(--ink); font-weight:500 }
+.case .line.out{ color:var(--ink) }
+.case .k{
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--ink-3); padding-top:4px;
+}
+.case .more{
+  margin-top:auto; padding-top:14px;
+  font-family:var(--ui); font-size:16px; font-weight:600; color:var(--amber-2);
+  border-bottom:1px solid transparent; align-self:flex-start;
+  transition:color .22s var(--ease), border-color .22s var(--ease);
+}
+.case .more::after{ content:" \2192" }
+.case .more:hover{ color:var(--amber); border-bottom-color:var(--amber) }
+
+/* ---------- what I'm looking for ---------- */
+.facts{
+  display:grid; grid-template-columns:minmax(0,1fr); gap:0;
+  margin:0; border:1px solid var(--rule); max-width:74ch;
+}
+@media (min-width:620px){ .facts{ grid-template-columns:190px minmax(0,1fr) } }
+.facts dt{
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink-3); padding:16px 20px 4px; background:var(--surface);
+}
+.facts dd{
+  margin:0; font-size:16.5px; color:var(--ink); line-height:1.55;
+  padding:0 20px 16px; background:var(--surface);
+}
+@media (min-width:620px){
+  .facts dt{ padding:16px 20px; border-top:1px solid var(--rule) }
+  .facts dd{ padding:16px 20px; border-top:1px solid var(--rule) }
+  .facts dt:first-of-type, .facts dd:first-of-type{ border-top:none }
+}
+
+/* ---------- sub-page chrome ---------- */
+.subhead{ padding-top:78px }
+.crumb{
+  font-family:var(--mono); font-size:13px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding-block:18px 0;
+}
+.crumb span{ padding-inline:8px; color:var(--ink-4) }
+.topbar .who b a{ color:var(--ink) }
+.topbar .who b a:hover{ color:var(--amber-2) }
+
+.casemeta{
+  display:flex; flex-direction:column; gap:8px;
+  padding:20px 22px; margin-top:26px;
+  border:1px solid var(--rule); background:var(--surface);
+}
+.casemeta .k{
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--ink-3); margin:0;
+}
+.casemeta .outcome{ font-size:16.5px; color:var(--ink); line-height:1.55; max-width:70ch; margin:0 }
+.casemeta .outcome b{ font-weight:500 }
+.casemeta + .sec{ padding-top:clamp(34px,4vw,52px) }
+
+/* ---------- closing side note ---------- */
+.side-note{
+  font-family:var(--mono); font-size:16px; color:var(--ink-3); line-height:1.8;
+  margin:0; padding-top:14px; border-top:1px solid var(--rule); max-width:60ch;
+}
    Print
    The browser-extension export produced 4 sheets of 1366x14400pt at 22MB.
    This makes the page paginate properly with selectable text instead.
@@ -750,3 +862,268 @@ button.shot{
   .foot{ background:#fff }
   .sysgrid,.pracgrid,.closegrid,.ladder{ background:var(--rule) }
 }
+
+/* The hero has to clear the fold on a phone too. Only the display headline
+   and the chrome around it move; no body text drops below 16px. */
+@media (max-width:560px){
+  .hero-inner{ padding-block:30px 26px }
+  .hero h1{ font-size:clamp(34px,8.4vw,44px) }
+  .hero-id b{ font-size:23px }
+  .hero-thesis{ font-size:16.5px; line-height:1.55 }
+  .hero-kicker{ margin-bottom:14px }
+  .hero-actions{ margin-top:20px }
+  .hero-chips{ margin-top:14px }
+  .hero-meta{ margin-top:14px }
+  .chip{ font-size:12.5px; padding:5px 10px }
+  .hero-actions .btn{ font-size:13.5px; padding:10px 14px }
+}
+
+/* Links inside a block of text need a non-colour cue. The gate caught these:
+   the ones in .lede and .pts read as plain sentences until you hover. */
+p a, li a, dd a, figcaption a, td a{
+  text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px;
+  text-decoration-color:var(--rule-2);
+}
+p a:hover, li a:hover, dd a:hover, figcaption a:hover, td a:hover{ text-decoration-color:var(--amber) }
+.hero-meta a, .case .more{ text-decoration:none }
+
+/* Sub-pages carry the project name as the page <h1>. It keeps the h2 scale:
+   the hero display size belongs to the home page, not to a case study. */
+.sec-head h1{
+  font-family:var(--display); font-size:clamp(32px,4.4vw,52px);
+  letter-spacing:-.012em; font-weight:400; line-height:1.08; margin:0;
+}
+
+/* ---------- case study pager ---------- */
+/* Cycles all six systems in the same order the home page lists them, so a
+   reader who finishes one case study never has to go back to the index. */
+.pager{
+  display:grid; grid-template-columns:minmax(0,1fr); gap:1px;
+  background:var(--rule); border:1px solid var(--rule); margin-top:clamp(40px,5vw,64px);
+}
+@media (min-width:680px){ .pager{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+.pager a{
+  display:flex; flex-direction:column; gap:6px;
+  padding:22px 24px; background:var(--surface); color:var(--ink);
+  transition:background .22s var(--ease);
+}
+.pager a:hover{ background:var(--surface-2); color:var(--ink) }
+.pager .l{
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink-3);
+}
+.pager b{ font-family:var(--ui); font-size:17px; font-weight:600; color:var(--amber-2); line-height:1.3 }
+.pager a:hover b{ color:var(--amber) }
+@media (min-width:680px){ .pager-next{ text-align:right; align-items:flex-end } }
+
+/* chips inside a case card sit between the copy and the label */
+.card-chips{ padding-top:4px }
+.card-chips .chip{ font-size:12.5px; padding:5px 10px; background:var(--surface-2) }
+
+/* ==========================================================================
+   REDESIGN PASS — selected builds reel, system-in-focus diagram, stack groups
+   Same tokens, same palette, same type. Hierarchy and interaction only.
+   ========================================================================== */
+
+/* ---------- 01 · selected builds: the reel ----------
+   A slow editorial ticker. The track holds the six builds twice; the animation
+   translates exactly -50%, so the second set lands where the first began and
+   the seam never resolves visually. Native overflow-x stays on underneath, so
+   touch swipe and trackpad panning work whether or not the animation runs. */
+.reel-wrap{ position:relative; margin-top:6px }
+
+.reel-view{
+  overflow-x:auto; overflow-y:hidden;
+  scrollbar-width:none; -ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  /* Fade the two edges so cards enter and leave rather than being clipped. */
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5.5%,#000 94.5%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 5.5%,#000 94.5%,transparent);
+}
+.reel-view::-webkit-scrollbar{ display:none }
+
+.reel-track{
+  display:flex; gap:1px; width:max-content;
+  background:var(--rule); border-block:1px solid var(--rule);
+}
+/* The animation only exists once JS has cloned the set. Without that clone a
+   -50% translate would run the track half off-screen and stop, so no-JS gets a
+   plain scrollable rail of the six real cards instead. */
+.reel-wrap.is-live .reel-track{
+  animation:reel 104s linear infinite;
+  will-change:transform;
+}
+@keyframes reel{
+  from{ transform:translate3d(0,0,0) }
+  to  { transform:translate3d(-50%,0,0) }
+}
+/* Pause for anyone actually trying to read a card. */
+.reel-wrap:hover .reel-track,
+.reel-wrap:focus-within .reel-track,
+.reel-wrap.is-manual .reel-track{ animation-play-state:paused }
+
+/* ---------- the build card ---------- */
+.build{
+  flex:0 0 auto;
+  width:clamp(272px,74vw,368px);
+  background:var(--surface);
+  padding:20px 22px 22px;
+  display:flex; flex-direction:column; gap:13px;
+  scroll-snap-align:center;
+  border-top:2px solid transparent;
+  transition:background .3s var(--ease), border-top-color .3s var(--ease), opacity .35s var(--ease);
+}
+/* Emphasis is per-card and depends on nothing but that card's own state.
+   An earlier version dimmed every sibling while the rail was hovered; across a
+   translating track the :hover target and the painted frame disagree often
+   enough that the wrong card lit up. The card's own treatment — brighter
+   screenshot, amber edge, title nudge — carries it without that fragility. */
+.build:hover,
+.build:focus-within{ background:var(--surface-2); border-top-color:var(--amber) }
+
+.build-top{
+  display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase;
+}
+.build-top .n{ color:var(--amber) }
+.build-top .when{ color:var(--ink-3); white-space:nowrap }
+
+/* Preview. Real n8n canvases, cropped to a consistent band so six screenshots
+   of different intrinsic ratios still line up across the rail. */
+.build-shot{
+  margin:0; position:relative; overflow:hidden;
+  border:1px solid var(--rule); background:var(--ground-deep);
+  aspect-ratio:16/7;
+}
+.build-shot img{
+  width:100%; height:100%; object-fit:cover; object-position:left center;
+  opacity:.52; filter:saturate(.75);
+  transition:opacity .4s var(--ease), filter .4s var(--ease), transform .6s var(--ease);
+}
+.build:hover .build-shot img,
+.build:focus-within .build-shot img{ opacity:1; filter:none; transform:scale(1.02) }
+
+.build h3{
+  font-family:var(--display); font-size:26px; line-height:1.12; color:var(--ink);
+  transition:transform .3s var(--ease);
+}
+.build:hover h3{ transform:translateX(2px) }
+.build-line{ color:var(--ink-2); font-size:15.5px; line-height:1.58 }
+.build-line b{ color:var(--ink); font-weight:500 }
+
+.build .chips{ gap:5px; margin-top:auto; padding-top:4px }
+.build .chip{ font-size:11.5px; padding:4px 9px; background:var(--surface-3) }
+
+.build .more{
+  font-family:var(--ui); font-size:15px; font-weight:600; color:var(--ink-3);
+  border-bottom:1px solid transparent; align-self:flex-start; padding-top:2px;
+  transition:color .22s var(--ease), border-color .22s var(--ease);
+}
+.build .more::after{ content:" \2192" }
+.build:hover .more,
+.build .more:focus-visible{ color:var(--amber-2); border-bottom-color:var(--amber) }
+
+.reel-hint{
+  display:flex; align-items:center; gap:10px; margin-top:16px;
+  font-family:var(--mono); font-size:12px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink-3);
+}
+.reel-hint::before{
+  content:""; width:26px; height:1px; background:var(--amber-dim); flex:0 0 auto;
+}
+
+/* Manual mode: no auto-motion, so make the rail snap to cards instead. */
+.reel-wrap:not(.is-live) .reel-view{ scroll-snap-type:x mandatory }
+
+@media (prefers-reduced-motion:reduce){
+  .reel-track{ animation:none }
+  .reel-view{ scroll-snap-type:x mandatory }
+  .build-shot img{ opacity:1; filter:none }
+  .build,.build h3,.build-shot img{ transition:none }
+}
+
+/* ---------- 02 · system in focus: architecture ----------
+   Real workflows, real order of operations. Semantic list first, diagram second:
+   with CSS or JS off this is still an ordered list of the pipeline stages. */
+.arch{ border:1px solid var(--rule); background:var(--surface); margin-top:4px }
+
+.arch-flow{
+  list-style:none; margin:0; padding:0;
+  display:grid; gap:1px; background:var(--rule);
+  grid-template-columns:minmax(0,1fr);
+}
+@media (min-width:900px){ .arch-flow{ grid-template-columns:repeat(5,minmax(0,1fr)) } }
+
+.arch-node{
+  position:relative; background:var(--surface);
+  display:flex; flex-direction:column; gap:8px; align-items:flex-start;
+  padding:20px 18px 18px; width:100%; text-align:left;
+  font:inherit; color:inherit; border:none; border-top:2px solid transparent;
+  cursor:pointer;
+  transition:background .28s var(--ease), border-top-color .28s var(--ease);
+}
+.arch-node:hover,.arch-node[aria-expanded="true"]{ background:var(--surface-2); border-top-color:var(--amber) }
+.arch-node .st{ font-family:var(--mono); font-size:11px; letter-spacing:.18em; color:var(--amber) }
+.arch-node .nm{ font-family:var(--display); font-size:23px; line-height:1.1; color:var(--ink) }
+.arch-node .wf{ font-family:var(--mono); font-size:11.5px; color:var(--ink-3); letter-spacing:.04em }
+
+/* Connector. Horizontal between columns on wide screens, vertical when stacked. */
+.arch-item{ position:relative; margin:0; display:flex }
+.arch-item::after{
+  content:""; position:absolute; background:var(--amber-dim); opacity:.55; z-index:1;
+}
+@media (min-width:900px){
+  .arch-item::after{ top:50%; right:-7px; width:13px; height:1px }
+}
+@media (max-width:899px){
+  .arch-item::after{ left:26px; bottom:-7px; width:1px; height:13px }
+}
+.arch-item:last-child::after{ display:none }
+
+.arch-detail{
+  border-top:1px solid var(--rule); background:var(--ground-deep);
+  padding:20px 22px; color:var(--ink-2); font-size:16px; line-height:1.62;
+}
+.arch-detail[hidden]{ display:none }
+.arch-detail b{ color:var(--ink); font-weight:500 }
+.arch-detail .io{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px }
+
+.arch-loop{
+  display:flex; align-items:flex-start; gap:12px;
+  border-top:1px solid var(--rule); padding:16px 22px;
+  font-size:15.5px; color:var(--ink-2); background:var(--surface);
+}
+.arch-loop .lp{
+  font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--sage); white-space:nowrap; padding-top:3px;
+}
+
+/* ---------- 05 · stack, grouped ---------- */
+.grp{ display:grid; gap:1px; background:var(--rule); border:1px solid var(--rule) }
+@media (min-width:820px){ .grp{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+.grp-cell{ background:var(--surface); padding:20px 22px 22px; display:flex; flex-direction:column; gap:12px }
+/* An odd number of groups would otherwise leave a dead cell in the corner. */
+@media (min-width:820px){ .grp-cell:last-child:nth-child(odd){ grid-column:1 / -1 } }
+.grp-cell h3{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:400;
+}
+.grp-cell .chips{ gap:6px }
+
+/* ---------- capability ladder: restrained hover indicator ---------- */
+.rung{ position:relative; transition:background .28s var(--ease) }
+.rung::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:2px;
+  background:var(--amber); transform:scaleY(0); transform-origin:50% 0;
+  transition:transform .38s var(--ease-out);
+}
+.rung:hover::before,.rung:focus-within::before{ transform:scaleY(1) }
+.rung .lvl b{ transition:color .28s var(--ease) }
+.rung:hover .lvl b{ color:var(--amber-2) }
+@media (prefers-reduced-motion:reduce){ .rung::before{ transition:none } }
+
+/* The three principles were h4 under an h2, which skipped a level for anyone
+   navigating by heading. Promoted to h3; this keeps the smaller card-title
+   size they were designed at. */
+.prac h3{ font-family:var(--ui); font-size:16.5px; font-weight:600; letter-spacing:-.005em; line-height:1.35 }

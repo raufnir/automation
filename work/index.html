@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work &middot; Rauf Ibna Rafiq</title>
+<meta name="description" content="Full project index: six systems, fifteen production n8n workflows with node counts, triggers and live status, plus the production stack and how to verify any of it.">
+<meta name="author" content="Rauf Ibna Rafiq">
+<meta name="theme-color" content="#12100E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Work &middot; Rauf Ibna Rafiq">
+<meta property="og:description" content="Full project index: six systems, fifteen production n8n workflows with node counts, triggers and live status, plus the production stack and how to verify any of it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.remove("no-js");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2312100E'/><circle cx='8' cy='16' r='3' fill='%23D98E32'/><circle cx='24' cy='9' r='3' fill='%23EDB868'/><circle cx='24' cy='23' r='3' fill='%236FA694'/><path d='M9.5 14.5 L22.5 9.8 M9.5 17.5 L22.5 22.2' stroke='%23D98E32' stroke-width='1.4' fill='none'/></svg>">
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"></div>
+
+<div class="topbar up" id="topbar">
+  <div class="shell topbar-in">
+    <div class="who">
+      <b><a href="../index.html">Rauf Ibna Rafiq</a></b>
+      <span>AI Automation Engineer</span>
+    </div>
+    <nav aria-label="Sections">
+      <a href="../work/index.html">Work</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#next">Contact</a>
+    </nav>
+    <a class="btn primary sm" href="../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>
+      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+      <span class="lbl-long">CV</span><span class="sub">PDF</span>
+    </a>
+  </div>
+</div>
+
+<div class="shell subhead">
+  <p class="crumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> Work</p>
+</div>
+
+<div class="shell">
+<div class="layout solo">
+<main id="main">
+<section class="sec" id="projects">
+  <div class="sec-head rv">
+    <span class="num">01</span>
+    <h1>Every project</h1>
+    <p class="lede">Six systems on one self-hosted n8n instance, across three businesses in two countries. Node counts read from the live instance on 22 August 2026.</p>
+  </div>
+
+  <div class="cases rv">
+
+    <article class="case">
+      <h3>Fake Order Control System</h3>
+      <p class="line"><b>Problem.</b> In cash-on-delivery retail a prank order costs the merchant twice: the courier fee out, and the return leg back.</p>
+      <p class="line"><b>Built.</b> Ten checks between the order form and the shipping label, across six workflows on one Postgres schema.</p>
+      <p class="line out"><b>Outcome.</b> Sized against a 300 to 500 order per month volume model, with closed-loop ROI tracking.</p>
+      <ul class="chips card-chips" aria-label="Stack">
+        <li class="chip">6 workflows</li>
+        <li class="chip">86 nodes</li>
+        <li class="chip">PostgreSQL</li>
+        <li class="chip">WhatsApp Business</li>
+        <li class="chip">Steadfast courier</li>
+        <li class="chip">Meta CAPI</li>
+      </ul>
+      <p class="k">Client &middot; AutoXinity &middot; Jul 2026 &middot; Built</p>
+      <a class="more" href="fake-order-control-system/index.html">Read the full build</a>
+    </article>
+
+    <article class="case">
+      <h3>Aged Creditors Tracker</h3>
+      <p class="line"><b>Problem.</b> Supplier statements arrived as mail and photographs, and somebody opened the inbox by hand every morning.</p>
+      <p class="line"><b>Built.</b> A scheduled mail reader and a Telegram bot that maintain a live ledger, raise action items, and close them on proof of payment.</p>
+      <p class="line out"><b>Outcome.</b> Replaced manual supplier reconciliation for a multi-branch retail client, and became the dashboard they check daily.</p>
+      <ul class="chips card-chips" aria-label="Stack">
+        <li class="chip">3 workflows</li>
+        <li class="chip">102 nodes</li>
+        <li class="chip">Gmail</li>
+        <li class="chip">Telegram</li>
+        <li class="chip">n8n Data Tables</li>
+        <li class="chip">Claude Sonnet 4.6</li>
+      </ul>
+      <p class="k">Client &middot; AutoXinity &middot; Jul 2026 &middot; Running</p>
+      <a class="more" href="aged-creditors-tracker/index.html">Read the full build</a>
+    </article>
+
+    <article class="case">
+      <h3>Statement Ingest Pipeline</h3>
+      <p class="line"><b>Problem.</b> Statements arrive as photographs, PDFs and ZIP archives, in formats nobody standardised.</p>
+      <p class="line"><b>Built.</b> Gmail to a validated ledger: four-way classification, unpacking, vision extraction, a hardened money parser, four gates, then a human.</p>
+      <p class="line out"><b>Outcome.</b> Feeds the supplier dashboard that replaced manual reconciliation for a multi-branch retail client.</p>
+      <ul class="chips card-chips" aria-label="Stack">
+        <li class="chip">1 workflow</li>
+        <li class="chip">22 nodes</li>
+        <li class="chip">Gmail trigger</li>
+        <li class="chip">Vision extraction</li>
+        <li class="chip">ZIP handling</li>
+        <li class="chip">Google Sheets</li>
+      </ul>
+      <p class="k">Client &middot; AutoXinity &middot; Jun&ndash;Jul 2026 &middot; Built</p>
+      <a class="more" href="statement-ingest-pipeline/index.html">Read the full build</a>
+    </article>
+
+    <article class="case">
+      <h3>Ehumu Signal Hub</h3>
+      <p class="line"><b>Problem.</b> Ad platforms were being told how many orders were placed, which in a cash-on-delivery market is not the same as revenue.</p>
+      <p class="line"><b>Built.</b> WooCommerce order lifecycle to Meta Conversions API and TikTok Events, reporting delivered revenue rather than placed orders.</p>
+      <p class="line out"><b>Outcome.</b> The busiest workflow on the instance, and the only honest conversion signal in a cash-on-delivery market.</p>
+      <ul class="chips card-chips" aria-label="Stack">
+        <li class="chip">1 workflow</li>
+        <li class="chip">15 nodes</li>
+        <li class="chip">Meta Graph v21.0</li>
+        <li class="chip">TikTok Business v1.3</li>
+        <li class="chip">WooCommerce</li>
+        <li class="chip">Header auth</li>
+      </ul>
+      <p class="k">Client &middot; Jul 2026 &middot; Ongoing</p>
+      <a class="more" href="ehumu-signal-hub/index.html">Read the full build</a>
+    </article>
+
+    <article class="case">
+      <h3>Conversational systems</h3>
+      <p class="line"><b>Problem.</b> A storefront, a price list and a lead form all needed answering in chat, without a model inventing a price.</p>
+      <p class="line"><b>Built.</b> A catalogue-grounded WhatsApp agent, its Telegram admin counterpart, and a bilingual dual-agent lead capture bot.</p>
+      <p class="line out"><b>Outcome.</b> Three chat systems in production, including a lead bot that notifies sales exactly once.</p>
+      <ul class="chips card-chips" aria-label="Stack">
+        <li class="chip">3 workflows</li>
+        <li class="chip">44 nodes</li>
+        <li class="chip">WhatsApp Business</li>
+        <li class="chip">Telegram</li>
+        <li class="chip">GPT-5.4</li>
+        <li class="chip">Google Sheets</li>
+      </ul>
+      <p class="k">Client &middot; Jun&ndash;Jul 2026 &middot; Running</p>
+      <a class="more" href="conversational-systems/index.html">Read the full build</a>
+    </article>
+
+    <article class="case">
+      <h3>The mail assistant</h3>
+      <p class="line"><b>Problem.</b> Unread mail needed a first draft, and an assistant that can send is an assistant that can embarrass you.</p>
+      <p class="line"><b>Built.</b> Polls Gmail, classifies, drafts a contextual reply into the original thread, and has no send node at all.</p>
+      <p class="line out"><b>Outcome.</b> Early misrouting traced to overlapping category definitions, then cleared by rebuilding the classifier around mutually exclusive categories.</p>
+      <ul class="chips card-chips" aria-label="Stack">
+        <li class="chip">1 workflow</li>
+        <li class="chip">6 nodes</li>
+        <li class="chip">Gmail poll</li>
+        <li class="chip">Claude Sonnet 4.6</li>
+        <li class="chip">Structured output</li>
+        <li class="chip">Draft only</li>
+      </ul>
+      <p class="k">Client &middot; AutoXinity &middot; Jun 2026 &middot; Running</p>
+      <a class="more" href="mail-assistant/index.html">Read the full build</a>
+    </article>
+
+  </div>
+</section>
+
+<section class="sec" id="index">
+  <div class="sec-head rv">
+    <span class="num">02</span>
+    <h2>Workflow index</h2>
+    <p class="lede">The fifteen worth your time. Node counts and status read from the live instance on 22 August 2026.</p>
+  </div>
+  <div class="tw rv" data-scroll tabindex="0" role="region" aria-label="Workflow index table — scrolls sideways">
+    <table>
+      <thead>
+        <tr><th>Workflow</th><th>System</th><th>Nodes</th><th>Trigger</th><th>Status</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="nm">Ehumu Signal Hub</td><td>Signal</td><td class="m">15</td><td class="m">2&times; webhook</td><td class="m"><span class="dot on"></span>Live</td><td>Order lifecycle to Meta CAPI and TikTok Events, with a gated sandbox endpoint</td></tr>
+        <tr><td class="nm">DH Main Tracker</td><td>Creditors</td><td class="m">49</td><td class="m">Schedule</td><td class="m"><span class="dot on"></span>Live</td><td>Reads mail, classifies, updates balances, rebuilds ledger, Telegram summary</td></tr>
+        <tr><td class="nm">DH Telegram Intake</td><td>Creditors</td><td class="m">49</td><td class="m">Telegram</td><td class="m"><span class="dot on"></span>Live</td><td>Vision extraction from forwarded statements plus a conversational ledger agent</td></tr>
+        <tr><td class="nm">DH Serve Ledger Page</td><td>Creditors</td><td class="m">4</td><td class="m">GET webhook</td><td class="m"><span class="dot on"></span>Live</td><td>Read-only HTML render of the persisted ledger</td></tr>
+        <tr><td class="nm">Grocery WhatsApp Agent</td><td>Conversational</td><td class="m">10</td><td class="m">WhatsApp</td><td class="m"><span class="dot on"></span>Live</td><td>Catalogue-grounded customer agent with per-customer memory</td></tr>
+        <tr><td class="nm">Grocery Price Update</td><td>Conversational</td><td class="m">10</td><td class="m">Telegram</td><td class="m"><span class="dot on"></span>Live</td><td>Owner updates prices in plain English, gated on sender ID</td></tr>
+        <tr><td class="nm">FOCS WF-2 Order Intake &amp; Risk</td><td>Fraud</td><td class="m">26</td><td class="m">Webhook</td><td class="m"><span class="dot off"></span>Built</td><td>The core gate: validation, scoring, insert, six-way routing</td></tr>
+        <tr><td class="nm">FOCS WF-1 OTP Gateway</td><td>Fraud</td><td class="m">17</td><td class="m">2&times; webhook</td><td class="m"><span class="dot off"></span>Built</td><td>Phone validation, SMS code issue, single-use verify, token mint</td></tr>
+        <tr><td class="nm">FOCS WF-3 Confirmation &amp; Payment</td><td>Fraud</td><td class="m">13</td><td class="m">WhatsApp + webhook</td><td class="m"><span class="dot off"></span>Built</td><td>Inbound YES replies and advance-payment callbacks into dispatch</td></tr>
+        <tr><td class="nm">FOCS WF-4 Steadfast Dispatch</td><td>Fraud</td><td class="m">5</td><td class="m">Sub-workflow</td><td class="m"><span class="dot off"></span>Built</td><td>Shared parcel creation, called by three parents</td></tr>
+        <tr><td class="nm">FOCS WF-5 Status to Meta CAPI</td><td>Fraud</td><td class="m">15</td><td class="m">Webhook</td><td class="m"><span class="dot off"></span>Built</td><td>Delivery outcomes to conversion events and back into risk scoring</td></tr>
+        <tr><td class="nm">FOCS WF-6 Manual Review</td><td>Fraud</td><td class="m">10</td><td class="m">Sub-workflow + webhook</td><td class="m"><span class="dot off"></span>Built</td><td>Gmail approval that suspends execution, plus blacklist admin</td></tr>
+        <tr><td class="nm">Statements: Ingest &amp; Extract</td><td>Statements</td><td class="m">22</td><td class="m">Gmail</td><td class="m"><span class="dot off"></span>Built</td><td>Classify, unpack, vision extract, validate, quarantine, retry</td></tr>
+        <tr><td class="nm">Telegram Lead-Gen Chatbot</td><td>Conversational</td><td class="m">24</td><td class="m">Telegram</td><td class="m"><span class="dot off"></span>Built</td><td>Dual-agent bilingual lead capture with a single-notification guard</td></tr>
+        <tr><td class="nm">Smart Email Response</td><td>Mail</td><td class="m">6</td><td class="m">Gmail poll</td><td class="m"><span class="dot off"></span>Built</td><td>Drafts contextual replies into the original thread; cannot send</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="rail-note rv" style="padding-top:14px">Fifteen of the twenty-one workflows on the instance. The other six are a one-node MCP scratch pad, the superseded first draft of the mail assistant, two one-off provisioning workflows, and two small reporting workflows that read a sheet the pipeline above already fills. They exist and they run; they just would not tell you anything the fifteen do not. Built means complete and tested but not currently switched on, in most cases because the client system it fronts is not yet in production.</p>
+</section>
+<section class="sec" id="stack">
+  <div class="sec-head rv">
+    <span class="num">03</span>
+    <h2>Stack in production</h2>
+    <p class="lede">Everything below is authenticated and running on the live instance. It is not a list of things I have read about.</p>
+  </div>
+  <div class="tw rv" data-scroll tabindex="0" role="region" aria-label="Production stack table — scrolls sideways">
+    <table>
+      <thead><tr><th>Layer</th><th>In use</th><th>Where it runs</th></tr></thead>
+      <tbody>
+        <tr><td class="nm">Platform</td><td class="m">n8n, self-hosted</td><td>21 workflows in 6 project folders (15 documented here), 5 data tables, 18 live credentials spanning 12 external services</td></tr>
+        <tr><td class="nm">Databases</td><td class="m">PostgreSQL &times;2, n8n Data Tables, Google Sheets</td><td>Fraud schema with orders, otp_codes and blacklist tables; typed data tables for the creditors ledger; sheets as the shared store for the retail systems</td></tr>
+        <tr><td class="nm">Messaging</td><td class="m">WhatsApp Business, Telegram &times;3 bots, Gmail</td><td>Customer chat, admin control, document intake, approval flows, drafting</td></tr>
+        <tr><td class="nm">AI routing</td><td class="m">OpenRouter</td><td>Single integration point for every model, so switching provider is a credential change rather than a rebuild</td></tr>
+        <tr><td class="nm">Models</td><td class="m">Claude Sonnet 4.6, GPT-5.4, GPT-5.4-mini</td><td>Vision extraction and conversation on Sonnet; agents on GPT-5.4; deterministic extraction and output repair on the mini</td></tr>
+        <tr><td class="nm">AI patterns</td><td class="m">Agents, text classifier, information extractor, structured output parsers with auto-fix, buffer window memory</td><td>All five n8n LangChain node families in production, plus direct multimodal HTTP calls where the node abstraction got in the way</td></tr>
+        <tr><td class="nm">Marketing</td><td class="m">Meta Conversions API v21.0, TikTok Events API v1.3</td><td>Server-side conversion tracking with PII hashing, event deduplication and match-quality tuning</td></tr>
+        <tr><td class="nm">Commerce</td><td class="m">WooCommerce, Steadfast courier, fraudbd.com, BulkSMSBD</td><td>Order lifecycle ingestion, parcel creation, courier reputation scoring, OTP delivery</td></tr>
+        <tr><td class="nm">Auth</td><td class="m">OAuth2, header auth, query auth, bearer, custom auth</td><td>Chosen per API rather than defaulted; separate production and test secrets for the same endpoint</td></tr>
+        <tr><td class="nm">Languages</td><td class="m">JavaScript, SQL, HTML and CSS, Luxon</td><td>Hand-written SHA-256, money parsers, entity resolvers, aggregation, and complete server-rendered dashboards</td></tr>
+        <tr><td class="nm">File handling</td><td class="m">PDF text extraction, base64 encoding, ZIP decompression, binary attachments</td><td>Statement ingestion from four different container formats</td></tr>
+        <tr><td class="nm">Interfaces</td><td class="m">REST webhooks, sub-workflow contracts, MCP</td><td>Correct status codes throughout; typed inter-workflow inputs; the instance is MCP-exposed for programmatic access</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="sec" id="verify">
+  <div class="sec-head rv">
+    <span class="num">04</span>
+    <h2>Check it yourself</h2>
+    <p class="lede">Everything here is inspectable. I am happy to screen-share the instance, walk any workflow node by node, or export the JSON for anything on this page.</p>
+  </div>
+
+  <div class="stack-m">
+    <figure class="rv">
+      <button class="shot" type="button" aria-haspopup="dialog" data-hint="Expand"><img src="../assets/img/overview-stats.jpg" alt="The n8n executions log showing consecutive successful runs of the Ehumu Signal Hub with timestamps and sub-two-second run times, above headline statistics reading 565 production executions and a 0% failure rate." loading="lazy" width="1133" height="785"></button>
+      <figcaption>The live execution log, captured 22 August 2026. Consecutive successes with real timestamps, sub-two-second run times, and a headline failure rate of 0% across 565 production executions.</figcaption>
+    </figure>
+
+    <div class="proj rv">
+      <div class="proj-head"><h3>What a technical interview could cover</h3></div>
+      <div class="proj-body">
+        <ul class="pts">
+          <li><b>Walk the risk engine.</b> Why that decision precedence, why 20% advance, why two flags rather than one, and what I would change once real order volume exists.</li>
+          <li><b>Break the money parser.</b> Bring a format it does not handle. That conversation is more useful than a whiteboard exercise.</li>
+          <li><b>Interrogate the guardrails.</b> Ask what happens if the creditors system misreads a statement, and where the damage stops.</li>
+          <li><b>Ask about the incident.</b> The wrong TikTok pixel ID, how long it went unnoticed, how it was found, and what changed afterward so it would be caught sooner.</li>
+          <li><b>Ask what I would rebuild.</b> There are three things in this estate I would design differently now, and I am glad to name them.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div><!-- /.layout -->
+</div><!-- /.shell -->
+
+<section class="cta" id="next" aria-labelledby="next-h">
+  <div class="shell cta-in">
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow">The next step</span>
+        <h2 id="next-h" style="margin-top:12px">Any of this is open to inspection</h2>
+        <p class="lede">I am happy to screen-share the instance, walk any workflow node by node, or export the JSON for anything on this page.</p>
+        <div class="actions">
+          <a class="btn primary" href="../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M4.6 7.2 8 10.6l3.4-3.4M2.2 13.4h11.6"/></svg>
+            Download CV (PDF) <span class="sub">1 page &middot; 0.6 MB</span>
+          </a>
+          <a class="btn ghost" href="mailto:raufnir.in@gmail.com?subject=Automation%20engineering%20role">
+            <svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1"/><path d="m2.2 4.4 5.8 4 5.8-4"/></svg>
+            Email me
+          </a>
+          <a class="btn ghost" href="../work/index.html">All work</a>
+        </div>
+      </div>
+      <div class="cta-side">
+        <div class="hd">Details</div>
+        <dl>
+          <dt>Name</dt><dd>Rauf Ibna Rafiq</dd>
+          <dt>Role</dt><dd>AI Automation Engineer, n8n and GoHighLevel</dd>
+          <dt>Based</dt><dd>Bangladesh, remote &middot; GMT+6</dd>
+          <dt>Available</dt><dd>Full time, US hours</dd>
+          <dt>Email</dt><dd><a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a></dd>
+          <dt>Web</dt><dd><a href="https://rauf.pro.bd">rauf.pro.bd</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/raufnir">linkedin.com/in/raufnir</a></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="shell foot-in">
+    <div class="sig">
+      <span class="nm">Rauf Ibna Rafiq</span>
+      <a href="mailto:raufnir.in@gmail.com">raufnir.in@gmail.com</a>
+      <a href="../Rauf%20lbna%20Rafiq_Tech%20Automation%20Specialist_Resume.pdf" download>Download CV &middot; 1 page &middot; 0.6 MB</a>
+      <span class="muted">Mymensingh, Bangladesh &middot; GMT+6</span>
+    </div>
+    <p>Compiled 22 August 2026 directly from the live n8n instance. Node counts, integration names, execution figures, prompt text and quoted code comments were read from workflow definitions and the execution log rather than reconstructed from memory. Where something could not be verified, it is marked as such rather than estimated. Client names and business details appear with permission.</p>
+    <p>&copy; <span data-year>2026</span> Rauf Ibna Rafiq. Built as a static site, no framework, no tracking, no analytics.</p>
+  </div>
+</footer>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Expanded screenshot">
+  <button class="lb-x" type="button" aria-label="Close">&times;</button>
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
